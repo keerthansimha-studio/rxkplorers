@@ -176,6 +176,8 @@
           <a href="#eligibility">Eligibility</a>
           <a href="#safety">Warnings</a>
           <a href="#reels">Reels</a>
+          <a href="#readiness">Readiness</a>
+          <a href="#living">Living costs</a>
           <a href="#lead">Checklist</a>
         </nav>
       </div>
@@ -388,6 +390,13 @@
           </form>
           <div class="budget-actions">
             <button id="print-fee-sheet" class="btn btn-outline" type="button">Print / Save Fee Sheet</button>
+            <button id="copy-quote-link" class="btn btn-outline" type="button">Copy Quote Link</button>
+            <a id="share-quote-link" class="btn btn-outline" href="#budget" aria-disabled="true">Share Quote with Parents on WhatsApp</a>
+          </div>
+          <p id="quote-status" class="rate-note mono" role="status" aria-live="polite"></p>
+          <div class="panel panel-white quote-link-panel">
+            <p class="filter-label mono">SHAREABLE QUOTE URL (APPLIES ?C=, ?H=, ?HC=, ?F=, ?T= ON LOAD)</p>
+            <pre id="quote-link-out" class="lead-brief mono" aria-label="Shareable quote URL"></pre>
           </div>
           <div id="budget-output" class="budget-output" aria-live="polite"></div>
           <div id="budget-print-footer" class="print-footer mono">RxKplorers fee sheet [Draft Template] - Verify cycle deadlines before fee payment</div>
@@ -461,10 +470,71 @@
         </div>
       </section>
 
+      <section id="readiness" class="stage-section" aria-labelledby="readiness-title">
+        <div class="section-block">
+          <div class="section-intro panel panel-black">
+            <p class="section-index mono">10 / INTAKE READINESS</p>
+            <h2 id="readiness-title">Track your document readiness</h2>
+            <p>Six checks cover the standard intake file. Progress saves on this device only. Intake cycles open at fixed points each year; confirm current dates on the university and consulate pages before you act.</p>
+          </div>
+          <div id="readiness-progress" class="readiness-progress" aria-live="polite"></div>
+          <ul id="readiness-list" class="readiness-list"></ul>
+        </div>
+      </section>
+
+      <section id="living" class="stage-section" aria-labelledby="living-title">
+        <div class="section-block">
+          <div class="section-intro panel panel-black">
+            <p class="section-index mono">11 / MONTHLY LIVING &amp; WINTER</p>
+            <h2 id="living-title">Estimate monthly living costs and dress for the cold</h2>
+            <p>Monthly rupee estimates in <strong>[SAMPLE DATA]</strong> presets you can override, converted at the active exchange rate. The layering guide maps real temperatures to exact clothing layers.</p>
+          </div>
+          <form id="living-form" class="living-form panel panel-cream" aria-label="Monthly living cost estimator">
+            <div class="filter-field">
+              <label for="living-housing" class="filter-label mono">HOUSING</label>
+              <select id="living-housing" name="housing">
+                <option value="hostel">University hostel ([SAMPLE DATA] rate)</option>
+                <option value="flat">Shared flat</option>
+              </select>
+            </div>
+            <div class="filter-field">
+              <label for="living-flat" class="filter-label mono">SHARED FLAT (RUB / MONTH)</label>
+              <input id="living-flat" name="flatRub" type="number" min="0" max="100000" step="500" value="22000" inputmode="numeric" disabled>
+            </div>
+            <div class="filter-field">
+              <label for="living-food" class="filter-label mono">FOOD</label>
+              <select id="living-food" name="food">
+                <option value="mess">Indian mess</option>
+                <option value="cook">Self-cook groceries</option>
+              </select>
+            </div>
+            <div class="filter-field">
+              <label for="living-transit" class="filter-label mono">LOCAL METRO / TRANSIT (RUB / MONTH)</label>
+              <input id="living-transit" name="transitRub" type="number" min="0" max="50000" step="100" value="1500" inputmode="numeric">
+            </div>
+            <div class="filter-field">
+              <label for="living-sim" class="filter-label mono">MOBILE SIM / DATA (RUB / MONTH)</label>
+              <input id="living-sim" name="simRub" type="number" min="0" max="50000" step="50" value="700" inputmode="numeric">
+            </div>
+            <div class="filter-field">
+              <label for="living-misc" class="filter-label mono">LAUNDRY / MISC (RUB / MONTH)</label>
+              <input id="living-misc" name="miscRub" type="number" min="0" max="50000" step="100" value="2500" inputmode="numeric">
+            </div>
+          </form>
+          <div id="living-output" class="living-output" aria-live="polite"></div>
+          <div class="winter-wrap">
+            <h3 class="subheadline">Winter layering guide</h3>
+            <div id="winter-chips" class="winter-chips"></div>
+            <p id="winter-live" class="rate-note mono" role="status" aria-live="polite">Select a city above to read its current temperature here.</p>
+            <div id="winter-guide" class="winter-guide"></div>
+          </div>
+        </div>
+      </section>
+
       <section id="lead" class="stage-section" aria-labelledby="lead-title">
         <div class="section-block">
           <div class="section-intro panel panel-black">
-            <p class="section-index mono">10 / LEAD &amp; CHECKLIST</p>
+            <p class="section-index mono">12 / LEAD &amp; CHECKLIST</p>
             <h2 id="lead-title">Get the 2026 checklist and a WhatsApp brief</h2>
             <p>Submit the form to receive the <strong>2026 Russia MBBS Reality &amp; Document Checklist</strong> download and a pre-filled WhatsApp brief. Numbers are validated as 10-digit Indian mobiles; one submission per 30 seconds.</p>
           </div>
@@ -518,7 +588,7 @@
 
       <section id="ground-rules" class="stage-section" aria-labelledby="ground-rules-title">
         <div class="section-intro panel panel-black">
-          <p class="section-index mono">11 / GROUND RULES</p>
+          <p class="section-index mono">13 / GROUND RULES</p>
           <h2 id="ground-rules-title">One layout, all the details</h2>
           <p>Cost data, NMC rules, scam warnings, and campus lifestyle stay in one unified flow. There is no separate mode for students and parents.</p>
           <div class="rule-grid">

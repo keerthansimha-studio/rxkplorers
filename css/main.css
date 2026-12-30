@@ -1448,7 +1448,8 @@ body.modal-open {
   .reel-grid,
   .scam-list,
   .roadmap-list,
-  .lead-form {
+  .lead-form,
+  .living-form {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -1573,6 +1574,11 @@ body.modal-open {
   .site-header,
   .site-nav,
   .site-footer,
+  .scene-root,
+  .budget-actions,
+  .quote-link-panel,
+  #readiness,
+  #living,
   #live-proof,
   #hero,
   #journey,
@@ -1678,4 +1684,167 @@ body.modal-open {
     font-size: 8pt;
     color: #0E0E0E !important;
   }
+}
+
+/* Sprint 6: readiness tracker, living simulator, winter guide */
+.readiness-progress {
+  border: var(--border-thin);
+  padding: var(--space-4);
+}
+
+.readiness-count {
+  font-size: 0.85rem;
+  font-weight: var(--weight-mono-medium);
+  letter-spacing: 0.08em;
+  margin-bottom: var(--space-3);
+}
+
+.readiness-bar {
+  height: 10px;
+  border: 1px solid var(--color-ink);
+  background-color: var(--color-white);
+}
+
+.readiness-bar-fill {
+  height: 100%;
+  background-color: var(--color-yellow);
+  border-right: 1px solid var(--color-black);
+  transition: width var(--duration-fast) var(--ease-out);
+}
+
+.readiness-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: var(--space-3);
+}
+
+.readiness-item {
+  border: var(--border-thin);
+  background-color: var(--color-white);
+  padding: var(--space-3);
+}
+
+.readiness-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--tap-min);
+  cursor: pointer;
+}
+
+.readiness-row input[type='checkbox'] {
+  width: 22px;
+  height: 22px;
+  min-height: 22px;
+  accent-color: var(--color-black);
+}
+
+.readiness-name {
+  font-family: var(--font-display);
+  font-weight: var(--weight-display);
+  font-size: 1.05rem;
+}
+
+.readiness-guidance {
+  font-size: 0.85rem;
+  font-weight: var(--weight-body-light);
+  max-width: 78ch;
+}
+
+.living-form {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+  align-items: end;
+}
+
+.living-lines {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.living-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  border-bottom: 1px solid var(--color-ink);
+  padding: var(--space-2) 0;
+}
+
+.living-line-label {
+  font-size: 0.85rem;
+}
+
+.living-line-value {
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.living-line-total {
+  border-bottom: none;
+  border-top: var(--border-strong);
+}
+
+.living-line-total .living-line-label {
+  font-family: var(--font-display);
+  font-weight: var(--weight-display);
+}
+
+.living-year {
+  margin-top: var(--space-3);
+  font-size: 0.8rem;
+  font-weight: var(--weight-mono-medium);
+}
+
+.living-note {
+  margin-top: var(--space-2);
+  font-size: 0.78rem;
+  color: var(--color-ink);
+}
+
+.winter-wrap {
+  margin-top: var(--space-4);
+}
+
+.winter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+.winter-chip {
+  min-height: var(--tap-min);
+}
+
+.winter-guide {
+  border: var(--border-thin);
+  background-color: var(--color-white);
+  padding: var(--space-4);
+  min-height: 6rem;
+}
+
+.winter-stop {
+  font-size: 0.75rem;
+  font-weight: var(--weight-mono-medium);
+  letter-spacing: 0.08em;
+  border-bottom: 2px solid var(--color-yellow);
+  display: inline-block;
+  padding-bottom: var(--space-1);
+  margin-bottom: var(--space-3);
+}
+
+.winter-layers {
+  margin: 0;
+  padding: 0;
+  padding-left: var(--space-5);
+  display: grid;
+  gap: var(--space-2);
+  font-size: 0.9rem;
 }

@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { createMorphParticles } from './morphParticles.js';
-import { createGlobeFlight, DESTINATIONS } from './globeFlight.js';
+import { createGlobeFlight, DESTINATIONS, latLonToVector3, EARTH_RADIUS } from './globeFlight.js';
 import { createStudyElements } from './studyElements.js';
 
 const PALETTE = {
@@ -119,6 +119,10 @@ export function initScene() {
       powerPreference: 'high-performance'
     });
   } catch {
+    const fallback = document.createElement('div');
+    fallback.className = 'webgl-fallback panel panel-cream';
+    fallback.textContent = '3D globe unavailable on this device. Every calculator, checklist, and guide on this page works without it.';
+    root.append(fallback);
     setStatus('3D unavailable · static guide active');
     return null;
   }
@@ -127,6 +131,85 @@ export function initScene() {
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
   renderer.setSize(window.innerWidth, window.innerHeight, false);
   root.appendChild(renderer.domElement);
+
+  const curtain = document.createElement('div');
+  curtain.className = 'webgl-curtain';
+  root.append(curtain);
+  let curtainFaded = false;
+  function fadeCurtain() {
+    if (curtainFaded) return;
+    curtainFaded = true;
+    curtain.classList.add('webgl-curtain--hidden');
+    window.setTimeout(() => curtain.remove(), 900);
+  }
+
+  const overlay = document.createElement('div');
+  overlay.className = 'scene-markers';
+  const tooltip = document.createElement('div');
+  tooltip.className = 'scene-tooltip mono';
+  tooltip.hidden = true;
+  overlay.append(tooltip);
+  const chips = DESTINATIONS.map((city) => {
+    const chip = document.createElement('button');
+    chip.type = 'button';
+    chip.className = 'scene-marker';
+    chip.setAttribute('aria-label', `Focus ${city.name} on the globe`);
+    chip.addEventListener('click', () => selectCity(city));
+    chip.addEventListener('pointerenter', () => showTooltip(chip, city));
+    chip.addEventListener('pointerleave', hideTooltip);
+    chip.addEventListener('focus', () => showTooltip(chip, city));
+    chip.addEventListener('blur', hideTooltip);
+    overlay.append(chip);
+    return { city, chip, screen: { x: 0, y: 0 } };
+  });
+  root.append(overlay);
+
+  function showTooltip(chip, city) {
+    const entry = chips.find((item) => item.chip === chip);
+    if (!entry) return;
+    tooltip.textContent = city.name;
+    tooltip.style.left = `${entry.screen.x}px`;
+    tooltip.style.top = `${Math.max(24, entry.screen.y - 10)}px`;
+    tooltip.hidden = false;
+  }
+
+  function hideTooltip() {
+    tooltip.hidden = true;
+  }
+
+  const worldHelper = new THREE.Vector3();
+  function updateCityOverlay() {
+    const progress = getScrollProgress();
+    const reveal = progress >= 0.45 && state ? 1 : 0;
+    if (!reveal || !state || !globe.object.visible) {
+      for (const entry of chips) entry.chip.style.display = 'none';
+      hideTooltip();
+      return;
+    }
+    const positions = globe.getMarkerWorldPositions();
+    const radius = EARTH_RADIUS * (positions.scale || 1);
+    const cameraDistance = camera.position.length();
+    const horizonCos = Math.min(0.999, radius / cameraDistance);
+    const cameraDir = worldHelper.copy(camera.position).normalize();
+    const rect = renderer.domElement.getBoundingClientRect();
+    for (const entry of positions.markers) {
+      const chipEntry = chips.find((item) => item.city.id === entry.city.id);
+      if (!chipEntry) continue;
+      const normalized = entry.world.clone().normalize();
+      const facing = normalized.dot(cameraDir);
+      if (facing <= horizonCos + 0.02) {
+        chipEntry.chip.style.display = 'none';
+        continue;
+      }
+      const projected = entry.world.clone().project(camera);
+      const x = (projected.x * 0.5 + 0.5) * rect.width;
+      const y = (-projected.y * 0.5 + 0.5) * rect.height;
+      chipEntry.screen.x = x;
+      chipEntry.screen.y = y;
+      chipEntry.chip.style.display = 'block';
+      chipEntry.chip.style.transform = `translate3d(${Math.round(x)}px, ${Math.round(y)}px, 0)`;
+    }
+  }
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
@@ -208,6 +291,8 @@ export function initScene() {
   function renderStatic() {
     updateScene(getScrollProgress(), 0, false);
     renderer.render(scene, camera);
+    updateCityOverlay();
+    fadeCurtain();
   }
 
   let rafId = 0;
@@ -218,6 +303,7 @@ export function initScene() {
     const elapsed = (now - startTime) / 1000;
     updateScene(getScrollProgress(), elapsed, true);
     renderer.render(scene, camera);
+    updateCityOverlay();
     sampleFps(now);
     rafId = window.requestAnimationFrame(tick);
   }
