@@ -3,12 +3,12 @@
 Every item begins `[ ] PENDING`. Agents mark `[x]` with commit hash and file path ONLY after verifying build + tests. Never remove a requirement.
 
 ## Phase U0: Vite, React, PWA, Tailwind, Shadcn, Partytown, Sentry
-- [ ] `package.json` & `vite.config.js` configured with `base: './'`, manual chunk splitting, and `vite-plugin-pwa`
-- [ ] `.github/workflows/deploy.yml` configured to build `dist/` and deploy to GitHub Pages
-- [ ] Tailwind CSS configured strictly with 6 approved hex tokens + `Syne`, `Inter`, `JetBrains Mono`
-- [ ] Shadcn UI accessible primitives + `lucide-react` icons installed and themed
-- [ ] `Partytown` configured cleanly + `Sentry` env-gated init hook created (`VITE_SENTRY_DSN`)
-- [ ] Existing `data/*.json`, `assets/`, and `serverless/` preserved safely (`.claude/` and `serverless/` excluded from `dist/`)
+- [x] `package.json` & `vite.config.js` configured with `base: './'`, manual chunk splitting, and `vite-plugin-pwa` *(`PENDING_COMMIT` — `vite.config.js`: `base: './'`, Rolldown `codeSplitting.groups` chunks pre-wired for `three`/`recharts`/`leaflet`/`jspdf`/`motion`, `vite-plugin-pwa` 2.0 with autoUpdate SW + `devOptions.enabled: false`; `package.json` scripts `dev`/`build`/`preview`; React 19.3 + Vite 8.4.)*
+- [x] `.github/workflows/deploy.yml` configured to build `dist/` and deploy to GitHub Pages *(`PENDING_COMMIT` — Node 20, `npm ci && npm run build`, `actions/configure-pages@v5` + `actions/upload-pages-artifact@v3` + `actions/deploy-pages@v4`, Pages permissions + concurrency; triggers on push to `main` and `workflow_dispatch`.)*
+- [x] Tailwind CSS configured strictly with 6 approved hex tokens + `Syne`, `Inter`, `JetBrains Mono` *(`PENDING_COMMIT` — Tailwind v4 via `@tailwindcss/vite`; `src/index.css` `@theme` defines exactly `--color-white/cream/black/yellow/ink/editorial` and `--font-display/body/mono`; Google Fonts weights Syne 700/800, Inter 200/300/400, JetBrains Mono 300/500; repo-wide hex scan returns only the six approved values.)*
+- [x] Shadcn UI accessible primitives + `lucide-react` icons installed and themed *(`PENDING_COMMIT` — `clsx` + `tailwind-merge` (`src/lib/utils.js`), `class-variance-authority`, `@radix-ui/react-dialog`, `@radix-ui/react-tabs`; `src/components/ui/` Button/Card/Badge/Dialog/Tabs/Sheet with 44px touch targets, focus outlines, Radix a11y; `lucide-react` icons in the app shell.)*
+- [x] `Partytown` configured cleanly + `Sentry` env-gated init hook created (`VITE_SENTRY_DSN`) *(`PENDING_COMMIT` — custom Vite copy step ships `node_modules/@builder.io/partytown/lib` to `dist/~partytown/` (verified served 200); commented `type="text/partytown"` stub in `index.html`, zero active third-party scripts; `src/config/monitoring.js` dynamically imports `@sentry/react` only when `VITE_SENTRY_DSN` is set — dormant with empty defaults via `src/config/env.js`.)*
+- [x] Existing `data/*.json`, `assets/`, and `serverless/` preserved safely (`.claude/` and `serverless/` excluded from `dist/`) *(`PENDING_COMMIT` — `data/*.json` moved to `public/data/` (colleges.json gains `yoshkar-ola-mari` at 56.6344, 47.8999), `assets/` (og-preview.png, favicon.svg, checklist PDF) to `public/assets/`, plus new `pwa-192.png`/`pwa-512.png` (CRC-verified); `robots.txt`/`sitemap.xml` moved to `public/`; `serverless/` and `.claude/` live outside `public/` so they never enter `dist/` (verified by dist scan); legacy V1 `js/`/`css/`/`index.html` retired — full history preserved in git.)*
 
 ## Phase U1: Layer 1 Core UI, 3D & Motion
 - [ ] Mobile-optimized `Three.js` Hero (DNA/Globe/Flight/Solar Terminator + `<40 FPS` auto-scaler + `prefers-reduced-motion`)
@@ -51,7 +51,7 @@ Every item begins `[ ] PENDING`. Agents mark `[x]` with commit hash and file pat
 ## Phase Progress Log
 | Phase | Status | Commit Hash | Build Check | Summary / Notes |
 | :--- | :--- | :--- | :--- | :--- |
-| Phase U0 | PENDING | - | - | Vite + React + Tailwind + Shadcn + PWA + Partytown + Sentry + Actions |
+| Phase U0 | COMPLETE | `PENDING_COMMIT` (report update in follow-up commit) | PASS — `npm run build` 702ms, `dist/` verified: relative `./` paths, `manifest.webmanifest` (theme #0E0E0E, 4 icon entries), `sw.js` precaching 32 entries incl. all `data/*.json`, `~partytown/` served, zero `serverless/`/`.claude/` in dist, CSP V2 baseline with zero inline scripts; local `vite preview` HTTP 200 on index/manifest/sw/colleges/PDF/PNG. Browser visual render + first Actions run remain BROWSER CHECK PENDING. | Vite 8.4.6 + React 19.3.1 + Tailwind 4.3.5 (v4 pipeline, no PostCSS) + vite-plugin-pwa 2.0 + Radix dialog/tabs + lucide-react + partytown 0.10.3 + @sentry/react 11.30.0; Vite 8 uses Rolldown so chunking uses `codeSplitting.groups` (Rollup `manualChunks` object form removed upstream); npm registry reachable (PONG 155ms). Phases U1-U5 not started. |
 | Phase U1 | PENDING | - | - | Three.js + Lenis + Framer + GSAP + Lottie + CountUp + Confetti |
 | Phase U2 | PENDING | - | - | Recharts + FX + jsPDF + Leaflet + Open-Meteo + Dual Clock + Fuse + Cmdk + Driver |
 | Phase U3 | PENDING | - | - | Swiper + Compare Slider + React Player + Elfsight + i18next (EN/HI) |

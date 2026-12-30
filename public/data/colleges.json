@@ -49,7 +49,7 @@
     "name": "Volgograd State Medical University",
     "city": "Volgograd",
     "destinationId": "volgograd",
-    "lat": 48.7080,
+    "lat": 48.708,
     "lon": 44.5133,
     "annualTuitionRub": 235000,
     "hostelRub": 54000,
@@ -86,5 +86,27 @@
       "Frequent winter daylight variation to plan for"
     ],
     "imagePlaceholder": "[SAMPLE DATA] ./assets/placeholders/spbsmu-st-petersburg.jpg"
+  },
+  {
+    "id": "yoshkar-ola-mari",
+    "dataLabel": "[SAMPLE DATA]",
+    "name": "Mari State University",
+    "city": "Yoshkar-Ola",
+    "destinationId": "yoshkar-ola",
+    "lat": 56.6344,
+    "lon": 47.8999,
+    "annualTuitionRub": 250000,
+    "hostelRub": 58000,
+    "yearlyFoodInr": 82000,
+    "avgWinterC": -11,
+    "indianMess": "Student-run kitchen (verify)",
+    "medium": "English",
+    "nmcStatus": "NMC listed — verify current cycle",
+    "highlights": [
+      "Government university founded in 1932",
+      "Lower cost of living than Moscow and St. Petersburg",
+      "Compact city with walkable access to campus"
+    ],
+    "imagePlaceholder": "[SAMPLE DATA] ./assets/placeholders/yoshkar-ola-mari.jpg"
   }
 ]
