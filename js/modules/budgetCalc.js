@@ -1,4 +1,4 @@
-import { createElement, clearNode, setSafeText } from '../utils/sanitize.js';
+import { createElement, clearNode, formatNumber, setSafeText } from '../utils/sanitize.js';
 import {
   CACHED_RUB_INR_RATE,
   formatInr,
@@ -46,7 +46,9 @@ async function loadLiveRate() {
 
 function calculate(college, inputs) {
   const rate = getActiveRubInrRate();
-  const tuitionAnnualInr = Math.round((Number(college.annualTuitionRub) || 0) * rate);
+  const tuitionRubAnnual = Number(college.annualTuitionRub) || 0;
+  const hostelRubAnnual = inputs.hostelMode === 'custom' ? null : (Number(college.hostelRub) || 0);
+  const tuitionAnnualInr = Math.round(tuitionRubAnnual * rate);
   const hostelAnnualInr = inputs.hostelMode === 'custom'
     ? clampAmount(inputs.hostelCustom)
     : Math.round((Number(college.hostelRub) || 0) * rate);
@@ -60,6 +62,8 @@ function calculate(college, inputs) {
   for (let year = 1; year <= YEARS; year++) {
     rows.push({
       year,
+      tuitionRubAnnual,
+      hostelRubAnnual,
       tuitionAnnualInr,
       hostelAnnualInr,
       foodAnnualInr,
@@ -82,12 +86,12 @@ function calculate(college, inputs) {
   };
 }
 
-function renderBreakdown(calc) {
+function renderBreakdown(calc, college) {
   const output = document.getElementById('budget-output');
   if (!output) return;
   clearNode(output);
 
-  const headerLabels = ['YEAR', 'TUITION', 'HOSTEL', 'FOOD', 'VISA + FLIGHT', 'TOTAL'];
+  const headerLabels = ['YEAR', 'TUITION (RUB)', 'HOSTEL (RUB)', 'TUITION (INR)', 'HOSTEL (INR)', 'FOOD (INR)', 'VISA + FLIGHT (INR)', 'TOTAL (INR)'];
   const thead = createElement('thead');
   const headRow = createElement('tr', { className: 'mono' });
   for (const label of headerLabels) headRow.append(createElement('th', { scope: 'col', text: label }));
@@ -98,6 +102,8 @@ function renderBreakdown(calc) {
     const tr = createElement('tr');
     const cells = [
       String(row.year),
+      row.tuitionRubAnnual === null ? '-' : formatNumber(row.tuitionRubAnnual),
+      row.hostelRubAnnual === null ? '-' : formatNumber(row.hostelRubAnnual),
       formatInr(row.tuitionAnnualInr),
       formatInr(row.hostelAnnualInr),
       formatInr(row.foodAnnualInr),
@@ -125,6 +131,10 @@ function renderBreakdown(calc) {
   ]);
 
   output.append(
+    createElement('p', {
+      className: 'filter-label mono print-college',
+      text: `ACTIVE UNIVERSITY: ${college.name}, ${college.city} [SAMPLE DATA]`
+    }),
     createElement('div', { className: 'panel panel-white budget-table-wrap' }, [table]),
     totalBlock
   );
@@ -168,7 +178,7 @@ function recalculate(colleges) {
   if (!college) return;
 
   const calc = calculate(college, readInputs());
-  renderBreakdown(calc);
+  renderBreakdown(calc, college);
 
   const summary = buildBudgetSummary(college, calc);
   setSharedValue('budgetSummary', summary);
@@ -208,6 +218,11 @@ export async function initBudgetCalc(colleges) {
       syncCustomFieldState();
       recalculate(list);
     });
+  }
+
+  const printButton = document.getElementById('print-fee-sheet');
+  if (printButton) {
+    printButton.addEventListener('click', () => window.print());
   }
 
   syncCustomFieldState();

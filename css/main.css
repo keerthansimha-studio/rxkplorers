@@ -845,9 +845,23 @@ button {
 
 .budget-table {
   width: 100%;
-  min-width: 560px;
+  min-width: 720px;
   border-collapse: collapse;
   font-size: 0.78rem;
+}
+
+.budget-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.budget-actions .btn {
+  min-height: var(--tap-min);
+}
+
+.print-footer {
+  display: none;
 }
 
 .budget-table th,
@@ -1537,5 +1551,131 @@ body.modal-open {
 
   .reel-card {
     padding: var(--space-3);
+  }
+}
+
+/* Sprint 5: printable fee sheet. Screen shows the full site; print emits a
+   black-ink-only six-year sheet for the active university. */
+@media print {
+  @page {
+    margin: 12mm;
+  }
+
+  body {
+    background-color: #FFFFFF !important;
+    color: #0E0E0E !important;
+  }
+
+  canvas {
+    display: none !important;
+  }
+
+  .site-header,
+  .site-nav,
+  .site-footer,
+  #live-proof,
+  #hero,
+  #journey,
+  #destinations,
+  #city-focus,
+  #explore,
+  #compare,
+  #eligibility,
+  #safety,
+  #reels,
+  #lead,
+  #ground-rules,
+  .float-actions,
+  #assistant-root,
+  #reel-modal-root,
+  .scroll-cue,
+  #budget-form,
+  #print-fee-sheet {
+    display: none !important;
+  }
+
+  #budget {
+    display: block !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    min-height: 0 !important;
+  }
+
+  #budget .section-block {
+    display: block !important;
+    max-width: none !important;
+  }
+
+  #budget .section-intro {
+    background-color: #FFFFFF !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 0 10px !important;
+  }
+
+  #budget .section-intro p,
+  #budget h2,
+  #fx-status,
+  .print-college,
+  .budget-total-label,
+  .budget-total-value,
+  .budget-total-note {
+    color: #0E0E0E !important;
+  }
+
+  #budget .section-index {
+    font-size: 9pt !important;
+  }
+
+  .budget-table-wrap {
+    overflow: visible !important;
+    border: none !important;
+    padding: 0 !important;
+    background-color: #FFFFFF !important;
+  }
+
+  .budget-table {
+    min-width: 0 !important;
+    width: 100% !important;
+    font-size: 8.5pt !important;
+  }
+
+  .budget-table th,
+  .budget-table td {
+    border: 1px solid #0E0E0E !important;
+    background-color: #FFFFFF !important;
+    color: #0E0E0E !important;
+    padding: 3px 5px !important;
+    white-space: normal !important;
+  }
+
+  .budget-table thead th {
+    border-bottom: 1px solid #0E0E0E !important;
+    font-size: 7.5pt !important;
+  }
+
+  .budget-total {
+    background-color: #FFFFFF !important;
+    border: 1px solid #0E0E0E !important;
+    padding: 8px 12px !important;
+  }
+
+  .budget-total-value {
+    font-size: 16pt !important;
+  }
+
+  .sample-badge {
+    background-color: #FFFFFF !important;
+    color: #0E0E0E !important;
+    border: 1px solid #0E0E0E !important;
+  }
+
+  #budget .print-footer {
+    display: block !important;
+    margin-top: 14px;
+    padding-top: 6px;
+    border-top: 1px solid #0E0E0E;
+    font-size: 8pt;
+    color: #0E0E0E !important;
   }
 }
