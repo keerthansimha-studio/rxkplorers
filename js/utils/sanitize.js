@@ -5,10 +5,10 @@
 
 const SAFE_TAGS = new Set([
   'a', 'abbr', 'article', 'aside', 'b', 'button', 'caption', 'code', 'dd', 'div',
-  'dl', 'dt', 'em', 'figcaption', 'figure', 'footer', 'h1', 'h2', 'h3', 'h4',
-  'header', 'hr', 'label', 'li', 'main', 'nav', 'ol', 'option', 'p', 'pre',
+  'dl', 'dt', 'em', 'figcaption', 'figure', 'footer', 'form', 'h1', 'h2', 'h3', 'h4',
+  'header', 'hr', 'input', 'label', 'legend', 'li', 'main', 'nav', 'ol', 'option', 'p', 'pre',
   'section', 'select', 'small', 'span', 'strong', 'sub', 'sup', 'table', 'tbody',
-  'td', 'th', 'thead', 'time', 'tr', 'ul'
+  'td', 'textarea', 'th', 'thead', 'time', 'tr', 'ul'
 ]);
 
 const SAFE_ATTRS = new Set([
@@ -165,4 +165,15 @@ export function createSafeYouTubeEmbed(id, title = 'Video preview') {
   iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
   iframe.setAttribute('allowfullscreen', '');
   return iframe;
+}
+
+/**
+ * wa.me deep link for a digits-only international number with an encoded brief.
+ * Returns null for placeholder or malformed numbers so broken links never render.
+ */
+export function createSafeWhatsAppLink(number, briefText) {
+  const digits = sanitizeText(number, 15).replace(/\D/g, '');
+  if (!/^\d{10,15}$/.test(digits)) return null;
+  const text = sanitizeText(briefText, 1800);
+  return `https://wa.me/${digits}?text=${encodeURIComponent(text)}`;
 }

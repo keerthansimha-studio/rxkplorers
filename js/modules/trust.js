@@ -4,7 +4,7 @@ const SCAM_URL = './data/scamTraps.json';
 const ROADMAP_URL = './data/roadmap.json';
 const FETCH_TIMEOUT_MS = 5000;
 
-const FALLBACK_SCAMS = [
+export const FALLBACK_SCAMS = [
   {
     id: 'bilingual-medium', title: 'Bilingual and 3+3 medium promises', category: 'MEDIUM TRAP',
     warning: 'Ask for the medium of instruction for every year in writing before paying.',
@@ -30,7 +30,7 @@ const FALLBACK_ROADMAP = [
   { step: 5, id: 'registration', title: 'Hostel & Registration', summary: 'Complete enrolment and hostel allotment.', documents: ['Hostel slip', 'Fee receipts'] }
 ];
 
-async function fetchJson(url, fallback) {
+export async function fetchJson(url, fallback) {
   const controller = new AbortController();
   const timer = window.setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
   try {

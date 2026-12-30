@@ -44,6 +44,7 @@
           <a href="#eligibility">Eligibility</a>
           <a href="#safety">Warnings</a>
           <a href="#reels">Reels</a>
+          <a href="#lead">Checklist</a>
         </nav>
       </div>
     </header>
@@ -324,9 +325,64 @@
         </div>
       </section>
 
+      <section id="lead" class="stage-section" aria-labelledby="lead-title">
+        <div class="section-block">
+          <div class="section-intro panel panel-black">
+            <p class="section-index mono">10 / LEAD &amp; CHECKLIST</p>
+            <h2 id="lead-title">Get the 2026 checklist and a WhatsApp brief</h2>
+            <p>Submit the form to receive the <strong>2026 Russia MBBS Reality &amp; Document Checklist</strong> download and a pre-filled WhatsApp brief. Numbers are validated as 10-digit Indian mobiles; one submission per 30 seconds.</p>
+          </div>
+          <form id="lead-form" class="lead-form panel panel-cream" aria-label="Lead form for checklist and WhatsApp brief">
+            <div class="filter-field">
+              <label for="lead-name" class="filter-label mono">FULL NAME</label>
+              <input id="lead-name" name="name" type="text" maxlength="80" autocomplete="name">
+            </div>
+            <div class="filter-field">
+              <label for="lead-calling" class="filter-label mono">CALLING NUMBER</label>
+              <input id="lead-calling" name="callingNumber" type="tel" maxlength="16" inputmode="tel" autocomplete="tel-national" placeholder="10 digits, starts 6-9">
+            </div>
+            <div class="filter-field">
+              <label for="lead-whatsapp" class="filter-label mono">WHATSAPP NUMBER</label>
+              <input id="lead-whatsapp" name="whatsappNumber" type="tel" maxlength="16" inputmode="tel" autocomplete="tel-national" placeholder="10 digits, starts 6-9">
+              <label for="lead-same" class="lead-same-label">
+                <input id="lead-same" name="sameAsCalling" type="checkbox"> Same as calling number
+              </label>
+            </div>
+            <div class="filter-field">
+              <label for="lead-state" class="filter-label mono">STATE / CITY</label>
+              <input id="lead-state" name="stateCity" type="text" maxlength="80" autocomplete="address-level2">
+            </div>
+            <div class="filter-field">
+              <label for="lead-neet" class="filter-label mono">NEET STATUS</label>
+              <select id="lead-neet" name="neetStatus">
+                <option value="qualified">Qualified</option>
+                <option value="appearing">Appearing</option>
+                <option value="not-appeared">Not Appeared</option>
+              </select>
+            </div>
+            <div class="filter-field">
+              <label for="lead-college" class="filter-label mono">PREFERRED COLLEGE</label>
+              <select id="lead-college" name="preferredCollege"></select>
+            </div>
+            <div class="visually-hidden" aria-hidden="true">
+              <label for="lead-company">Company</label>
+              <input id="lead-company" name="company_website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Get checklist + WhatsApp brief</button>
+              <button type="reset" class="btn btn-outline">Clear</button>
+            </div>
+          </form>
+          <div id="pdf-slot" class="pdf-slot panel panel-white">
+            <button type="button" class="btn btn-outline" id="pdf-locked" disabled>Checklist download activates after a valid submission</button>
+          </div>
+          <div id="lead-output" aria-live="polite"></div>
+        </div>
+      </section>
+
       <section id="ground-rules" class="stage-section" aria-labelledby="ground-rules-title">
         <div class="section-intro panel panel-black">
-          <p class="section-index mono">10 / GROUND RULES</p>
+          <p class="section-index mono">11 / GROUND RULES</p>
           <h2 id="ground-rules-title">One layout, all the details</h2>
           <p>Cost data, NMC rules, scam warnings, and campus lifestyle stay in one unified flow. There is no separate mode for students and parents.</p>
           <div class="rule-grid">
@@ -360,6 +416,8 @@
     </footer>
   </div>
 
+  <div id="assistant-root"></div>
+  <div id="float-actions" class="float-actions"></div>
   <div id="reel-modal-root"></div>
 
   <script type="module" src="./js/main.js"></script>

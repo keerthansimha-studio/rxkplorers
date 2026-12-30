@@ -9,8 +9,11 @@ import { initBudgetCalc } from './modules/budgetCalc.js';
 import { initEligibility } from './modules/eligibility.js';
 import { initTrust } from './modules/trust.js';
 import { initReels } from './modules/reels.js';
+import { captureUtmSource, initLeadPipeline, initStickyCta } from './modules/leadPipeline.js';
+import { initAssistant } from './modules/assistant.js';
 
 async function boot() {
+  captureUtmSource();
   initLiveRussia();
   initTrust();
   initReels();
@@ -18,6 +21,9 @@ async function boot() {
   initColleges();
   initEligibility(colleges);
   initBudgetCalc(colleges);
+  initLeadPipeline(colleges);
+  initStickyCta();
+  initAssistant(colleges);
 }
 
 if (document.readyState === 'loading') {
