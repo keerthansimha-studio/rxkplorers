@@ -22,6 +22,7 @@ export function useLenis() {
       prevent: (node) => node.hasAttribute?.('data-lenis-prevent')
     });
 
+    window.__rxLenis = lenis;
     lenis.on('scroll', ScrollTrigger.update);
     const raf = (time) => lenis.raf(time * 1000);
     gsap.ticker.add(raf);
@@ -30,6 +31,7 @@ export function useLenis() {
     return () => {
       gsap.ticker.remove(raf);
       lenis.destroy();
+      if (window.__rxLenis === lenis) delete window.__rxLenis;
     };
   }, []);
 }

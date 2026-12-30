@@ -1,9 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useColleges } from '../../hooks/useColleges.js';
-
-const FETCH_TIMEOUT_MS = 5000;
-const WEATHER_CACHE_TTL_MS = 10 * 60 * 1000;
-const weatherCache = new Map();
+import { fetchCityWeather, formatTemp } from '../../lib/weather.js';
 
 function formatClock(timeZone, now) {
   try {
@@ -19,39 +16,11 @@ function formatClock(timeZone, now) {
   }
 }
 
-async function fetchTemperature(city) {
-  const cached = weatherCache.get(city.id);
-  if (cached && Date.now() - cached.time < WEATHER_CACHE_TTL_MS) return cached.data;
-  const controller = new AbortController();
-  const timer = window.setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
-  const url = `https://api.open-meteo.com/v1/forecast?latitude=${city.lat}&longitude=${city.lon}&current=temperature_2m&timezone=auto`;
-  try {
-    const response = await fetch(url, { signal: controller.signal });
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    const json = await response.json();
-    const temp = Number(json?.current?.temperature_2m);
-    const data = { temp: Number.isFinite(temp) ? temp : null, live: true };
-    weatherCache.set(city.id, { time: Date.now(), data });
-    return data;
-  } catch {
-    const data = { temp: Number.isFinite(city.avgWinterC) ? city.avgWinterC : null, live: false };
-    weatherCache.set(city.id, { time: Date.now(), data });
-    return data;
-  } finally {
-    window.clearTimeout(timer);
-  }
-}
-
-function formatTemp(temp) {
-  if (!Number.isFinite(temp)) return 'Unavailable';
-  const rounded = Math.round(temp);
-  return `${rounded > 0 ? '+' : ''}${rounded}°C`;
-}
-
 /**
- * Unified honest proof bar: IST vs MSK clocks plus live open-meteo temperature
- * with a 5s timeout and the sample winter-average fallback. Also publishes the
- * current city temperature to the winter guide via onWeatherSync.
+ * Unified honest proof bar: IST vs MSK dual clock plus live open-meteo
+ * temperature with a 5s timeout and the sample winter-average fallback.
+ * Also publishes the current city temperature to the winter guide via
+ * onWeatherSync.
  */
 export default function LiveRussiaProofBar({ selectedCity, onWeatherSync }) {
   const { data: colleges } = useColleges();
@@ -71,7 +40,7 @@ export default function LiveRussiaProofBar({ selectedCity, onWeatherSync }) {
     if (!city) return undefined;
     let cancelled = false;
     setWeatherLabel(city.name);
-    fetchTemperature(city).then((result) => {
+    fetchCityWeather(city).then((result) => {
       if (cancelled) return;
       setWeather(result);
       onWeatherSync?.({ city: city.name, tempC: result.temp, live: result.live, avgWinterC: city.avgWinterC ?? null });
@@ -88,11 +57,11 @@ export default function LiveRussiaProofBar({ selectedCity, onWeatherSync }) {
       <div className="mx-auto grid max-w-6xl grid-cols-2 gap-4 px-5 py-4 sm:grid-cols-4">
         <div>
           <p className="font-mono text-[10px] tracking-widest text-cream/80">NEW DELHI / IST</p>
-          <p className="font-mono text-lg font-medium text-white">{formatClock('Asia/Kolkata', now)}</p>
+          <p className="font-mono text-lg font-medium text-white" data-testid="clock-ist">{formatClock('Asia/Kolkata', now)}</p>
         </div>
         <div>
           <p className="font-mono text-[10px] tracking-widest text-cream/80">MOSCOW / MSK</p>
-          <p className="font-mono text-lg font-medium text-white">{formatClock('Europe/Moscow', now)}</p>
+          <p className="font-mono text-lg font-medium text-white" data-testid="clock-msk">{formatClock('Europe/Moscow', now)}</p>
         </div>
         <div>
           <p className="font-mono text-[10px] tracking-widest text-cream/80">{weatherLabel.toUpperCase()} TEMP</p>

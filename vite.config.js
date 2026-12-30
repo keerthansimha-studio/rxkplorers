@@ -90,14 +90,14 @@ export default defineConfig({
     sourcemap: false,
     rollupOptions: {
       output: {
-        // Vite 8 (Rolldown) manual chunk groups: heavy libraries stay in
-        // separate files that later phases lazy-load via React.lazy.
+        // Vite 8 (Rolldown) chunk groups. Only eagerly-used libraries are
+        // pinned to named chunks; on-demand libraries (recharts, jspdf,
+        // leaflet, cmdk/fuse, driver.js) rely on their React.lazy / dynamic
+        // import() boundaries so shared helpers never leak into their chunks.
         codeSplitting: {
           groups: [
             { name: 'three', test: /[\\/]node_modules[\\/]three[\\/]/ },
-            { name: 'recharts', test: /[\\/]node_modules[\\/]recharts[\\/]/ },
             { name: 'leaflet', test: /[\\/]node_modules[\\/]leaflet[\\/]/ },
-            { name: 'jspdf', test: /[\\/]node_modules[\\/]jspdf[\\/]/ },
             { name: 'motion', test: /[\\/]node_modules[\\/]motion[\\/]/ },
             { name: 'framer', test: /[\\/]node_modules[\\/]framer-motion[\\/]/ },
             { name: 'gsap', test: /[\\/]node_modules[\\/]gsap[\\/]/ },

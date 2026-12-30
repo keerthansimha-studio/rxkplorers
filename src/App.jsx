@@ -1,10 +1,14 @@
-import { useCallback, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
-import { Coffee, GraduationCap, MapPin, ShieldAlert, Wallet } from 'lucide-react';
+import { Coffee, GraduationCap, MapPin, Search, ShieldAlert, Wallet } from 'lucide-react';
 import LiveRussiaProofBar from './components/sections/LiveRussiaProofBar.jsx';
 import HeroSection from './components/sections/HeroSection.jsx';
 import StatsBand from './components/sections/StatsBand.jsx';
+import ParentTour from './components/sections/ParentTour.jsx';
+import CostCalculator from './components/sections/CostCalculator.jsx';
+import FeeEstimatePdf from './components/sections/FeeEstimatePdf.jsx';
 import EligibilityChecker from './components/sections/EligibilityChecker.jsx';
+import MapSection from './components/sections/MapSection.jsx';
 import ScamDetector from './components/sections/ScamDetector.jsx';
 import AdmissionRoadmap from './components/sections/AdmissionRoadmap.jsx';
 import ReadinessTracker from './components/sections/ReadinessTracker.jsx';
@@ -15,17 +19,37 @@ import './styles/hero.css';
 
 initMonitoring();
 
+const CommandPalette = lazy(() => import('./components/ui/CommandPalette.jsx'));
+
 const NAV_ITEMS = [
   { label: 'Route', href: '#route', icon: MapPin },
-  { label: 'Budget', href: '#eligibility', icon: Wallet },
-  { label: 'Safety', href: '#safety', icon: ShieldAlert },
-  { label: 'Campus', href: '#living', icon: GraduationCap }
+  { label: 'Budget', href: '#budget', icon: Wallet },
+  { label: 'Map', href: '#map', icon: GraduationCap },
+  { label: 'Safety', href: '#safety', icon: ShieldAlert }
 ];
 
 export default function App() {
   useLenis();
   const [selectedCity, setSelectedCity] = useState(null);
   const [weather, setWeather] = useState(null);
+  const [paletteOpen, setPaletteOpen] = useState(false);
+  const [paletteMounted, setPaletteMounted] = useState(false);
+
+  const openPalette = useCallback(() => {
+    setPaletteMounted(true);
+    setPaletteOpen(true);
+  }, []);
+
+  useEffect(() => {
+    function onKeyDown(event) {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault();
+        openPalette();
+      }
+    }
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [openPalette]);
 
   const handleSelectCity = useCallback((city) => {
     // The proof bar needs coordinates plus the sample winter average fallback.
@@ -51,7 +75,7 @@ export default function App() {
               <Coffee className="h-5 w-5" aria-hidden="true" />
               <span className="font-display text-lg font-extrabold tracking-tight">RxKplorers</span>
             </a>
-            <nav aria-label="Primary navigation" className="hidden items-center gap-1 sm:flex">
+            <nav aria-label="Primary navigation" className="hidden items-center gap-1 lg:flex">
               {NAV_ITEMS.map(({ label, href, icon: Icon }) => (
                 <a
                   key={label}
@@ -63,7 +87,19 @@ export default function App() {
                 </a>
               ))}
             </nav>
-            <span className="font-mono text-[10px] tracking-widest text-ink">V2 / LAYER 1</span>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                id="nav-search"
+                onClick={openPalette}
+                className="inline-flex min-h-[44px] items-center gap-2 border border-black bg-white px-3 font-mono text-xs font-medium text-black hover:bg-yellow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
+              >
+                <Search className="h-4 w-4" aria-hidden="true" />
+                Search Universities
+                <span className="hidden text-ink sm:inline">Ctrl+K</span>
+              </button>
+              <span className="hidden font-mono text-[10px] tracking-widest text-ink md:inline">V2 / LAYER 2</span>
+            </div>
           </div>
         </header>
 
@@ -72,7 +108,11 @@ export default function App() {
         <main>
           <HeroSection activeCityId={selectedCity?.id} onSelectCity={handleSelectCity} />
           <StatsBand />
+          <ParentTour />
+          <CostCalculator />
+          <FeeEstimatePdf />
           <EligibilityChecker />
+          <MapSection />
           <ScamDetector />
           <AdmissionRoadmap />
           <ReadinessTracker />
@@ -81,9 +121,15 @@ export default function App() {
 
         <footer className="border-t border-editorial bg-cream">
           <div className="mx-auto max-w-6xl px-5 py-6 font-mono text-xs text-ink">
-            RXKPLORERS V2 · LAYER 1 · SAMPLE DATA THROUGHOUT · VERIFY CURRENT CYCLES BEFORE PAYMENTS
+            RXKPLORERS V2 · LAYER 2 · SAMPLE DATA THROUGHOUT · VERIFY CURRENT CYCLES BEFORE PAYMENTS
           </div>
         </footer>
+
+        {paletteMounted ? (
+          <Suspense fallback={null}>
+            <CommandPalette open={paletteOpen} onOpenChange={setPaletteOpen} />
+          </Suspense>
+        ) : null}
       </div>
     </MotionConfig>
   );
