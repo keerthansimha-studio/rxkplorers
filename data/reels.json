@@ -1,0 +1,46 @@
+[
+  {
+    "id": "dorm-tour",
+    "dataLabel": "[SAMPLE DATA]",
+    "category": "Dorm Tour",
+    "title": "Hostel room and shared corridors",
+    "caption": "Poster slot for a vertical walkthrough of a sample student hostel room and common area.",
+    "posterTheme": "cream",
+    "videoSrc": null,
+    "youtubeId": null,
+    "assetHint": "[SAMPLE DATA] Add ./assets/videos/dorm-tour.mp4 or an 11-char YouTube ID"
+  },
+  {
+    "id": "snow-check",
+    "dataLabel": "[SAMPLE DATA]",
+    "category": "Snow Check",
+    "title": "January walk to class",
+    "caption": "Poster slot for a winter morning clip showing snow cover, boots, and the walk to campus.",
+    "posterTheme": "black",
+    "videoSrc": null,
+    "youtubeId": null,
+    "assetHint": "[SAMPLE DATA] Add ./assets/videos/snow-check.mp4 or an 11-char YouTube ID"
+  },
+  {
+    "id": "indian-mess",
+    "dataLabel": "[SAMPLE DATA]",
+    "category": "Indian Mess",
+    "title": "What the mess counter serves",
+    "caption": "Poster slot for a vertical clip of an Indian mess counter and weekly meal routine.",
+    "posterTheme": "yellow",
+    "videoSrc": null,
+    "youtubeId": null,
+    "assetHint": "[SAMPLE DATA] Add ./assets/videos/indian-mess.mp4 or an 11-char YouTube ID"
+  },
+  {
+    "id": "classes",
+    "dataLabel": "[SAMPLE DATA]",
+    "category": "Classes",
+    "title": "A lecture and anatomy lab",
+    "caption": "Poster slot for a classroom and dissection-lab preview from the first year.",
+    "posterTheme": "white",
+    "videoSrc": null,
+    "youtubeId": null,
+    "assetHint": "[SAMPLE DATA] Add ./assets/videos/classes.mp4 or an 11-char YouTube ID"
+  }
+]

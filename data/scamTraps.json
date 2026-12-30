@@ -1,0 +1,57 @@
+[
+  {
+    "id": "bilingual-medium",
+    "title": "Bilingual and 3+3 medium promises",
+    "category": "MEDIUM TRAP",
+    "warning": "Some offers describe a bilingual track or a 3+3 language split without stating the language used in lectures and clinical rotations for each year. Ask for the medium of instruction in writing before you pay.",
+    "checks": [
+      "Official medium-of-instruction letter listing every year of the programme",
+      "Language used in clinical wards and exams",
+      "Whether the degree is awarded in English or Russian"
+    ]
+  },
+  {
+    "id": "scholarship-claims",
+    "title": "Fake full government scholarship claims",
+    "category": "SCHOLARSHIP TRAP",
+    "warning": "A promise of a full government scholarship that also asks for an agent fee or an advance transfer to a personal account needs written verification from the university and the scholarship body.",
+    "checks": [
+      "Scholarship notice on the university or government domain",
+      "Fee receipts issued in the university's name",
+      "Named bank beneficiary matching the university, never an individual"
+    ]
+  },
+  {
+    "id": "hostel-hike",
+    "title": "Second-year hostel fee hikes",
+    "category": "FEE TRAP",
+    "warning": "A low first-year hostel quote can rise in later years. Ask for the published hostel tariff for all six years and the rules that govern any change.",
+    "checks": [
+      "Year-wise hostel fee sheet for years one to six",
+      "Written contract stating who sets the hostel tariff",
+      "Whether utilities, bedding, and registration are included"
+    ]
+  },
+  {
+    "id": "nmc-status",
+    "title": "Unverified NMC recognition statements",
+    "category": "RECOGNITION TRAP",
+    "warning": "Recognition applies to a specific university, programme, and graduating cohort. Verify the exact institution and course against the current NMC list.",
+    "checks": [
+      "Exact university and programme name on the current NMC list",
+      "Applicable cohort year and any transition rules",
+      "NEET and PCB requirements for returning to practice in India"
+    ]
+  },
+  {
+    "id": "bundled-receipts",
+    "title": "Agent charges bundled into tuition receipts",
+    "category": "PAYMENT TRAP",
+    "warning": "Ask for separate receipts for university tuition, hostel, and any consulting service, each showing the payer, payee, and purpose.",
+    "checks": [
+      "University receipt for tuition paid directly to the university account",
+      "Separate invoice for any consulting fee",
+      "Written refund and deferral terms before transfer"
+    ]
+  }
+]

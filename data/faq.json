@@ -1,0 +1,86 @@
+[
+  {
+    "id": "fees",
+    "category": "FEES",
+    "question": "What does the full programme cost?",
+    "keywords": ["fee", "fees", "cost", "tuition", "budget", "money", "expensive", "lakh", "rupees", "payment", "installment"],
+    "answer": "Tuition varies by university. The explorer lists four sample universities with per-year tuition, hostel, and food figures, and the budget calculator converts them into a six-year rupee total at the current exchange rate. Ask every university for an official year-wise fee sheet before transferring anything, and keep tuition receipts in the university's name."
+  },
+  {
+    "id": "nmc-rules",
+    "category": "NMC RULES",
+    "question": "What does NMC require to practice in India afterwards?",
+    "keywords": ["nmc", "mci", "fmge", "next", "screening", "practice", "india", "register", "license", "recognition"],
+    "answer": "For Indian students planning to practice in India, the baseline is NEET-UG qualification plus 50% aggregate in Physics, Chemistry, and Biology (40% for reserved categories). After graduating abroad, clearing the FMGE or its NExT successor is required for registration with the State Medical Council. Verify the current NMC notice and the university's status on the current list before applying."
+  },
+  {
+    "id": "hostel",
+    "category": "HOSTEL",
+    "question": "What is student housing like?",
+    "keywords": ["hostel", "housing", "dorm", "dormitory", "room", "accommodation", "rent", "apartment", "flat"],
+    "answer": "Sample universities run shared hostel blocks with common kitchens and laundry rooms, billed per year. First-year quotes can rise later, so request the year-wise hostel tariff for all six years and the rules that govern changes. Private flats near campus are an alternative some senior students choose after the first year."
+  },
+  {
+    "id": "indian-mess",
+    "category": "INDIAN MESS",
+    "question": "Is Indian food available on campus?",
+    "keywords": ["mess", "food", "indian", "canteen", "veg", "vegetarian", "cooking", "meal", "kitchen", "dal", "roti"],
+    "answer": "Most universities with large Indian cohorts run an Indian mess or a canteen counter with vegetarian options, and shared hostel kitchens cover the rest. The explorer lists the mess arrangement noted for each sample university. Confirm the current mess menu and monthly cost directly with the international student office."
+  },
+  {
+    "id": "winter-gear",
+    "category": "WINTER GEAR",
+    "question": "What winter clothing should I pack?",
+    "keywords": ["winter", "cold", "snow", "jacket", "thermal", "clothes", "clothing", "pack", "packing", "boots", "gloves", "gear"],
+    "answer": "Winters in Moscow, Kazan, Volgograd, and St. Petersburg stay below zero for months, so pack thermal base layers, a heavy insulated jacket, waterproof boots, gloves, a cap that covers the ears, and moisturiser for dry indoor heating. Buy bulky items locally after arrival if luggage weight is a problem; budget cities sell adequate gear cheaper than importing it."
+  },
+  {
+    "id": "weather",
+    "category": "WEATHER",
+    "question": "How cold does it really get?",
+    "keywords": ["weather", "temperature", "cold", "degrees", "snow", "minus", "climate", "summer"],
+    "answer": "The proof bar on this page shows the live temperature for each city right now. Sample cities commonly see months of sub-zero weather in winter and short warm summers. The explorer lists a winter-average figure per city so you can compare Kazan and St. Petersburg against Moscow and Volgograd before choosing."
+  },
+  {
+    "id": "visa",
+    "category": "VISA",
+    "question": "How does the student visa process work?",
+    "keywords": ["visa", "embassy", "consulate", "invitation", "passport", "stamp", "vfs", "appointment"],
+    "answer": "After the university issues the official invitation letter, you apply for the student visa at the Russian consulate or its visa centre with your passport, invitation, proof of funds, and medical documents. Keep copies of the submitted file and the stamped visa. Check the consulate's current document list because requirements are updated periodically."
+  },
+  {
+    "id": "registration",
+    "category": "REGISTRATION",
+    "question": "What paperwork follows after landing in Russia?",
+    "keywords": ["registration", "migration", "landing", "arrival", "police", "documents", "after", "reach", "report"],
+    "answer": "Arrival starts hostel allotment, university enrolment, a medical check, and local migration registration handled with the university's international office. Carry original documents in hand luggage, keep copies of every receipt, and note the registration deadline the office gives you, since overstaying it creates avoidable legal trouble."
+  },
+  {
+    "id": "timeline",
+    "category": "TIMELINE",
+    "question": "What is the admission timeline from application to hostel?",
+    "keywords": ["timeline", "steps", "process", "roadmap", "admission", "apply", "application", "order", "stages"],
+    "answer": "Five steps: application with your passport copy, 12th marksheet, and NEET scorecard; the university invitation letter with the fee sheet; the student visa; departure with originals in hand luggage; then hostel allotment, enrolment, and registration. The roadmap section on this page lists the documents to keep ready at each step."
+  },
+  {
+    "id": "agent-safety",
+    "category": "SCAM CHECKS",
+    "question": "How do I check whether an agent or offer is genuine?",
+    "keywords": ["agent", "scam", "fraud", "fake", "scholarship", "offer", "verify", "genuine", "cheat", "advance"],
+    "answer": "Verify three things before money moves: the scholarship or admission claim on the university or government domain, receipts issued in the university's name with a named institutional bank beneficiary, and the medium of instruction in writing for every year. The scam detector section on this page lists the common traps and the exact checks to run."
+  },
+  {
+    "id": "neet-appearing",
+    "category": "ELIGIBILITY",
+    "question": "Can I apply while my NEET result is pending?",
+    "keywords": ["neet", "appearing", "pending", "result", "qualify", "eligible", "apply", "exam"],
+    "answer": "You can shortlist universities and gather documents while your NEET result is pending, but the NMC baseline requires NEET qualification for Indian students who plan to return and practice in India, so admission decisions should wait for the result. Run the eligibility checker on this page to see where you stand against the four basics."
+  },
+  {
+    "id": "medium",
+    "category": "MEDIUM",
+    "question": "Which language are the classes taught in?",
+    "keywords": ["medium", "language", "english", "russian", "taught", "classes", "bilingual", "instruction"],
+    "answer": "English-medium programmes exist, but some offers mix Russian-language clinical years or describe bilingual tracks. Ask for the medium of instruction in writing for every year, including the language used in hospital wards and exams, because weak Russian in clinical years affects patient interaction and university exams."
+  }
+]

@@ -1,0 +1,45 @@
+/* Design tokens. Only the six approved hex values appear in this project. */
+:root {
+  /* Color */
+  --color-white: #FFFFFF;
+  --color-cream: #F6F1E7;
+  --color-black: #0E0E0E;
+  --color-yellow: #FFD400;
+  --color-ink: #4A473F;
+  --color-border: #1C1C1C;
+
+  /* Typography */
+  --font-display: 'Syne', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --weight-display: 700;
+  --weight-display-heavy: 800;
+  --weight-body-light: 300;
+  --weight-body: 400;
+  --weight-mono-light: 300;
+  --weight-mono-medium: 500;
+
+  /* Spacing scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+
+  /* Layout */
+  --container-max: 1180px;
+  --gutter: clamp(1rem, 4vw, 3rem);
+  --border-thin: 1px solid var(--color-border);
+  --border-strong: 2px solid var(--color-border);
+  --tap-min: 44px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 160ms;
+  --duration-mid: 320ms;
+}
