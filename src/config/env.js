@@ -1,6 +1,6 @@
 /**
  * Public client configuration. Every value comes from import.meta.env.VITE_*
- * with an empty safe default committed to git. Zero secrets live here —
+ * with an empty safe default committed to git. Zero secrets live here:
  * private keys stay in serverless/ environment stores.
  */
 const raw = (name) => import.meta.env[name] || '';

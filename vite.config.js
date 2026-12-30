@@ -98,7 +98,11 @@ export default defineConfig({
             { name: 'recharts', test: /[\\/]node_modules[\\/]recharts[\\/]/ },
             { name: 'leaflet', test: /[\\/]node_modules[\\/]leaflet[\\/]/ },
             { name: 'jspdf', test: /[\\/]node_modules[\\/]jspdf[\\/]/ },
-            { name: 'motion', test: /[\\/]node_modules[\\/]motion[\\/]/ }
+            { name: 'motion', test: /[\\/]node_modules[\\/]motion[\\/]/ },
+            { name: 'framer', test: /[\\/]node_modules[\\/]framer-motion[\\/]/ },
+            { name: 'gsap', test: /[\\/]node_modules[\\/]gsap[\\/]/ },
+            { name: 'lenis', test: /[\\/]node_modules[\\/]lenis[\\/]/ },
+            { name: 'lottie', test: /[\\/]node_modules[\\/](lottie-react|lottie-web)[\\/]/ }
           ]
         }
       }
