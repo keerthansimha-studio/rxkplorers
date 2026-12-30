@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-/p5/yqyTwnpEtTnpJ3xOXj0jEzeUUerzbwNcDT7wnTA='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://i.ytimg.com; connect-src 'self' https://api.open-meteo.com https://open.er-api.com https://script.google.com https://script.googleusercontent.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com; object-src 'none'">
+  <meta name="description" content="Plan MBBS in Russia with clear six-year costs, NMC rules, winter conditions, and city details in one unified guide.">
+  <title>RXKPLORERS — MBBS in Russia, planned in the open</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400&amp;family=JetBrains+Mono:wght@300;500&amp;family=Syne:wght@700;800&amp;display=swap">
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="stylesheet" href="./css/main.css">
+  <link rel="stylesheet" href="./css/animations.css">
+  <script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
+    "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.12.5/index.js"
+  }
+}
+</script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div id="scene-root" class="scene-root" aria-hidden="true"></div>
+
+  <div class="content-layer">
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="wordmark" href="#top" aria-label="RXKPLORERS home">
+          <span class="wordmark-name">RXKPLORERS</span>
+          <span class="wordmark-sub mono">INDIA → RUSSIA</span>
+        </a>
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="#journey">Route</a>
+          <a href="#destinations">Cities</a>
+          <a href="#city-focus">City focus</a>
+          <a href="#ground-rules">Ground rules</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section id="hero" class="hero" aria-labelledby="hero-title">
+        <div class="hero-inner">
+          <p class="eyebrow mono">MBBS IN RUSSIA / PLANNING DESK</p>
+          <h1 id="hero-title">See the whole route before you commit.</h1>
+          <p class="hero-lead">Russian medical universities, six-year costs, NMC rules, winter conditions, and campus life in one clear flow.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#journey">Start with the route</a>
+            <a class="btn btn-outline" href="#city-focus">Jump to city focus</a>
+          </div>
+          <p id="scene-status" class="scene-status mono" role="status" aria-live="polite">Loading 3D route scene…</p>
+          <p class="scroll-cue mono" aria-hidden="true">SCROLL TO MORPH <span class="scroll-cue-line"></span></p>
+        </div>
+      </section>
+
+      <section id="journey" class="stage-section" aria-labelledby="journey-title">
+        <div class="section-grid">
+          <div class="section-intro panel panel-cream">
+            <p class="section-index mono">01 / ROUTE</p>
+            <h2 id="journey-title">A path you can check step by step</h2>
+            <p>Each part of the decision sits in the same flow, so fees, eligibility rules, and daily life can be read together.</p>
+          </div>
+          <div class="step-list">
+            <article class="step-card panel panel-white">
+              <p class="step-number mono">01</p>
+              <h3>Shortlist</h3>
+              <p>Compare universities by annual tuition, hostel charges, food costs, and language of instruction.</p>
+            </article>
+            <article class="step-card panel panel-white">
+              <p class="step-number mono">02</p>
+              <h3>Check the rules</h3>
+              <p>Review NMC requirements against your PCB marks, NEET result, and passport before paying an agent.</p>
+            </article>
+            <article class="step-card panel panel-white">
+              <p class="step-number mono">03</p>
+              <h3>Budget six years</h3>
+              <p>Add tuition, hostel, food, visa, and flights in rupees for the full course, including winter years.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="destinations" class="stage-section" aria-labelledby="destinations-title">
+        <div class="section-grid">
+          <div class="section-intro panel panel-black">
+            <p class="section-index mono">02 / FLIGHT MAP</p>
+            <h2 id="destinations-title">New Delhi to three Russian cities</h2>
+            <p>The 3D scene draws flight arcs from New Delhi to Moscow, Kazan, and Volgograd. Select a city here or click a marker on the globe.</p>
+            <p class="origin-line mono">ORIGIN · NEW DELHI 28.6100° N, 77.2000° E</p>
+          </div>
+          <div class="city-list" role="group" aria-label="Destination cities">
+            <button type="button" class="city-button panel panel-white" data-city="moscow">
+              <span class="city-button-name">Moscow</span>
+              <span class="city-button-coords mono">55.7558° N, 37.6173° E</span>
+              <span class="city-button-action mono">FOCUS CITY →</span>
+            </button>
+            <button type="button" class="city-button panel panel-white" data-city="kazan">
+              <span class="city-button-name">Kazan</span>
+              <span class="city-button-coords mono">55.7961° N, 49.1064° E</span>
+              <span class="city-button-action mono">FOCUS CITY →</span>
+            </button>
+            <button type="button" class="city-button panel panel-white" data-city="volgograd">
+              <span class="city-button-name">Volgograd</span>
+              <span class="city-button-coords mono">48.7080° N, 44.5133° E</span>
+              <span class="city-button-action mono">FOCUS CITY →</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section id="city-focus" class="stage-section" aria-labelledby="city-focus-heading">
+        <div class="focus-panel panel panel-cream">
+          <p class="section-index mono">03 / CITY FOCUS</p>
+          <h2 id="city-focus-heading">Selected destination</h2>
+          <p id="city-focus-title" class="focus-title">Select a city on the globe or in the list above.</p>
+          <p id="city-focus-coords" class="focus-coords mono">—</p>
+          <p id="city-focus-note" class="focus-note">Live weather from open-meteo.com and university cards connect here in Sprint 2.</p>
+        </div>
+      </section>
+
+      <section id="ground-rules" class="stage-section" aria-labelledby="ground-rules-title">
+        <div class="section-intro panel panel-black">
+          <p class="section-index mono">04 / GROUND RULES</p>
+          <h2 id="ground-rules-title">One layout, all the details</h2>
+          <p>Cost data, NMC rules, scam warnings, and campus lifestyle stay in one unified flow. There is no separate mode for students and parents.</p>
+          <div class="rule-grid">
+            <div class="rule-item">
+              <h3>Transparent fees</h3>
+              <p>Tuition, hostel, and food figures shown with their currency and year.</p>
+            </div>
+            <div class="rule-item">
+              <h3>NMC rules</h3>
+              <p>Recognition status and eligibility criteria stated plainly.</p>
+            </div>
+            <div class="rule-item">
+              <h3>Scam warnings</h3>
+              <p>Common agent traps and hidden charges listed before payment.</p>
+            </div>
+            <div class="rule-item">
+              <h3>Campus lifestyle</h3>
+              <p>Winter conditions, Indian mess options, and daily student life.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span class="wordmark-name">RXKPLORERS</span>
+        <p>Static planning guide. No account, no tracking scripts.</p>
+        <a href="#top">Back to top</a>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module" src="./js/three/sceneManager.js"></script>
+</body>
+</html>
