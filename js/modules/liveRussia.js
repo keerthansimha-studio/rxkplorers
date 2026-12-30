@@ -1,5 +1,5 @@
 import { createElement, clearNode, formatNumber, setSafeText } from '../utils/sanitize.js';
-import { CACHED_RUB_INR_RATE, formatInr, sixYearEstimate } from '../utils/collegeMath.js';
+import { formatInr, rateLineText, sixYearEstimate } from '../utils/collegeMath.js';
 
 const IST_ZONE = 'Asia/Kolkata';
 const RUSSIA_ZONE = 'Europe/Moscow';
@@ -10,6 +10,7 @@ const COLLEGES_URL = './data/colleges.json';
 const weatherCache = new Map();
 let activeController = null;
 let activeCity = null;
+let lastCollege = null;
 let colleges = [];
 
 function formatClock(timeZone) {
@@ -134,14 +135,14 @@ function renderFocusCard(college) {
     return;
   }
 
-  const cost = formatInr(sixYearEstimate(college, CACHED_RUB_INR_RATE));
+  const cost = formatInr(sixYearEstimate(college));
   const badge = createElement('span', {
     className: 'sample-badge mono',
     text: '[SAMPLE DATA]'
   });
   const title = createElement('h3', { className: 'focus-card-title', text: college.name });
   const metaRows = [
-    ['6-YEAR ESTIMATE', `${cost} at 1 RUB = 1.05 INR`],
+    ['6-YEAR ESTIMATE', `${cost} at ${rateLineText()}`],
     ['TUITION / YEAR', `${formatNumber(college.annualTuitionRub)} RUB`],
     ['HOSTEL / YEAR', `${formatNumber(college.hostelRub)} RUB`],
     ['FOOD / YEAR', formatInr(college.yearlyFoodInr)],
@@ -175,6 +176,7 @@ async function handleCitySelection(city) {
   if (cityLabel) setSafeText(cityLabel, `RUSSIA / ${city.name.toUpperCase()}`, 60);
 
   const college = colleges.find((item) => item.destinationId === city.id || item.city === city.name);
+  lastCollege = college || null;
   renderFocusCard(college);
 
   const noteEl = document.getElementById('city-focus-note');
@@ -201,6 +203,9 @@ export async function initLiveRussia() {
 
   window.addEventListener('rx:cityselect', (event) => {
     handleCitySelection(event.detail);
+  });
+  window.addEventListener('rx:fxupdate', () => {
+    if (lastCollege) renderFocusCard(lastCollege);
   });
 
   // Show a live baseline for Moscow before the visitor selects another city.

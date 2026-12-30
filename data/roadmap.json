@@ -1,0 +1,37 @@
+[
+  {
+    "step": 1,
+    "id": "application",
+    "title": "Application",
+    "summary": "Shortlist universities, confirm the current NMC list, and submit the application documents the university requests.",
+    "documents": ["Passport copy", "12th marksheet", "NEET scorecard", "Medical fitness certificate"]
+  },
+  {
+    "step": 2,
+    "id": "invitation",
+    "title": "University Invitation",
+    "summary": "Check the invitation letter for the exact programme, medium of instruction, tuition amount, and hostel fee before accepting.",
+    "documents": ["Official invitation letter", "Tuition and hostel fee sheet", "Medium-of-instruction confirmation"]
+  },
+  {
+    "step": 3,
+    "id": "visa",
+    "title": "Visa",
+    "summary": "Apply for the student visa with the invitation and passport, then keep copies of the submitted file and visa stamp.",
+    "documents": ["Student visa application", "Invitation letter", "Passport valid for the full course period", "Proof of funds"]
+  },
+  {
+    "step": 4,
+    "id": "departure",
+    "title": "Departure",
+    "summary": "Book travel after the visa is stamped, carry original documents in hand luggage, and plan arrival during the university's reporting window.",
+    "documents": ["Original certificates", "Visa and migration documents", "University contact details", "Initial living budget"]
+  },
+  {
+    "step": 5,
+    "id": "registration",
+    "title": "Hostel & Registration",
+    "summary": "Complete hostel allotment, university enrolment, medical check, and local registration, then keep copies of every receipt.",
+    "documents": ["Hostel allotment slip", "Enrolment confirmation", "Medical check record", "All fee receipts"]
+  }
+]

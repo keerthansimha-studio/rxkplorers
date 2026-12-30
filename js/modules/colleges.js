@@ -1,5 +1,5 @@
 import { createElement, clearNode, formatNumber, setSafeText } from '../utils/sanitize.js';
-import { CACHED_RUB_INR_RATE, formatInr, sixYearEstimate } from '../utils/collegeMath.js';
+import { formatInr, rateLineText, sixYearEstimate } from '../utils/collegeMath.js';
 import { DESTINATIONS } from '../three/globeFlight.js';
 
 const COLLEGES_URL = './data/colleges.json';
@@ -8,7 +8,7 @@ const MAX_COMPARE = 3;
 const MIN_COMPARE = 2;
 
 // Offline stand-in with the same [SAMPLE DATA] figures, used only if the JSON fetch fails.
-const FALLBACK_COLLEGES = [
+export const FALLBACK_COLLEGES = [
   {
     dataLabel: '[SAMPLE DATA]', id: 'sechenov-moscow', name: 'Sechenov University', city: 'Moscow',
     destinationId: 'moscow', lat: 55.7558, lon: 37.6173, annualTuitionRub: 340000, hostelRub: 72000,
@@ -49,7 +49,7 @@ const state = {
   filters: { budget: 0, city: 'all', winter: 'all' }
 };
 
-async function fetchColleges() {
+export async function fetchColleges() {
   const controller = new AbortController();
   const timer = window.setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
   try {
@@ -68,7 +68,7 @@ async function fetchColleges() {
 function getFilteredColleges() {
   const { budget, city, winter } = state.filters;
   return state.colleges.filter((college) => {
-    const cost = sixYearEstimate(college, CACHED_RUB_INR_RATE);
+    const cost = sixYearEstimate(college);
     if (budget > 0 && cost > budget) return false;
     if (city !== 'all' && college.city !== city) return false;
     if (winter !== 'all' && Number(college.avgWinterC) < Number(winter)) return false;
@@ -108,7 +108,7 @@ function toggleCompare(id) {
 }
 
 function buildCollegeCard(college) {
-  const cost = formatInr(sixYearEstimate(college, CACHED_RUB_INR_RATE));
+  const cost = formatInr(sixYearEstimate(college));
   const selected = state.selectedIds.includes(college.id);
 
   const badge = createElement('span', {
@@ -230,7 +230,7 @@ function renderTray() {
 
 function buildComparisonColumn(college) {
   const rows = [
-    ['6-YEAR ESTIMATE', formatInr(sixYearEstimate(college, CACHED_RUB_INR_RATE))],
+    ['6-YEAR ESTIMATE', formatInr(sixYearEstimate(college))],
     ['ANNUAL TUITION', `${formatNumber(college.annualTuitionRub)} RUB`],
     ['HOSTEL / YEAR', `${formatNumber(college.hostelRub)} RUB`],
     ['FOOD / YEAR', formatInr(college.yearlyFoodInr)],
@@ -270,7 +270,7 @@ function renderComparison() {
 
   const note = createElement('p', {
     className: 'compare-note mono',
-    text: 'Estimate = 6 × ((tuition + hostel) × 1.05 + annual food). Visa and flights are not included; live FX arrives in Sprint 3.'
+    text: 'Estimate = 6 × ((tuition + hostel) × active rate + annual food). Visa and flights are handled in the budget calculator.'
   });
   result.append(columns, note);
 }
@@ -298,10 +298,21 @@ function bindFilters() {
   if (submit) submit.addEventListener('click', renderComparison);
 }
 
+function syncRateNote() {
+  const note = document.getElementById('explore-rate-note');
+  if (note) setSafeText(note, `SIX-YEAR ESTIMATE · ${rateLineText().toUpperCase()} · TUITION + HOSTEL + FOOD`, 180);
+}
+
 export async function initColleges() {
   state.colleges = await fetchColleges();
   bindFilters();
+  syncRateNote();
   renderGrid();
   renderTray();
   renderComparison();
+  window.addEventListener('rx:fxupdate', () => {
+    syncRateNote();
+    renderGrid();
+    renderComparison();
+  });
 }

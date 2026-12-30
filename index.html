@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-5KVpfAyBbjyQDaULjZjcvKNTScbbNEd5IihwXiRMWIQ='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://i.ytimg.com; connect-src 'self' https://api.open-meteo.com https://open.er-api.com https://script.google.com https://script.googleusercontent.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-5KVpfAyBbjyQDaULjZjcvKNTScbbNEd5IihwXiRMWIQ='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://i.ytimg.com; media-src 'self'; connect-src 'self' https://api.open-meteo.com https://open.er-api.com https://script.google.com https://script.googleusercontent.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com; object-src 'none'">
   <meta name="description" content="Plan MBBS in Russia with clear six-year costs, NMC rules, winter conditions, and city details in one unified guide.">
   <title>RXKPLORERS — MBBS in Russia, planned in the open</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -40,7 +40,10 @@
           <a href="#destinations">Cities</a>
           <a href="#live-proof">Live clocks</a>
           <a href="#explore">Colleges</a>
-          <a href="#ground-rules">Ground rules</a>
+          <a href="#budget">Budget</a>
+          <a href="#eligibility">Eligibility</a>
+          <a href="#safety">Warnings</a>
+          <a href="#reels">Reels</a>
         </nav>
       </div>
     </header>
@@ -158,7 +161,7 @@
             <p class="section-index mono">04 / COLLEGE EXPLORER</p>
             <h2 id="explore-title">Four universities, side by side</h2>
             <p>All figures below are <strong>[SAMPLE DATA]</strong> for layout testing. Verify tuition, hostel, and NMC recognition with the university and the current NMC cycle before payment.</p>
-            <p class="rate-note mono">SIX-YEAR ESTIMATE · CACHED RATE 1 RUB = 1.05 INR · TUITION + HOSTEL + FOOD</p>
+            <p id="explore-rate-note" class="rate-note mono">SIX-YEAR ESTIMATE · CACHED RATE 1 RUB = 1.05 INR · TUITION + HOSTEL + FOOD</p>
           </div>
 
           <form id="college-filters" class="filter-bar panel panel-cream" aria-label="Filter universities">
@@ -210,9 +213,120 @@
         </div>
       </section>
 
+      <section id="budget" class="stage-section" aria-labelledby="budget-title">
+        <div class="section-block">
+          <div class="section-intro panel panel-black">
+            <p class="section-index mono">06 / SIX-YEAR BUDGET</p>
+            <h2 id="budget-title">Build the six-year rupee total</h2>
+            <p>Choose a university and set your own hostel, food, and annual travel allowance. Tuition and hostel base figures are <strong>[SAMPLE DATA]</strong>; the exchange rate is labelled LIVE or CACHED ESTIMATE.</p>
+            <p id="fx-status" class="rate-note mono" role="status" aria-live="polite">Reading RUB to INR rate…</p>
+          </div>
+          <form id="budget-form" class="budget-form panel panel-cream" aria-label="Six-year budget inputs">
+            <div class="filter-field">
+              <label for="budget-college" class="filter-label mono">UNIVERSITY</label>
+              <select id="budget-college" name="college"></select>
+            </div>
+            <div class="filter-field">
+              <label for="budget-hostel" class="filter-label mono">HOUSING</label>
+              <select id="budget-hostel" name="hostel">
+                <option value="hostel">University hostel ([SAMPLE DATA] rate)</option>
+                <option value="custom">Own annual housing figure (INR)</option>
+              </select>
+            </div>
+            <div class="filter-field">
+              <label for="budget-hostel-custom" class="filter-label mono">ANNUAL HOUSING (INR)</label>
+              <input id="budget-hostel-custom" name="hostelCustom" type="number" min="0" max="2000000" step="1000" value="0" inputmode="numeric" disabled>
+            </div>
+            <div class="filter-field">
+              <label for="budget-food" class="filter-label mono">FOOD PLAN</label>
+              <select id="budget-food" name="food">
+                <option value="sample">Indian mess ([SAMPLE DATA] rate)</option>
+                <option value="custom">Own annual food figure (INR)</option>
+              </select>
+            </div>
+            <div class="filter-field">
+              <label for="budget-food-custom" class="filter-label mono">ANNUAL FOOD (INR)</label>
+              <input id="budget-food-custom" name="foodCustom" type="number" min="0" max="2000000" step="1000" value="0" inputmode="numeric" disabled>
+            </div>
+            <div class="filter-field">
+              <label for="budget-travel" class="filter-label mono">VISA + FLIGHT ALLOWANCE / YEAR (INR)</label>
+              <input id="budget-travel" name="travel" type="number" min="0" max="1000000" step="1000" value="60000" inputmode="numeric">
+            </div>
+          </form>
+          <div id="budget-output" class="budget-output" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section id="eligibility" class="stage-section" aria-labelledby="eligibility-title">
+        <div class="section-block">
+          <div class="section-intro panel panel-black">
+            <p class="section-index mono">07 / NMC ELIGIBILITY CHECK</p>
+            <h2 id="eligibility-title">Check the four basics first</h2>
+            <p>NMC rules for Indian students who plan to practice in India are stated in plain terms. No phone number is collected here.</p>
+          </div>
+          <form id="eligibility-form" class="eligibility-form panel panel-cream" aria-label="Four-step eligibility check">
+            <div class="filter-field">
+              <label for="elig-pcb" class="filter-label mono">01 / 12TH PCB PERCENTAGE</label>
+              <input id="elig-pcb" name="pcb" type="number" min="0" max="100" step="0.5" inputmode="decimal" placeholder="e.g. 55">
+            </div>
+            <div class="filter-field">
+              <label for="elig-neet" class="filter-label mono">02 / NEET STATUS</label>
+              <select id="elig-neet" name="neet">
+                <option value="qualified">Qualified</option>
+                <option value="appearing">Appearing</option>
+                <option value="not-appeared">Not Appeared</option>
+              </select>
+            </div>
+            <div class="filter-field">
+              <label for="elig-passport" class="filter-label mono">03 / PASSPORT STATUS</label>
+              <select id="elig-passport" name="passport">
+                <option value="valid">Valid passport</option>
+                <option value="applying">Applying</option>
+                <option value="none">Not yet applied</option>
+              </select>
+            </div>
+            <div class="filter-field">
+              <label for="elig-budget" class="filter-label mono">04 / TARGET 6-YEAR BUDGET (INR)</label>
+              <input id="elig-budget" name="budget" type="number" min="0" max="20000000" step="50000" value="3000000" inputmode="numeric">
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Check eligibility</button>
+              <button type="reset" class="btn btn-outline">Clear</button>
+            </div>
+          </form>
+          <div id="eligibility-output" class="eligibility-output" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section id="safety" class="stage-section" aria-labelledby="safety-title">
+        <div class="section-block">
+          <div class="section-intro panel panel-black">
+            <p class="section-index mono">08 / SCAM &amp; TRAP DETECTOR</p>
+            <h2 id="safety-title">Check the offer before paying</h2>
+            <p>Common traps in Russian MBBS admissions, followed by the five steps from application to hostel registration.</p>
+          </div>
+          <div id="scam-list" class="scam-list" aria-live="polite"></div>
+          <div class="roadmap-wrap">
+            <h3 class="subheadline">Admission timeline</h3>
+            <ol id="roadmap-list" class="roadmap-list"></ol>
+          </div>
+        </div>
+      </section>
+
+      <section id="reels" class="stage-section" aria-labelledby="reels-title">
+        <div class="section-block">
+          <div class="section-intro panel panel-black">
+            <p class="section-index mono">09 / VERTICAL PREVIEWS</p>
+            <h2 id="reels-title">Campus life in 9:16</h2>
+            <p>Poster slots for dorm tours, winter checks, Indian mess, and classes. All four are <strong>[SAMPLE DATA]</strong> and open an accessible preview panel.</p>
+          </div>
+          <div id="reel-grid" class="reel-grid" aria-live="polite"></div>
+        </div>
+      </section>
+
       <section id="ground-rules" class="stage-section" aria-labelledby="ground-rules-title">
         <div class="section-intro panel panel-black">
-          <p class="section-index mono">04 / GROUND RULES</p>
+          <p class="section-index mono">10 / GROUND RULES</p>
           <h2 id="ground-rules-title">One layout, all the details</h2>
           <p>Cost data, NMC rules, scam warnings, and campus lifestyle stay in one unified flow. There is no separate mode for students and parents.</p>
           <div class="rule-grid">
@@ -245,6 +359,8 @@
       </div>
     </footer>
   </div>
+
+  <div id="reel-modal-root"></div>
 
   <script type="module" src="./js/main.js"></script>
 </body>

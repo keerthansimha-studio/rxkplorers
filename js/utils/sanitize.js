@@ -137,3 +137,32 @@ export function formatNumber(value) {
   if (!Number.isFinite(number)) return '0';
   return Math.round(number).toLocaleString('en-IN');
 }
+
+/**
+ * Local MP4 player for Phase 2 reel assets. Only relative ./assets/videos/*.mp4
+ * paths are accepted; no external or arbitrary URLs.
+ */
+export function createSafeVideo(src) {
+  const value = sanitizeText(src, 200);
+  if (!/^\.\/assets\/videos\/[A-Za-z0-9._-]+\.mp4$/.test(value) || !isValidSafeUrl(value)) {
+    return null;
+  }
+  const video = document.createElement('video');
+  video.setAttribute('controls', '');
+  video.setAttribute('preload', 'none');
+  video.setAttribute('src', value);
+  return video;
+}
+
+/** Privacy-enhanced YouTube embed for validated 11-character video IDs. */
+export function createSafeYouTubeEmbed(id, title = 'Video preview') {
+  const value = sanitizeText(id, 11);
+  if (!/^[A-Za-z0-9_-]{11}$/.test(value)) return null;
+  const iframe = document.createElement('iframe');
+  iframe.setAttribute('src', `https://www.youtube-nocookie.com/embed/${value}`);
+  iframe.setAttribute('title', sanitizeText(title, 120));
+  iframe.setAttribute('allow', 'accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture');
+  iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+  iframe.setAttribute('allowfullscreen', '');
+  return iframe;
+}

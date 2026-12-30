@@ -1,14 +1,23 @@
 /**
  * Explicit application entry module.
- * The 3D scene self-initializes on import; Sprint 2 modules attach their listeners here.
+ * The 3D scene self-initializes on import; all feature modules attach here.
  */
 import './three/sceneManager.js';
 import { initLiveRussia } from './modules/liveRussia.js';
-import { initColleges } from './modules/colleges.js';
+import { fetchColleges, initColleges } from './modules/colleges.js';
+import { initBudgetCalc } from './modules/budgetCalc.js';
+import { initEligibility } from './modules/eligibility.js';
+import { initTrust } from './modules/trust.js';
+import { initReels } from './modules/reels.js';
 
-function boot() {
+async function boot() {
   initLiveRussia();
+  initTrust();
+  initReels();
+  const colleges = await fetchColleges();
   initColleges();
+  initEligibility(colleges);
+  initBudgetCalc(colleges);
 }
 
 if (document.readyState === 'loading') {
