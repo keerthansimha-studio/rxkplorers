@@ -31,3 +31,10 @@ Target environment: 100% static site served via GitHub Pages. All HTML, CSS, Jav
 ## 5. Network Resilience & Link Hardening
 - Wrap all external `fetch()` calls in an `AbortController` with a 5,000ms maximum timeout and safe static fallbacks.
 - Every external link using `target="_blank"` must include `rel="noopener noreferrer"`.
+
+## 6. Optional Cloudflare Worker CSP Step (Phase 3 AI Counselor only)
+- The AI counselor worker (`serverless/cloudflare-worker-ai.js`) reads `AI_API_KEY`, `AI_ENDPOINT`, `AI_MODEL`, and `ALLOWED_ORIGIN` from Worker environment variables; none of these values are stored client-side.
+- While `CONFIG.ASSISTANT_ENDPOINT` is empty, the assistant runs in local keyword mode and makes no worker request, so no CSP change is needed.
+- When deploying the worker, append exactly ONE origin to `connect-src` in `index.html`: the deployed worker URL itself, for example `https://rxkplorers-counselor.your-subdomain.workers.dev`.
+- Never add a wildcard such as `*.workers.dev` or any other `workers.dev` subdomain; only the single deployed origin, matching `ALLOWED_ORIGIN` set on the worker.
+- The worker enforces POST-only requests, a CORS origin allowlist, a 500-character message cap, a 4-turn history cap, and a per-IP burst guard; it returns sanitized plain text only.

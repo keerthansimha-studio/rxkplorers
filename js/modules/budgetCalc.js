@@ -179,7 +179,7 @@ function renderBreakdown(calc, college) {
   const headerLabels = ['YEAR', 'TUITION (RUB)', 'HOSTEL (RUB)', 'TUITION (INR)', 'HOSTEL (INR)', 'FOOD (INR)', 'VISA + FLIGHT (INR)', 'TOTAL (INR)'];
   const thead = createElement('thead');
   const headRow = createElement('tr', { className: 'mono' });
-  for (const label of headerLabels) headRow.append(createElement('th', { scope: 'col', text: label }));
+  for (const label of headerLabels) headRow.append(createElement('th', { attrs: { scope: 'col' }, text: label }));
   thead.append(headRow);
 
   const tbody = createElement('tbody');
@@ -197,7 +197,7 @@ function renderBreakdown(calc, college) {
     ];
     for (let i = 0; i < cells.length; i++) {
       tr.append(createElement(i === 0 ? 'th' : 'td', {
-        scope: i === 0 ? 'row' : undefined,
+        attrs: i === 0 ? { scope: 'row' } : {},
         className: 'mono',
         text: cells[i]
       }));
