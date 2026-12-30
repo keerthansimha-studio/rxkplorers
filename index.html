@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-/p5/yqyTwnpEtTnpJ3xOXj0jEzeUUerzbwNcDT7wnTA='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://i.ytimg.com; connect-src 'self' https://api.open-meteo.com https://open.er-api.com https://script.google.com https://script.googleusercontent.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-5KVpfAyBbjyQDaULjZjcvKNTScbbNEd5IihwXiRMWIQ='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://i.ytimg.com; connect-src 'self' https://api.open-meteo.com https://open.er-api.com https://script.google.com https://script.googleusercontent.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com; object-src 'none'">
   <meta name="description" content="Plan MBBS in Russia with clear six-year costs, NMC rules, winter conditions, and city details in one unified guide.">
   <title>RXKPLORERS — MBBS in Russia, planned in the open</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,7 +17,8 @@
   "imports": {
     "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
     "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
-    "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.12.5/index.js"
+    "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.12.5/index.js",
+    "gsap/ScrollTrigger": "https://cdn.jsdelivr.net/npm/gsap@3.12.5/ScrollTrigger.js"
   }
 }
 </script>
@@ -37,11 +38,33 @@
         <nav class="site-nav" aria-label="Primary navigation">
           <a href="#journey">Route</a>
           <a href="#destinations">Cities</a>
-          <a href="#city-focus">City focus</a>
+          <a href="#live-proof">Live clocks</a>
+          <a href="#explore">Colleges</a>
           <a href="#ground-rules">Ground rules</a>
         </nav>
       </div>
     </header>
+
+    <section id="live-proof" class="live-proof" aria-label="Live Russia proof bar">
+      <div class="live-proof-inner">
+        <div class="proof-cell">
+          <span class="proof-label mono">INDIA / IST</span>
+          <span id="clock-ist" class="proof-value mono" aria-live="off">--:--:--</span>
+        </div>
+        <div class="proof-cell">
+          <span id="proof-city-label" class="proof-label mono">RUSSIA / CITY</span>
+          <span id="clock-city" class="proof-value mono" aria-live="off">--:--:--</span>
+        </div>
+        <div class="proof-cell">
+          <span class="proof-label mono">CURRENT TEMP</span>
+          <span id="proof-temp" class="proof-value mono" aria-live="polite">Select a city</span>
+        </div>
+        <div class="proof-cell proof-cell-note">
+          <span id="proof-source" class="proof-label mono">SOURCE · OPEN-METEO</span>
+          <span id="proof-status" class="proof-status" aria-live="polite">Live clocks running</span>
+        </div>
+      </div>
+    </section>
 
     <main id="main-content">
       <section id="hero" class="hero" aria-labelledby="hero-title">
@@ -89,8 +112,8 @@
         <div class="section-grid">
           <div class="section-intro panel panel-black">
             <p class="section-index mono">02 / FLIGHT MAP</p>
-            <h2 id="destinations-title">New Delhi to three Russian cities</h2>
-            <p>The 3D scene draws flight arcs from New Delhi to Moscow, Kazan, and Volgograd. Select a city here or click a marker on the globe.</p>
+            <h2 id="destinations-title">New Delhi to four Russian cities</h2>
+            <p>The 3D scene draws flight arcs from New Delhi to Moscow, Kazan, Volgograd, and Saint Petersburg. Select a city here or click a marker on the globe.</p>
             <p class="origin-line mono">ORIGIN · NEW DELHI 28.6100° N, 77.2000° E</p>
           </div>
           <div class="city-list" role="group" aria-label="Destination cities">
@@ -109,6 +132,11 @@
               <span class="city-button-coords mono">48.7080° N, 44.5133° E</span>
               <span class="city-button-action mono">FOCUS CITY →</span>
             </button>
+            <button type="button" class="city-button panel panel-white" data-city="st-petersburg">
+              <span class="city-button-name">Saint Petersburg</span>
+              <span class="city-button-coords mono">59.9311° N, 30.3609° E</span>
+              <span class="city-button-action mono">FOCUS CITY →</span>
+            </button>
           </div>
         </div>
       </section>
@@ -119,7 +147,66 @@
           <h2 id="city-focus-heading">Selected destination</h2>
           <p id="city-focus-title" class="focus-title">Select a city on the globe or in the list above.</p>
           <p id="city-focus-coords" class="focus-coords mono">—</p>
-          <p id="city-focus-note" class="focus-note">Live weather from open-meteo.com and university cards connect here in Sprint 2.</p>
+          <p id="city-focus-note" class="focus-note">Select a city to see its live temperature, local time, and matching university sample card.</p>
+          <div id="city-focus-card" class="focus-card" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section id="explore" class="stage-section" aria-labelledby="explore-title">
+        <div class="explore-inner">
+          <div class="explore-heading panel panel-black">
+            <p class="section-index mono">04 / COLLEGE EXPLORER</p>
+            <h2 id="explore-title">Four universities, side by side</h2>
+            <p>All figures below are <strong>[SAMPLE DATA]</strong> for layout testing. Verify tuition, hostel, and NMC recognition with the university and the current NMC cycle before payment.</p>
+            <p class="rate-note mono">SIX-YEAR ESTIMATE · CACHED RATE 1 RUB = 1.05 INR · TUITION + HOSTEL + FOOD</p>
+          </div>
+
+          <form id="college-filters" class="filter-bar panel panel-cream" aria-label="Filter universities">
+            <div class="filter-field">
+              <label for="filter-budget" class="filter-label mono">MAX 6-YEAR BUDGET (INR)</label>
+              <select id="filter-budget" name="budget">
+                <option value="0">Any budget</option>
+                <option value="2500000">Up to 25,00,000</option>
+                <option value="2800000">Up to 28,00,000</option>
+                <option value="3000000">Up to 30,00,000</option>
+                <option value="3200000">Up to 32,00,000</option>
+              </select>
+            </div>
+            <div class="filter-field">
+              <label for="filter-city" class="filter-label mono">CITY</label>
+              <select id="filter-city" name="city">
+                <option value="all">All cities</option>
+                <option value="Moscow">Moscow</option>
+                <option value="Kazan">Kazan</option>
+                <option value="Volgograd">Volgograd</option>
+                <option value="Saint Petersburg">Saint Petersburg</option>
+              </select>
+            </div>
+            <div class="filter-field">
+              <label for="filter-winter" class="filter-label mono">AVERAGE WINTER TEMP</label>
+              <select id="filter-winter" name="winter">
+                <option value="all">Any winter</option>
+                <option value="-5">-5°C and warmer</option>
+                <option value="-8">-8°C and warmer</option>
+                <option value="-12">-12°C and warmer</option>
+              </select>
+            </div>
+            <button type="reset" class="btn btn-outline filter-reset">Reset filters</button>
+            <p id="filter-count" class="filter-count mono" role="status" aria-live="polite"></p>
+          </form>
+
+          <div id="college-grid" class="bento-grid" aria-live="polite"></div>
+
+          <section id="compare" class="compare-section" aria-labelledby="compare-title">
+            <div class="compare-header panel panel-cream">
+              <p class="section-index mono">05 / SIDE-BY-SIDE COMPARISON</p>
+              <h2 id="compare-title">Compare 2 or 3 universities</h2>
+              <p id="compare-help" class="compare-help" role="status" aria-live="polite">Use the Compare button on any card. Pick two or three to inspect costs, winter, mess, medium, and NMC status together.</p>
+              <div id="compare-tray" class="compare-tray" aria-label="Selected universities for comparison"></div>
+              <button id="compare-submit" type="button" class="btn btn-primary" disabled>Show comparison table</button>
+            </div>
+            <div id="compare-result" class="compare-result" aria-live="polite"></div>
+          </section>
         </div>
       </section>
 
@@ -159,6 +246,6 @@
     </footer>
   </div>
 
-  <script type="module" src="./js/three/sceneManager.js"></script>
+  <script type="module" src="./js/main.js"></script>
 </body>
 </html>

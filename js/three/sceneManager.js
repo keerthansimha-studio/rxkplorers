@@ -25,14 +25,10 @@ function setStatus(message) {
 function updateCityPanel(city) {
   const titleEl = document.getElementById('city-focus-title');
   const coordsEl = document.getElementById('city-focus-coords');
-  const noteEl = document.getElementById('city-focus-note');
 
   if (titleEl) titleEl.textContent = city.name;
   if (coordsEl) {
     coordsEl.textContent = `${city.lat.toFixed(4)}° N, ${city.lon.toFixed(4)}° E`;
-  }
-  if (noteEl) {
-    noteEl.textContent = 'Live weather from open-meteo.com and university cards connect here in Sprint 2.';
   }
 
   for (const button of document.querySelectorAll('[data-city]')) {

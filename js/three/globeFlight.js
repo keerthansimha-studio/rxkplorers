@@ -19,7 +19,8 @@ export const ORIGIN = Object.freeze({
 export const DESTINATIONS = Object.freeze([
   Object.freeze({ id: 'moscow', name: 'Moscow', lat: 55.7558, lon: 37.6173 }),
   Object.freeze({ id: 'kazan', name: 'Kazan', lat: 55.7961, lon: 49.1064 }),
-  Object.freeze({ id: 'volgograd', name: 'Volgograd', lat: 48.708, lon: 44.5133 })
+  Object.freeze({ id: 'volgograd', name: 'Volgograd', lat: 48.708, lon: 44.5133 }),
+  Object.freeze({ id: 'st-petersburg', name: 'Saint Petersburg', lat: 59.9311, lon: 30.3609 })
 ]);
 
 const EARTH_RADIUS = 2.18;
