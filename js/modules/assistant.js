@@ -1,7 +1,8 @@
-import { createElement, clearNode, createSafeWhatsAppLink, sanitizeText } from '../utils/sanitize.js';
+import { createElement, clearNode, createSafeWhatsAppLink, sanitizeText, setSafeText } from '../utils/sanitize.js';
 import { CONFIG, isWhatsAppConfigured } from '../config.js';
 import { formatInr, sixYearEstimate } from '../utils/collegeMath.js';
 import { fetchJson, FALLBACK_SCAMS } from './trust.js';
+import { getSharedValue } from '../utils/state.js';
 
 const FAQ_URL = './data/faq.json';
 const SCAM_URL = './data/scamTraps.json';
@@ -135,6 +136,67 @@ function renderAnswers(list, results, query) {
   }
 }
 
+function isAssistantEndpointConfigured() {
+  return typeof CONFIG.ASSISTANT_ENDPOINT === 'string'
+    && /^https:\/\/\S+/.test(CONFIG.ASSISTANT_ENDPOINT);
+}
+
+function buildContextSummary() {
+  const budget = getSharedValue('budgetSummary');
+  const eligibility = getSharedValue('eligibilitySummary');
+  const target = getSharedValue('targetCollegeId');
+  return cleanParts([budget, eligibility, target ? `target university id: ${target}` : '']);
+}
+
+function cleanParts(parts) {
+  return sanitizeText(parts.filter(Boolean).join(' | '), 600);
+}
+
+let chatHistory = [];
+
+async function askWorker(message) {
+  if (!isAssistantEndpointConfigured()) return null;
+  const controller = new AbortController();
+  const timer = window.setTimeout(() => controller.abort(), 6000);
+  try {
+    const response = await fetch(CONFIG.ASSISTANT_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        message: sanitizeText(message, 500),
+        history: chatHistory.slice(-4),
+        contextSummary: buildContextSummary()
+      }),
+      signal: controller.signal
+    });
+    if (!response.ok) return null;
+    const data = await response.json();
+    const reply = sanitizeText(data && data.reply, 1200);
+    return reply || null;
+  } catch {
+    // Network error, CSP block, timeout, or malformed reply all land here.
+    return null;
+  } finally {
+    window.clearTimeout(timer);
+  }
+}
+
+function renderWorkerReply(list, reply, query) {
+  clearNode(list);
+  list.append(createElement('li', {
+    className: 'assistant-query mono',
+    text: `ASKED: ${sanitizeText(query, 60)}`
+  }));
+  list.append(createElement('li', { className: 'assistant-answer' }, [
+    createElement('span', { className: 'sample-badge mono', text: 'AI COUNSELOR' }),
+    createElement('p', { className: 'assistant-answer-title', text: 'Counselor reply' }),
+    createElement('p', { className: 'assistant-answer-text', text: reply })
+  ]));
+  chatHistory.push({ role: 'user', content: sanitizeText(query, 500) });
+  chatHistory.push({ role: 'assistant', content: reply });
+  chatHistory = chatHistory.slice(-4);
+}
+
 function createDrawer(colleges) {
   const host = document.getElementById('float-actions');
   const root = document.getElementById('assistant-root');
@@ -159,7 +221,7 @@ function createDrawer(colleges) {
   }
 
   const input = createElement('input', {
-    attrs: { type: 'text', id: 'assistant-input', maxlength: '120', placeholder: 'Type fees, NMC, hostel, winter, visa…' }
+    attrs: { type: 'text', id: 'assistant-input', maxlength: '500', placeholder: 'Type fees, NMC, hostel, winter, visa…' }
   });
   input.setAttribute('aria-label', 'Ask a question about MBBS in Russia');
 
@@ -191,11 +253,14 @@ function createDrawer(colleges) {
 
   const resultsList = createElement('ul', { className: 'assistant-results' });
 
+  const modeBadge = createElement('span', { className: 'sample-badge mono assistant-mode', text: 'LOCAL GUIDE' });
+  const statusNote = createElement('p', { className: 'assistant-status mono', text: '' });
   const drawer = createElement('div', { className: 'assistant-drawer panel panel-white' }, [
-    createElement('div', { className: 'assistant-head' }, [title, closeBtn]),
+    createElement('div', { className: 'assistant-head' }, [title, modeBadge, closeBtn]),
     chipsWrap,
     form,
     resultsList,
+    statusNote,
     handoff
   ]);
   drawer.id = 'assistant-drawer';
@@ -252,10 +317,23 @@ function createDrawer(colleges) {
 
   toggle.addEventListener('click', () => (drawer.hidden ? open() : close()));
   closeBtn.addEventListener('click', close);
-  form.addEventListener('submit', (event) => {
+  form.addEventListener('submit', async (event) => {
     event.preventDefault();
     const query = input.value;
-    if (!sanitizeText(query, 120)) return;
+    if (!sanitizeText(query, 500)) return;
+    if (isAssistantEndpointConfigured()) {
+      modeBadge.textContent = 'AI COUNSELOR';
+      const reply = await askWorker(query);
+      if (reply) {
+        renderWorkerReply(resultsList, reply, query);
+        setSafeText(statusNote, 'Reply from AI counselor. Verify current figures with the university before acting.', 140);
+        return;
+      }
+      setSafeText(statusNote, 'AI counselor did not respond in time. Showing the offline guide below.', 140);
+    } else {
+      setSafeText(statusNote, '', 140);
+    }
+    modeBadge.textContent = 'LOCAL GUIDE';
     renderAnswers(resultsList, search(query), query);
   });
 

@@ -51,3 +51,79 @@
     transform: none;
   }
 }
+
+/* Sprint 6: globe overlay markers, hover tooltip, startup curtain, WebGL fallback */
+.scene-markers {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.scene-marker {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 44px;
+  height: 44px;
+  margin-left: -22px;
+  margin-top: -22px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.scene-marker::after {
+  content: '';
+  display: block;
+  width: 12px;
+  height: 12px;
+  margin: 14px;
+  border-radius: 50%;
+  background-color: #FFD400;
+  border: 2px solid #F6F1E7;
+}
+
+.scene-marker:focus-visible {
+  outline: 2px solid #FFD400;
+  outline-offset: 2px;
+}
+
+.scene-tooltip {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  background-color: #0E0E0E;
+  color: #F6F1E7;
+  border: 1px solid #FFD400;
+  padding: 6px 10px;
+  font-size: 0.72rem;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.webgl-curtain {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background-color: #F6F1E7;
+  opacity: 1;
+  transition: opacity 0.7s ease-out;
+}
+
+.webgl-curtain--hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.webgl-fallback {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: min(420px, 84vw);
+  height: fit-content;
+  z-index: 4;
+  text-align: center;
+}

@@ -1,0 +1,9 @@
+# GitHub Pages serves this site with Jekyll active (no .nojekyll in root).
+# Internal planning docs and deployment-only code stay out of the public build.
+exclude:
+  - CLAUDE.md
+  - BUILD_PROMPT.md
+  - REPORT_CARD.md
+  - SECURITY.md
+  - serverless
+  - .claude

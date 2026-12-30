@@ -45,6 +45,22 @@ function smoothstep(edge0, edge1, x) {
   return t * t * (3 - 2 * t);
 }
 
+/**
+ * Subsolar point for a given date, in globe-local geographic coordinates.
+ * Declination via the day-of-year cosine approximation; longitude from UTC
+ * hours (solar noon at 12:00 UTC sits on the Greenwich meridian).
+ */
+export function subsolarLatLon(date = new Date()) {
+  const start = Date.UTC(date.getUTCFullYear(), 0, 1);
+  const dayOfYear = Math.floor((Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate()) - start) / 86400000) + 1;
+  const declination = -23.44 * Math.cos((2 * Math.PI / 365) * (dayOfYear + 10));
+  const utcHours = date.getUTCHours() + date.getUTCMinutes() / 60 + date.getUTCSeconds() / 3600;
+  let lon = (12 - utcHours) * 15;
+  while (lon > 180) lon -= 360;
+  while (lon < -180) lon += 360;
+  return { lat: declination, lon };
+}
+
 export function latLonToVector3(lat, lon, radius = EARTH_RADIUS) {
   const phi = (90 - lat) * (Math.PI / 180);
   const theta = (lon + 180) * (Math.PI / 180);
@@ -114,6 +130,37 @@ function createArc(from, to, index) {
   return { city: to, curve, line, traveller, travellerPhase: index * 0.31, segments: points.length };
 }
 
+function createDayNightDots(radius) {
+  const count = 1500;
+  const positions = new Float32Array(count * 3);
+  const golden = Math.PI * (3 - Math.sqrt(5));
+  for (let i = 0; i < count; i++) {
+    const y = 1 - (i / (count - 1)) * 2;
+    const ringRadius = Math.sqrt(Math.max(0, 1 - y * y));
+    const theta = golden * i;
+    const v = new THREE.Vector3(
+      Math.cos(theta) * ringRadius,
+      y,
+      Math.sin(theta) * ringRadius
+    ).multiplyScalar(radius);
+    positions[i * 3] = v.x;
+    positions[i * 3 + 1] = v.y;
+    positions[i * 3 + 2] = v.z;
+  }
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+  const colors = new Float32Array(count * 3);
+  geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+  const material = new THREE.PointsMaterial({
+    size: 0.028,
+    vertexColors: true,
+    transparent: true,
+    opacity: 0.95,
+    sizeAttenuation: true
+  });
+  return new THREE.Points(geometry, material);
+}
+
 function createMarker(city) {
   const group = new THREE.Group();
   const position = latLonToVector3(city.lat, city.lon, EARTH_RADIUS + 0.03);
@@ -122,11 +169,11 @@ function createMarker(city) {
 
   const dot = new THREE.Mesh(
     new THREE.SphereGeometry(0.062, 12, 12),
-    new THREE.MeshBasicMaterial({ color: PALETTE.yellow })
+    new THREE.MeshBasicMaterial({ color: PALETTE.yellow, transparent: true, opacity: 1 })
   );
   const ring = new THREE.Mesh(
     new THREE.RingGeometry(0.095, 0.125, 24),
-    new THREE.MeshBasicMaterial({ color: PALETTE.cream, side: THREE.DoubleSide })
+    new THREE.MeshBasicMaterial({ color: PALETTE.cream, side: THREE.DoubleSide, transparent: true, opacity: 1 })
   );
   const hit = new THREE.Mesh(
     new THREE.SphereGeometry(0.22, 8, 8),
@@ -152,7 +199,8 @@ export function createGlobeFlight() {
   );
   const graticule = createGraticule(EARTH_RADIUS);
   const landmass = createLandmassLines(EARTH_RADIUS + 0.005);
-  globe.add(sphere, graticule, landmass);
+  const dayNightDots = createDayNightDots(EARTH_RADIUS + 0.015);
+  globe.add(sphere, graticule, landmass, dayNightDots);
 
   const originMarker = createMarker(ORIGIN);
   originMarker.dot.material.color.setHex(PALETTE.white);
@@ -174,6 +222,39 @@ export function createGlobeFlight() {
   object.visible = false;
   let lowQuality = false;
   let activeCityId = null;
+  let lastTerminatorAt = 0;
+  const DAY_COLOR = new THREE.Color(PALETTE.cream);
+  const NIGHT_COLOR = new THREE.Color(PALETTE.ink);
+
+  function updateTerminator(now) {
+    const interval = lowQuality ? 300000 : 30000;
+    if (now - lastTerminatorAt < interval) return;
+    lastTerminatorAt = now;
+
+    const sun = subsolarLatLon(new Date());
+    const sunDir = latLonToVector3(sun.lat, sun.lon, 1).normalize();
+    const positions = dayNightDots.geometry.getAttribute('position');
+    const colors = dayNightDots.geometry.getAttribute('color');
+    const dir = new THREE.Vector3();
+    for (let i = 0; i < positions.count; i++) {
+      dir.set(positions.getX(i), positions.getY(i), positions.getZ(i)).normalize();
+      const daylight = smoothstep(-0.12, 0.12, dir.dot(sunDir));
+      colors.setXYZ(i,
+        NIGHT_COLOR.r + (DAY_COLOR.r - NIGHT_COLOR.r) * daylight,
+        NIGHT_COLOR.g + (DAY_COLOR.g - NIGHT_COLOR.g) * daylight,
+        NIGHT_COLOR.b + (DAY_COLOR.b - NIGHT_COLOR.b) * daylight
+      );
+    }
+    colors.needsUpdate = true;
+
+    for (const marker of markers) {
+      const local = marker.group.position.clone().normalize();
+      const daylight = smoothstep(-0.05, 0.05, local.dot(sunDir));
+      // Night half: full-strength beacons; day half: dimmed so beacons read at night.
+      marker.dot.material.opacity = 1 - 0.35 * daylight;
+      marker.ring.material.opacity = 1 - 0.5 * daylight;
+    }
+  }
 
   return {
     object,
@@ -192,6 +273,7 @@ export function createGlobeFlight() {
       }
     },
     update(progress, elapsed, motionEnabled) {
+      updateTerminator(Date.now());
       const reveal = smoothstep(0.45, 0.85, progress);
       object.visible = reveal > 0.001;
       if (!object.visible) return;
@@ -217,6 +299,14 @@ export function createGlobeFlight() {
         marker.ring.scale.setScalar((active ? 1.5 : 1) * pulse);
         marker.ring.material.color.setHex(active ? PALETTE.yellow : PALETTE.cream);
       }
+    },
+    getMarkerWorldPositions() {
+      object.updateMatrixWorld(true);
+      const positions = markers.map((marker) => ({
+        city: marker.city,
+        world: marker.group.getWorldPosition(new THREE.Vector3())
+      }));
+      return { markers: positions, scale: globe.scale.x };
     },
     dispose() {
       object.traverse((child) => {

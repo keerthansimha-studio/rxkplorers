@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /serverless/
+Disallow: /.claude/
+Allow: /
+
+Sitemap: https://keerthansimha-studio.github.io/rxkplorers/sitemap.xml

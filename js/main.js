@@ -10,6 +10,8 @@ import { initEligibility } from './modules/eligibility.js';
 import { initTrust } from './modules/trust.js';
 import { initReels } from './modules/reels.js';
 import { captureUtmSource, initLeadPipeline, initStickyCta } from './modules/leadPipeline.js';
+import { initReadiness } from './modules/readiness.js';
+import { initLivingSim } from './modules/livingSim.js';
 import { initAssistant } from './modules/assistant.js';
 
 async function boot() {
@@ -24,6 +26,8 @@ async function boot() {
   initLeadPipeline(colleges);
   initStickyCta();
   initAssistant(colleges);
+  initReadiness();
+  initLivingSim(colleges);
 }
 
 if (document.readyState === 'loading') {

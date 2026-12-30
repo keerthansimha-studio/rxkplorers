@@ -135,10 +135,10 @@ function renderNotice(container, text) {
 function populateColleges(select, colleges) {
   if (!select) return;
   clearNode(select);
-  select.append(createElement('option', { value: 'undecided', text: 'Undecided, recommend for me' }));
+  select.append(createElement('option', { attrs: { value: 'undecided' }, text: 'Undecided, recommend for me' }));
   for (const college of colleges) {
     select.append(createElement('option', {
-      value: college.id,
+      attrs: { value: college.id },
       text: `${college.name}, ${college.city} [SAMPLE DATA]`
     }));
   }

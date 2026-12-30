@@ -177,3 +177,14 @@ export function createSafeWhatsAppLink(number, briefText) {
   const text = sanitizeText(briefText, 1800);
   return `https://wa.me/${digits}?text=${encodeURIComponent(text)}`;
 }
+
+/**
+ * Number-less wa.me share link: https://wa.me/?text=<encoded brief>.
+ * Opens the visitor's own WhatsApp share picker instead of a fixed chat.
+ * Only the sanitized, length-capped text goes into the query string.
+ */
+export function createSafeWhatsAppShareLink(briefText) {
+  const text = sanitizeText(briefText, 1800);
+  if (!text) return null;
+  return `https://wa.me/?text=${encodeURIComponent(text)}`;
+}

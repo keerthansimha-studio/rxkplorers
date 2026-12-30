@@ -185,6 +185,15 @@ async function handleCitySelection(city) {
   const result = await fetchTemperature(city, college);
   if (activeCity && activeCity.id === city.id) {
     renderProofTemp(result, college);
+    window.dispatchEvent(new CustomEvent('rx:weathertemp', {
+      detail: {
+        cityId: city.id,
+        city: city.name,
+        tempC: result.temp,
+        live: Boolean(result.live),
+        avgWinterC: college ? college.avgWinterC : null
+      }
+    }));
   }
 }
 
