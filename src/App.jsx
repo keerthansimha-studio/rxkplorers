@@ -1,5 +1,6 @@
 import { Suspense, lazy, useCallback, useEffect, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 import { Coffee, GraduationCap, MapPin, Search, ShieldAlert, Wallet } from 'lucide-react';
 import LiveRussiaProofBar from './components/sections/LiveRussiaProofBar.jsx';
 import HeroSection from './components/sections/HeroSection.jsx';
@@ -9,31 +10,46 @@ import CostCalculator from './components/sections/CostCalculator.jsx';
 import FeeEstimatePdf from './components/sections/FeeEstimatePdf.jsx';
 import EligibilityChecker from './components/sections/EligibilityChecker.jsx';
 import MapSection from './components/sections/MapSection.jsx';
+import MediaSection from './components/sections/MediaSection.jsx';
+import CompareSection from './components/sections/CompareSection.jsx';
+import VideoCorner from './components/sections/VideoCorner.jsx';
+import ReviewsSection from './components/sections/ReviewsSection.jsx';
 import ScamDetector from './components/sections/ScamDetector.jsx';
 import AdmissionRoadmap from './components/sections/AdmissionRoadmap.jsx';
 import ReadinessTracker from './components/sections/ReadinessTracker.jsx';
 import LivingWinterSimulator from './components/sections/LivingWinterSimulator.jsx';
 import { useLenis } from './hooks/useLenis.js';
 import { initMonitoring } from './config/monitoring.js';
+import './i18n/index.js';
 import './styles/hero.css';
 
 initMonitoring();
 
 const CommandPalette = lazy(() => import('./components/ui/CommandPalette.jsx'));
 
-const NAV_ITEMS = [
-  { label: 'Route', href: '#route', icon: MapPin },
-  { label: 'Budget', href: '#budget', icon: Wallet },
-  { label: 'Map', href: '#map', icon: GraduationCap },
-  { label: 'Safety', href: '#safety', icon: ShieldAlert }
-];
+function LanguageToggle() {
+  const { t, i18n } = useTranslation();
+  const isHindi = i18n.language === 'hi';
+  return (
+    <button
+      type="button"
+      id="lang-toggle"
+      onClick={() => {
+        import('./i18n/index.js').then(({ changeLanguage }) => changeLanguage(isHindi ? 'en' : 'hi'));
+      }}
+      aria-label={t('nav.langAria')}
+      aria-pressed={isHindi}
+      className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center border border-black bg-white px-3 font-display text-sm font-bold text-black hover:bg-yellow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
+    >
+      {isHindi ? 'EN' : 'हिं'}
+    </button>
+  );
+}
 
-export default function App() {
-  useLenis();
-  const [selectedCity, setSelectedCity] = useState(null);
-  const [weather, setWeather] = useState(null);
-  const [paletteOpen, setPaletteOpen] = useState(false);
+function NavActions() {
+  const { t } = useTranslation();
   const [paletteMounted, setPaletteMounted] = useState(false);
+  const [paletteOpen, setPaletteOpen] = useState(false);
 
   const openPalette = useCallback(() => {
     setPaletteMounted(true);
@@ -50,6 +66,41 @@ export default function App() {
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [openPalette]);
+
+  return (
+    <div className="flex items-center gap-2">
+      <button
+        type="button"
+        id="nav-search"
+        onClick={openPalette}
+        className="inline-flex min-h-[44px] items-center gap-2 border border-black bg-white px-3 font-mono text-xs font-medium text-black hover:bg-yellow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
+      >
+        <Search className="h-4 w-4" aria-hidden="true" />
+        {t('nav.search')}
+        <span className="hidden text-ink sm:inline">Ctrl+K</span>
+      </button>
+      <LanguageToggle />
+      {paletteMounted ? (
+        <Suspense fallback={null}>
+          <CommandPalette open={paletteOpen} onOpenChange={setPaletteOpen} />
+        </Suspense>
+      ) : null}
+    </div>
+  );
+}
+
+const NAV_ITEMS = [
+  { label: 'nav.route', href: '#route', icon: MapPin },
+  { label: 'nav.budget', href: '#budget', icon: Wallet },
+  { label: 'nav.map', href: '#map', icon: GraduationCap },
+  { label: 'nav.safety', href: '#safety', icon: ShieldAlert }
+];
+
+export default function App() {
+  useLenis();
+  const { t } = useTranslation();
+  const [selectedCity, setSelectedCity] = useState(null);
+  const [weather, setWeather] = useState(null);
 
   const handleSelectCity = useCallback((city) => {
     // The proof bar needs coordinates plus the sample winter average fallback.
@@ -83,23 +134,11 @@ export default function App() {
                   className="inline-flex min-h-[44px] items-center gap-1.5 px-3 font-mono text-sm text-ink hover:text-black"
                 >
                   <Icon className="h-4 w-4" aria-hidden="true" />
-                  {label}
+                  {t(label)}
                 </a>
               ))}
             </nav>
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                id="nav-search"
-                onClick={openPalette}
-                className="inline-flex min-h-[44px] items-center gap-2 border border-black bg-white px-3 font-mono text-xs font-medium text-black hover:bg-yellow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
-              >
-                <Search className="h-4 w-4" aria-hidden="true" />
-                Search Universities
-                <span className="hidden text-ink sm:inline">Ctrl+K</span>
-              </button>
-              <span className="hidden font-mono text-[10px] tracking-widest text-ink md:inline">V2 / LAYER 2</span>
-            </div>
+            <NavActions />
           </div>
         </header>
 
@@ -113,6 +152,10 @@ export default function App() {
           <FeeEstimatePdf />
           <EligibilityChecker />
           <MapSection />
+          <MediaSection />
+          <CompareSection />
+          <VideoCorner />
+          <ReviewsSection />
           <ScamDetector />
           <AdmissionRoadmap />
           <ReadinessTracker />
@@ -121,15 +164,9 @@ export default function App() {
 
         <footer className="border-t border-editorial bg-cream">
           <div className="mx-auto max-w-6xl px-5 py-6 font-mono text-xs text-ink">
-            RXKPLORERS V2 · LAYER 2 · SAMPLE DATA THROUGHOUT · VERIFY CURRENT CYCLES BEFORE PAYMENTS
+            {t('footer.line')}
           </div>
         </footer>
-
-        {paletteMounted ? (
-          <Suspense fallback={null}>
-            <CommandPalette open={paletteOpen} onOpenChange={setPaletteOpen} />
-          </Suspense>
-        ) : null}
       </div>
     </MotionConfig>
   );

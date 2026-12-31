@@ -1,6 +1,7 @@
 import { useJsonData } from '../../hooks/useJsonData.js';
 import { Badge } from '../ui/Badge.jsx';
 import { Card, CardContent, CardHeader, CardTitle } from '../ui/Card.jsx';
+import { useTranslation } from 'react-i18next';
 
 const FALLBACK_SCAMS = [
   {
@@ -25,17 +26,18 @@ const FALLBACK_SCAMS = [
  * fallback. JSON strings render as React text nodes only.
  */
 export default function ScamDetector() {
+  const { t } = useTranslation();
   const { data: traps, source } = useJsonData('./data/scamTraps.json', FALLBACK_SCAMS);
 
   return (
     <section id="safety" aria-labelledby="safety-title" className="mx-auto max-w-6xl px-5 py-10">
       <div className="border border-editorial bg-black p-6 text-cream">
-        <p className="font-mono text-xs tracking-widest">08 / SCAM &amp; TRAP DETECTOR</p>
+        <p className="font-mono text-xs tracking-widest">{t('scam.kicker')}</p>
         <h2 id="safety-title" className="mt-2 font-display text-2xl font-bold text-white sm:text-3xl">
-          Check the offer before paying
+          {t('scam.title')}
         </h2>
         <p className="mt-2 max-w-2xl font-body font-light text-cream">
-          Common traps in Russian MBBS admissions, each with the exact checks to run.
+          {t('scam.intro')}
         </p>
       </div>
       <div className="mt-4 grid gap-3 sm:grid-cols-2">
@@ -47,7 +49,7 @@ export default function ScamDetector() {
             </CardHeader>
             <CardContent className="text-sm font-light">
               <p>{trap.warning}</p>
-              <p className="mt-3 font-mono text-[10px] tracking-widest text-ink">WHAT TO CHECK</p>
+              <p className="mt-3 font-mono text-[10px] tracking-widest text-ink">{t('scam.checkLabel')}</p>
               <ul className="mt-1 list-disc space-y-1 pl-5">
                 {(trap.checks || []).map((check) => (
                   <li key={check}>{check}</li>
@@ -59,7 +61,7 @@ export default function ScamDetector() {
       </div>
       {source === 'fallback' ? (
         <p className="mt-3 font-mono text-xs text-ink">
-          Offline mode: showing the built-in warning set. Connect once to load the full list.
+          {t('scam.offline')}
         </p>
       ) : null}
     </section>

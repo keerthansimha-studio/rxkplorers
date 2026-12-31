@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="360" viewBox="0 0 520 360" role="img" aria-label="Hostel Rooms 1">
+<rect width="520" height="360" fill="#FFFFFF"/>
+<rect x="0" y="0" width="520" height="12" fill="#0E0E0E"/>
+<rect x="130" y="200" width="250" height="90" rx="6" fill="#4A473F"/>
+<rect x="130" y="180" width="70" height="60" rx="6" fill="#4A473F"/>
+<rect x="140" y="290" width="14" height="40" fill="#0E0E0E"/><rect x="356" y="290" width="14" height="40" fill="#0E0E0E"/>
+<rect x="215" y="215" width="120" height="18" rx="8" fill="#FFFFFF"/>
+<rect x="120" y="335" width="290" height="6" fill="#0E0E0E"/>
+<text x="40" y="52" font-family="Syne, sans-serif" font-size="26" font-weight="700" fill="#0E0E0E">Hostel Rooms 1</text>
+<text x="40" y="80" font-family="JetBrains Mono, monospace" font-size="13" fill="#4A473F">SHARED ROOM · [SAMPLE DATA]</text>
+<text x="40" y="330" font-family="JetBrains Mono, monospace" font-size="11" fill="#4A473F">[SAMPLE PREVIEW — REPLACE IN PHASE 2B]</text>
+</svg>

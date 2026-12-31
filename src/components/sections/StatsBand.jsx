@@ -1,4 +1,5 @@
 import CountUp from 'react-countup';
+import { useTranslation } from 'react-i18next';
 import LottieIcon from '../LottieIcon.jsx';
 
 const STATS = [
@@ -9,8 +10,9 @@ const STATS = [
 
 /** Factual headline figures only: no placement percentages, no invented counts. */
 export default function StatsBand() {
+  const { t } = useTranslation();
   return (
-    <section aria-label="Key facts" className="border-y border-editorial bg-cream">
+    <section aria-label={t('stats.aria')} className="border-y border-editorial bg-cream">
       <div className="mx-auto grid max-w-6xl gap-6 px-5 py-8 sm:grid-cols-3">
         {STATS.map(({ value, suffix, label, lottie, note }) => (
           <div key={label} className="flex items-start gap-4">
@@ -19,8 +21,8 @@ export default function StatsBand() {
               <p className="font-mono text-3xl font-medium text-black">
                 <CountUp end={value} suffix={suffix} duration={1.6} preserveValue />
               </p>
-              <p className="font-display text-base font-bold">{label}</p>
-              <p className="mt-1 font-body text-xs font-light text-ink">{note}</p>
+              <p className="font-display text-base font-bold">{t(label)}</p>
+              <p className="mt-1 font-body text-xs font-light text-ink">{t(note)}</p>
             </div>
           </div>
         ))}

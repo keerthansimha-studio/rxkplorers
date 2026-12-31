@@ -4,6 +4,7 @@ import { Button } from '../ui/Button.jsx';
 import { Card, CardContent, CardHeader, CardTitle } from '../ui/Card.jsx';
 import { useColleges } from '../../hooks/useColleges.js';
 import { useFxRate } from '../../hooks/useFxRate.js';
+import { useTranslation } from 'react-i18next';
 import { formatInr } from '../../lib/collegeMath.js';
 import {
   buildQuote,
@@ -31,6 +32,7 @@ const selectField =
  * cached FX rate, and keeps the share URL in sync for copy/WhatsApp.
  */
 export default function CostCalculator() {
+  const { t } = useTranslation();
   const { data: colleges } = useColleges();
   const fx = useFxRate();
 
@@ -169,14 +171,14 @@ export default function CostCalculator() {
     if (!quoteUrl) return;
     try {
       await window.navigator.clipboard.writeText(quoteUrl);
-      setCopyStatus('Quote link copied to clipboard.');
+      setCopyStatus(t('budget.copied'));
     } catch {
       const input = linkInputRef.current;
       if (input) {
         input.focus();
         input.select();
       }
-      setCopyStatus('Clipboard access was blocked. Copy the full link shown below by hand.');
+      setCopyStatus(t('budget.copyBlocked'));
     }
   }
 
@@ -185,7 +187,7 @@ export default function CostCalculator() {
   if (!college || !calc) {
     return (
       <section id="budget" aria-labelledby="budget-title" className="mx-auto max-w-6xl px-5 py-10">
-        <Card><CardContent>Loading university data…</CardContent></Card>
+        <Card><CardContent>{t('budget.loading')}</CardContent></Card>
       </section>
     );
   }
@@ -193,24 +195,23 @@ export default function CostCalculator() {
   return (
     <section id="budget" aria-labelledby="budget-title" className="mx-auto max-w-6xl px-5 py-10">
       <div className="border border-editorial bg-black p-6 text-cream">
-        <p className="font-mono text-xs tracking-widest">02 / SIX-YEAR COST CALCULATOR</p>
+        <p className="font-mono text-xs tracking-widest">{t('budget.kicker')}</p>
         <h2 id="budget-title" className="mt-2 font-display text-2xl font-bold text-white sm:text-3xl">
-          India private vs. Russia government, in one honest table
+          {t('budget.title')}
         </h2>
         <p className="mt-2 max-w-2xl font-body font-light text-cream">
-          University figures are [SAMPLE DATA]. The Indian private range is an [ESTIMATED BENCHMARK]
-          you can adjust. Verify every figure on official pages before any payment.
+          {t('budget.intro')}
         </p>
       </div>
 
       <Card className="mt-4">
         <CardHeader>
-          <CardTitle>Inputs</CardTitle>
-          <Badge variant="ink">FX · {fx.line} · 5-SECOND FETCH WINDOW</Badge>
+          <CardTitle>{t('budget.inputs')}</CardTitle>
+          <Badge variant="ink">{t('budget.fxWindow', { line: fx.line })}</Badge>
         </CardHeader>
         <CardContent className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           <label className="grid gap-1 font-mono text-xs text-ink">
-            UNIVERSITY [SAMPLE DATA]
+            {t('budget.university')}
             <select value={inputs.collegeId} onChange={update('collegeId')} className={selectField}>
               {colleges.map((item) => (
                 <option key={item.id} value={item.id}>
@@ -220,14 +221,14 @@ export default function CostCalculator() {
             </select>
           </label>
           <label className="grid gap-1 font-mono text-xs text-ink">
-            HOUSING
+            {t('budget.housing')}
             <select value={inputs.hostelMode} onChange={update('hostelMode')} className={selectField}>
-              <option value="uni">University hostel ({formatInr(Math.round((Number(college.hostelRub) || 0) * fx.rate))}/yr INR)</option>
-              <option value="custom">Custom housing budget (INR/yr)</option>
+              <option value="uni">{t('budget.hostelUni', { inr: formatInr(Math.round((Number(college.hostelRub) || 0) * fx.rate)) })}</option>
+              <option value="custom">{t('budget.hostelCustom')}</option>
             </select>
           </label>
           <label className="grid gap-1 font-mono text-xs text-ink">
-            CUSTOM HOUSING (INR / YEAR)
+            {t('budget.customHousing')}
             <input
               type="number" min="0" max="2000000" step="1000" inputMode="numeric"
               value={inputs.hostelCustom} onChange={update('hostelCustom')}
@@ -235,14 +236,14 @@ export default function CostCalculator() {
             />
           </label>
           <label className="grid gap-1 font-mono text-xs text-ink">
-            FOOD
+            {t('budget.food')}
             <select value={inputs.foodMode} onChange={update('foodMode')} className={selectField}>
-              <option value="sample">Sample yearly food ({formatInr(Number(college.yearlyFoodInr) || 0)})</option>
-              <option value="custom">Custom food budget (INR/yr)</option>
+              <option value="sample">{t('budget.foodSample', { inr: formatInr(Number(college.yearlyFoodInr) || 0) })}</option>
+              <option value="custom">{t('budget.customFood')}</option>
             </select>
           </label>
           <label className="grid gap-1 font-mono text-xs text-ink">
-            CUSTOM FOOD (INR / YEAR)
+            {t('budget.customFoodLabel')}
             <input
               type="number" min="0" max="2000000" step="1000" inputMode="numeric"
               value={inputs.foodCustom} onChange={update('foodCustom')}
@@ -250,21 +251,21 @@ export default function CostCalculator() {
             />
           </label>
           <label className="grid gap-1 font-mono text-xs text-ink">
-            VISA + FLIGHT ALLOWANCE (INR / YEAR)
+            {t('budget.travel')}
             <input
               type="number" min="0" max="1000000" step="1000" inputMode="numeric"
               value={inputs.travel} onChange={update('travel')} className={numberField}
             />
           </label>
           <label className="grid gap-1 font-mono text-xs text-ink">
-            INDIA PRIVATE LOW (INR, 6 YEARS) [ESTIMATED BENCHMARK]
+            {t('budget.benchmarkLow')}
             <input
               type="number" min="0" max="20000000" step="100000" inputMode="numeric"
               value={inputs.benchmarkLow} onChange={update('benchmarkLow')} className={numberField}
             />
           </label>
           <label className="grid gap-1 font-mono text-xs text-ink">
-            INDIA PRIVATE HIGH (INR, 6 YEARS) [ESTIMATED BENCHMARK]
+            {t('budget.benchmarkHigh')}
             <input
               type="number" min="0" max="20000000" step="100000" inputMode="numeric"
               value={inputs.benchmarkHigh} onChange={update('benchmarkHigh')} className={numberField}
@@ -275,22 +276,22 @@ export default function CostCalculator() {
 
       <Card className="mt-4">
         <CardHeader>
-          <CardTitle>Year by year, INR per year</CardTitle>
-          <Badge variant="muted">CHART LOADS LAZY · RECHARTS</Badge>
+          <CardTitle>{t('budget.chartTitle')}</CardTitle>
+          <Badge variant="muted">{t('budget.chartBadge')}</Badge>
         </CardHeader>
         <CardContent>
           <Suspense fallback={<p className="font-mono text-xs text-ink">Loading chart…</p>}>
             <CostChart data={chartData} />
           </Suspense>
           <p className="mt-2 font-mono text-[11px] text-ink">
-            India bars annualize the [ESTIMATED BENCHMARK] midpoint over 6 years for shape comparison only.
+            {t('budget.chartNote')}
           </p>
         </CardContent>
       </Card>
 
       <div className="mt-4 grid gap-3 sm:grid-cols-2">
         <Card>
-          <CardHeader><CardTitle>Russia, six years [SAMPLE DATA]</CardTitle></CardHeader>
+          <CardHeader><CardTitle>{t('budget.russiaCard')}</CardTitle></CardHeader>
           <CardContent className="font-mono text-sm">
             <p className="text-3xl font-medium text-black">{formatInr(calc.totals.total)}</p>
             <p className="mt-2 text-xs text-ink">
@@ -302,13 +303,13 @@ export default function CostCalculator() {
           </CardContent>
         </Card>
         <Card>
-          <CardHeader><CardTitle>India private, six years [ESTIMATED BENCHMARK]</CardTitle></CardHeader>
+          <CardHeader><CardTitle>{t('budget.indiaCard')}</CardTitle></CardHeader>
           <CardContent className="font-mono text-sm">
             <p className="text-3xl font-medium text-black">
               {formatInr(benchmarkLow)} – {formatInr(benchmarkHigh)}
             </p>
             <p className="mt-2 text-xs text-ink">
-              Editable range. Private-college totals vary by state, quota, and year; treat this band as a planning anchor, not an offer.
+              {t('budget.indiaNote')}
             </p>
           </CardContent>
         </Card>
@@ -316,12 +317,12 @@ export default function CostCalculator() {
 
       <Card className="mt-4">
         <CardHeader>
-          <CardTitle>Share this exact quote</CardTitle>
-          <Badge variant="muted">PARAMS ?c=&amp;h=&amp;hc=&amp;f=&amp;t= VALIDATED</Badge>
+          <CardTitle>{t('budget.shareTitle')}</CardTitle>
+          <Badge variant="muted">{t('budget.shareBadge')}</Badge>
         </CardHeader>
         <CardContent className="grid gap-3">
           <div className="flex flex-wrap gap-3">
-            <Button onClick={handleCopy}>Copy quote link</Button>
+            <Button onClick={handleCopy}>{t('budget.copy')}</Button>
             {waHref ? (
               <a
                 href={waHref}
@@ -329,12 +330,12 @@ export default function CostCalculator() {
                 rel="noopener noreferrer"
                 className="inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap border border-black bg-yellow px-5 py-2 font-mono text-sm font-medium text-black hover:bg-cream focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
               >
-                Share quote with parents on WhatsApp
+                {t('budget.whatsapp')}
               </a>
             ) : null}
           </div>
           <label className="grid gap-1 font-mono text-xs text-ink">
-            QUOTE URL (READ ONLY)
+            {t('budget.quoteUrl')}
             <input ref={linkInputRef} readOnly value={quoteUrl} className={numberField} onFocus={(e) => e.target.select()} />
           </label>
           <p className="font-mono text-xs text-ink" role="status" aria-live="polite">{copyStatus}</p>

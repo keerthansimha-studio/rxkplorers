@@ -3,6 +3,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useReveal } from '../../hooks/useReveal.js';
 import { Badge } from '../ui/Badge.jsx';
+import { useTranslation } from 'react-i18next';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -13,6 +14,7 @@ const HeroCanvas = lazy(() => import('../three/HeroCanvas.jsx'));
  * (bridged into the scene), Lenis-synced scrolling, and editorial reveals.
  */
 export default function HeroSection({ activeCityId, onSelectCity }) {
+  const { t } = useTranslation();
   const stageRef = useRef(null);
   const revealRef = useReveal({ y: 24, stagger: 0.1 });
 
@@ -48,13 +50,12 @@ export default function HeroSection({ activeCityId, onSelectCity }) {
 
         <div ref={revealRef} className="pointer-events-none relative z-10 flex h-full flex-col justify-end p-6 sm:p-10">
           <div data-reveal className="pointer-events-auto max-w-xl border border-editorial bg-white/95 p-6">
-            <Badge variant="ink">NEW DELHI → RUSSIA</Badge>
+            <Badge variant="ink">{t('hero.badge')}</Badge>
             <h1 className="mt-3 font-display text-3xl font-extrabold leading-tight text-black sm:text-4xl">
-              MBBS Russia. Decided.
+              {t('hero.title')}
             </h1>
             <p className="mt-2 font-body text-sm font-light text-ink">
-              Scroll to morph the helix into Earth, then tap a yellow city marker for live weather and
-              sample university data. Everything stays in one honest layout.
+              {t('hero.sub')}
             </p>
           </div>
         </div>

@@ -4,6 +4,7 @@ import { Button } from '../ui/Button.jsx';
 import { Card, CardContent, CardHeader, CardTitle } from '../ui/Card.jsx';
 import { useColleges } from '../../hooks/useColleges.js';
 import { useFxRate } from '../../hooks/useFxRate.js';
+import { useTranslation } from 'react-i18next';
 import { formatInr } from '../../lib/collegeMath.js';
 import { sanitizeText, clampAmount } from '../../lib/quote.js';
 
@@ -30,6 +31,7 @@ function textRow(doc, y, label, value) {
  * in the browser; no data leaves the device.
  */
 export default function FeeEstimatePdf() {
+  const { t } = useTranslation();
   const { data: colleges } = useColleges();
   const fx = useFxRate();
   const [studentName, setStudentName] = useState('');
@@ -55,13 +57,13 @@ export default function FeeEstimatePdf() {
     if (!college || !totals) return;
     const name = sanitizeText(studentName, 80);
     if (!name) {
-      setError('Enter the student name first (letters, spaces, and common punctuation, up to 80 characters).');
+      setError(t('pdf.errorName'));
       setStatus('');
       return;
     }
     setError('');
     setBusy(true);
-    setStatus('Building the PDF locally…');
+    setStatus(t('pdf.building'));
     try {
       const { jsPDF } = await import('jspdf');
       const doc = new jsPDF({ unit: 'mm', format: 'a4' });
@@ -129,10 +131,10 @@ export default function FeeEstimatePdf() {
       }
 
       doc.save(`rxkplorers-fee-estimate-${slugify(name)}.pdf`);
-      setStatus(`Saved rxkplorers-fee-estimate-${slugify(name)}.pdf`);
+      setStatus(t('pdf.saved', { file: `rxkplorers-fee-estimate-${slugify(name)}.pdf` }));
     } catch {
       setStatus('');
-      setError('The PDF could not be generated in this browser. The quote link and table above still work.');
+      setError(t('pdf.errorPdf'));
     } finally {
       setBusy(false);
     }
@@ -143,33 +145,33 @@ export default function FeeEstimatePdf() {
   return (
     <section id="pdf" aria-labelledby="pdf-title" className="mx-auto max-w-6xl px-5 py-10">
       <div className="border border-editorial bg-black p-6 text-cream">
-        <p className="font-mono text-xs tracking-widest">03 / PARENT FEE ESTIMATE PDF</p>
+        <p className="font-mono text-xs tracking-widest">{t('pdf.kicker')}</p>
         <h2 id="pdf-title" className="mt-2 font-display text-2xl font-bold text-white sm:text-3xl">
-          Take a personalized estimate home
+          {t('pdf.title')}
         </h2>
         <p className="mt-2 max-w-2xl font-body font-light text-cream">
-          Generated entirely on your device with the same FX badge as the calculator. Nothing is uploaded.
+          {t('pdf.intro')}
         </p>
       </div>
       <Card className="mt-4">
         <CardHeader>
-          <CardTitle>Build the PDF</CardTitle>
+          <CardTitle>{t('pdf.build')}</CardTitle>
           <Badge variant="ink">{fx.line}</Badge>
         </CardHeader>
         <CardContent className="grid gap-4 sm:grid-cols-2">
           <label className="grid gap-1 font-mono text-xs text-ink">
-            STUDENT NAME (MAX 80 CHARACTERS)
+            {t('pdf.name')}
             <input
               type="text"
               maxLength={80}
               value={studentName}
               onChange={(event) => setStudentName(sanitizeText(event.target.value, 80))}
-              placeholder="e.g. Aarav Sharma"
+              placeholder={t('pdf.namePlaceholder')}
               className={numberField}
             />
           </label>
           <label className="grid gap-1 font-mono text-xs text-ink">
-            UNIVERSITY [SAMPLE DATA]
+            {t('pdf.university')}
             <select
               value={collegeId || college.id}
               onChange={(event) => setCollegeId(event.target.value)}
@@ -184,10 +186,10 @@ export default function FeeEstimatePdf() {
           </label>
           <div className="flex flex-wrap gap-3 sm:col-span-2">
             <Button onClick={handleGenerate} disabled={busy}>
-              {busy ? 'Generating…' : 'Download personalized fee estimate PDF'}
+              {busy ? t('pdf.generating') : t('pdf.cta')}
             </Button>
             <span className="font-mono text-xs text-ink">
-              includes {formatInr(PDF_TRAVEL_DEFAULT)}/yr visa + flight allowance [SAMPLE DATA]
+              {t('pdf.includes', { inr: formatInr(PDF_TRAVEL_DEFAULT) })}
             </span>
           </div>
           <p className="font-mono text-xs text-ink sm:col-span-2" role="status" aria-live="polite">

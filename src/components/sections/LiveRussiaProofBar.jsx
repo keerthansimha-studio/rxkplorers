@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useColleges } from '../../hooks/useColleges.js';
 import { fetchCityWeather, formatTemp } from '../../lib/weather.js';
+import { useTranslation } from 'react-i18next';
 
 function formatClock(timeZone, now) {
   try {
@@ -23,6 +24,7 @@ function formatClock(timeZone, now) {
  * onWeatherSync.
  */
 export default function LiveRussiaProofBar({ selectedCity, onWeatherSync }) {
+  const { t } = useTranslation();
   const { data: colleges } = useColleges();
   const [now, setNow] = useState(() => new Date());
   const [weather, setWeather] = useState({ temp: null, live: false });
@@ -50,25 +52,25 @@ export default function LiveRussiaProofBar({ selectedCity, onWeatherSync }) {
     };
   }, [city?.id, city?.name, onWeatherSync]);
 
-  const sourceText = weather.live ? 'SOURCE · OPEN-METEO LIVE' : 'SOURCE · CACHED WINTER AVERAGE';
+  const sourceText = weather.live ? t('proofbar.sourceLive') : t('proofbar.sourceCached');
 
   return (
-    <section aria-label="Live Russia proof bar" className="border-b border-editorial bg-black text-cream">
+    <section aria-label={t('proofbar.proofAria')} className="border-b border-editorial bg-black text-cream">
       <div className="mx-auto grid max-w-6xl grid-cols-2 gap-4 px-5 py-4 sm:grid-cols-4">
         <div>
-          <p className="font-mono text-[10px] tracking-widest text-cream/80">NEW DELHI / IST</p>
+          <p className="font-mono text-[10px] tracking-widest text-cream/80">{t('proofbar.ist')}</p>
           <p className="font-mono text-lg font-medium text-white" data-testid="clock-ist">{formatClock('Asia/Kolkata', now)}</p>
         </div>
         <div>
-          <p className="font-mono text-[10px] tracking-widest text-cream/80">MOSCOW / MSK</p>
+          <p className="font-mono text-[10px] tracking-widest text-cream/80">{t('proofbar.msk')}</p>
           <p className="font-mono text-lg font-medium text-white" data-testid="clock-msk">{formatClock('Europe/Moscow', now)}</p>
         </div>
         <div>
-          <p className="font-mono text-[10px] tracking-widest text-cream/80">{weatherLabel.toUpperCase()} TEMP</p>
+          <p className="font-mono text-[10px] tracking-widest text-cream/80">{weatherLabel.toUpperCase()} {t('proofbar.temp')}</p>
           <p className="font-mono text-lg font-medium text-yellow">{formatTemp(weather.temp)}</p>
         </div>
         <div>
-          <p className="font-mono text-[10px] tracking-widest text-cream/80">DATA SOURCE</p>
+          <p className="font-mono text-[10px] tracking-widest text-cream/80">{t('proofbar.sourceLabel')}</p>
           <p className="font-mono text-[11px] leading-snug text-cream/90">{sourceText}</p>
         </div>
       </div>

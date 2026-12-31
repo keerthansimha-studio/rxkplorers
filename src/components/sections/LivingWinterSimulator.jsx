@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Badge } from '../ui/Badge.jsx';
+import { useTranslation } from 'react-i18next';
 import { Button } from '../ui/Button.jsx';
 import { Card, CardContent, CardHeader, CardTitle } from '../ui/Card.jsx';
 import { useColleges } from '../../hooks/useColleges.js';
@@ -65,6 +66,7 @@ function pickStopForTemp(tempC) {
  * temperature published by the proof bar.
  */
 export default function LivingWinterSimulator({ weather }) {
+  const { t } = useTranslation();
   const { data: colleges } = useColleges();
   const [housing, setHousing] = useState('hostel');
   const [flatRub, setFlatRub] = useState(22000);
@@ -95,40 +97,44 @@ export default function LivingWinterSimulator({ weather }) {
 
   const activeStop = WINTER_STOPS.find((entry) => entry.stop === stop);
   const weatherText = weather && Number.isFinite(weather.tempC)
-    ? `${weather.city}: ${Math.round(weather.tempC) > 0 ? '+' : ''}${Math.round(weather.tempC)}°C (${weather.live ? 'LIVE' : 'CACHED WINTER AVERAGE'})`
-    : 'Select a city marker on the globe to read its current temperature here.';
+    ? t('living.weatherLine', {
+      city: weather.city,
+      temp: `${Math.round(weather.tempC) > 0 ? '+' : ''}${Math.round(weather.tempC)}°C`,
+      source: weather.live ? t('living.liveSource') : t('living.cachedSource')
+    })
+    : t('living.weatherEmpty');
 
   return (
     <section id="living" aria-labelledby="living-title" className="mx-auto max-w-6xl px-5 py-10">
       <div className="border border-editorial bg-black p-6 text-cream">
-        <p className="font-mono text-xs tracking-widest">11 / MONTHLY LIVING &amp; WINTER</p>
+        <p className="font-mono text-xs tracking-widest">{t('living.kicker')}</p>
         <h2 id="living-title" className="mt-2 font-display text-2xl font-bold text-white sm:text-3xl">
-          Estimate monthly costs and dress for the cold
+          {t('living.title')}
         </h2>
         <p className="mt-2 max-w-2xl font-body font-light text-cream">
-          Sample presets you can override, converted at the cached exchange rate.
+          {t('living.intro')}
         </p>
       </div>
 
       <Card className="mt-4">
         <CardHeader>
-          <CardTitle>Monthly estimate</CardTitle>
+          <CardTitle>{t('living.monthly')}</CardTitle>
           <Badge variant="ink">1 RUB = {CACHED_RUB_INR_RATE.toFixed(2)} INR (CACHED ESTIMATE)</Badge>
         </CardHeader>
         <CardContent className="grid gap-4 sm:grid-cols-3">
           <label className="grid gap-1 font-mono text-xs text-ink">
-            HOUSING
+            {t('living.housing')}
             <select
               value={housing}
               onChange={(event) => setHousing(event.target.value)}
               className="min-h-[44px] border border-editorial bg-white px-3 font-mono text-sm text-black"
             >
-              <option value="hostel">University hostel ({formatRub(result.hostelMonthly)}/mo)</option>
-              <option value="flat">Shared flat</option>
+              <option value="hostel">{t('living.hostelOption', { rub: formatRub(result.hostelMonthly) })}</option>
+              <option value="flat">{t('living.flatOption')}</option>
             </select>
           </label>
           <label className="grid gap-1 font-mono text-xs text-ink">
-            SHARED FLAT (RUB / MONTH)
+            {t('living.flatInput')}
             <input
               type="number"
               min="0"
@@ -141,30 +147,30 @@ export default function LivingWinterSimulator({ weather }) {
             />
           </label>
           <label className="grid gap-1 font-mono text-xs text-ink">
-            FOOD
+            {t('living.food')}
             <select
               value={food}
               onChange={(event) => setFood(event.target.value)}
               className="min-h-[44px] border border-editorial bg-white px-3 font-mono text-sm text-black"
             >
-              <option value="mess">Indian mess</option>
-              <option value="cook">Self-cook groceries</option>
+              <option value="mess">{t('living.messOption')}</option>
+              <option value="cook">{t('living.cookOption')}</option>
             </select>
           </label>
           <label className="grid gap-1 font-mono text-xs text-ink">
-            LOCAL METRO / TRANSIT (RUB / MONTH)
+            {t('living.transit')}
             <input type="number" min="0" max="50000" step="100" value={transit}
               onChange={(event) => setTransit(event.target.value)}
               className="min-h-[44px] border border-editorial bg-white px-3 font-mono text-sm text-black" />
           </label>
           <label className="grid gap-1 font-mono text-xs text-ink">
-            MOBILE SIM / DATA (RUB / MONTH)
+            {t('living.sim')}
             <input type="number" min="0" max="50000" step="50" value={sim}
               onChange={(event) => setSim(event.target.value)}
               className="min-h-[44px] border border-editorial bg-white px-3 font-mono text-sm text-black" />
           </label>
           <label className="grid gap-1 font-mono text-xs text-ink">
-            LAUNDRY / MISC (RUB / MONTH)
+            {t('living.misc')}
             <input type="number" min="0" max="50000" step="100" value={misc}
               onChange={(event) => setMisc(event.target.value)}
               className="min-h-[44px] border border-editorial bg-white px-3 font-mono text-sm text-black" />
@@ -179,20 +185,20 @@ export default function LivingWinterSimulator({ weather }) {
               </li>
             ))}
             <li className="flex items-baseline justify-between gap-3 border-t-2 border-editorial pt-2">
-              <span className="font-display font-bold">MONTHLY TOTAL</span>
+              <span className="font-display font-bold">{t('living.total')}</span>
               <span className="font-mono font-medium">{formatRub(result.rubTotal)} ≈ {formatInr(result.inrTotal)}</span>
             </li>
           </ul>
-          <p className="mt-3 font-mono text-xs text-ink">YEARLY RUN-RATE: {formatInr(result.inrYear)} (12 MONTHS, EXCLUDES TUITION)</p>
+          <p className="mt-3 font-mono text-xs text-ink">{t('living.yearly', { inr: formatInr(result.inrYear) })}</p>
           <p className="mt-2 text-xs font-light text-ink">
-            Presets are [SAMPLE DATA] starting points. Replace each figure with receipts from the university or a recent tenant before you rely on it.
+            {t('living.presetNote')}
           </p>
         </CardContent>
       </Card>
 
       <Card className="mt-4">
         <CardHeader>
-          <CardTitle>Winter layering guide</CardTitle>
+          <CardTitle>{t('living.winter')}</CardTitle>
         </CardHeader>
         <CardContent className="grid gap-3">
           <div className="flex flex-wrap gap-2">
@@ -209,11 +215,11 @@ export default function LivingWinterSimulator({ weather }) {
               variant="outline"
               onClick={() => setStop(pickStopForTemp(weather?.tempC))}
             >
-              Use current city temperature
+              {t('living.useCurrent')}
             </Button>
           </div>
           <p className="font-mono text-xs text-ink" role="status" aria-live="polite">
-            {weatherText}{Number.isFinite(stop) ? ` · chosen stop: ${stop}°C` : ''}
+            {weatherText}{Number.isFinite(stop) ? t('living.chosenStop', { stop }) : ''}
           </p>
           {activeStop ? (
             <ul className="list-disc space-y-1 pl-5 text-sm font-light">
@@ -222,7 +228,7 @@ export default function LivingWinterSimulator({ weather }) {
               ))}
             </ul>
           ) : (
-            <p className="text-sm font-light text-ink">Pick a temperature stop to see the layers.</p>
+            <p className="text-sm font-light text-ink">{t('living.layersPrompt')}</p>
           )}
         </CardContent>
       </Card>

@@ -1,5 +1,6 @@
 import { useJsonData } from '../../hooks/useJsonData.js';
 import { Card, CardContent, CardHeader, CardTitle } from '../ui/Card.jsx';
+import { useTranslation } from 'react-i18next';
 
 const FALLBACK_ROADMAP = [
   { step: 1, id: 'application', title: 'Application', summary: 'Submit application documents.', documents: ['Passport copy', '12th marksheet', 'NEET scorecard'] },
@@ -11,14 +12,15 @@ const FALLBACK_ROADMAP = [
 
 /** Five-step admission timeline fed by public/data/roadmap.json. */
 export default function AdmissionRoadmap() {
+  const { t } = useTranslation();
   const { data: steps } = useJsonData('./data/roadmap.json', FALLBACK_ROADMAP);
 
   return (
     <section id="roadmap" aria-labelledby="roadmap-title" className="mx-auto max-w-6xl px-5 py-10">
       <div className="border border-editorial bg-black p-6 text-cream">
-        <p className="font-mono text-xs tracking-widest">09 / ADMISSION ROADMAP</p>
+        <p className="font-mono text-xs tracking-widest">{t('roadmap.kicker')}</p>
         <h2 id="roadmap-title" className="mt-2 font-display text-2xl font-bold text-white sm:text-3xl">
-          Five steps from application to hostel
+          {t('roadmap.title')}
         </h2>
       </div>
       <ol className="mt-4 grid gap-3 lg:grid-cols-5">

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Compass } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { Button } from '../ui/Button.jsx';
 import '../../styles/driver-overrides.css';
 
@@ -39,6 +40,7 @@ const TOUR_STEPS = [
  * (exposed by useLenis) before each highlight.
  */
 export default function ParentTour() {
+  const { t } = useTranslation();
   const [status, setStatus] = useState('');
   const [busy, setBusy] = useState(false);
 
@@ -63,7 +65,7 @@ export default function ParentTour() {
             element.scrollIntoView({ behavior: 'smooth', block: 'center' });
           }
         },
-        onDestroyed: () => setStatus('Tour finished. Every tool stays available in the sections above.')
+        onDestroyed: () => setStatus(t('tour.finished'))
       });
       driverObj.drive();
     } catch {
@@ -77,14 +79,14 @@ export default function ParentTour() {
     <section aria-labelledby="tour-title" className="mx-auto max-w-6xl px-5 py-6">
       <div className="flex flex-wrap items-center justify-between gap-4 border border-editorial bg-cream p-5">
         <div>
-          <h2 id="tour-title" className="font-display text-lg font-bold">New to the site? Take the 3-step tour</h2>
+          <h2 id="tour-title" className="font-display text-lg font-bold">{t('tour.title')}</h2>
           <p className="mt-1 font-body text-sm font-light text-ink">
-            Search and map cities, compare six-year costs, then check eligibility. About one minute.
+            {t('tour.desc')}
           </p>
         </div>
         <Button onClick={startTour} disabled={busy}>
           <Compass className="h-4 w-4" aria-hidden="true" />
-          {busy ? 'Loading tour…' : 'How to use this site'}
+          {busy ? t('tour.loading') : t('tour.cta')}
         </Button>
       </div>
       <p className="mt-2 font-mono text-xs text-ink" role="status" aria-live="polite">{status}</p>

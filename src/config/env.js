@@ -18,6 +18,9 @@ export const ENV = {
   CLOUDINARY_CLOUD: raw('VITE_CLOUDINARY_CLOUD'),
   CLOUDINARY_PRESET: raw('VITE_CLOUDINARY_PRESET'),
 
+  // Reviews widget (Phase U3 dormant slot, Phase 2B wiring)
+  REVIEWS_WIDGET_ID: raw('VITE_REVIEWS_WIDGET_ID'),
+
   // Portal + booking placeholders (Phase U4)
   CLERK_PUBLISHABLE_KEY: raw('VITE_CLERK_PUBLISHABLE_KEY'),
   CAL_LINK: raw('VITE_CAL_LINK')

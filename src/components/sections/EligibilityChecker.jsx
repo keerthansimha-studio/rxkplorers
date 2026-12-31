@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Badge } from '../ui/Badge.jsx';
 import { Button } from '../ui/Button.jsx';
 import { Card, CardContent, CardHeader, CardTitle } from '../ui/Card.jsx';
@@ -16,6 +17,7 @@ const NEET_LABELS = { qualified: 'Qualified', appearing: 'Appearing', 'not-appea
  * testable end to end in Phase U1 (Web3Forms upgrade arrives in U4).
  */
 export default function EligibilityChecker({ onPass }) {
+  const { t } = useTranslation();
   const { data: colleges } = useColleges();
   const [pcb, setPcb] = useState('');
   const [neet, setNeet] = useState('qualified');
@@ -36,7 +38,7 @@ export default function EligibilityChecker({ onPass }) {
     event.preventDefault();
     const pcbNumber = Number(pcb);
     if (!pcb || !Number.isFinite(pcbNumber) || pcbNumber < 0 || pcbNumber > 100) {
-      setError('Enter a 12th PCB percentage between 0 and 100.');
+      setError(t('eligibility.errorPcb'));
       setResult(null);
       return;
     }
@@ -60,19 +62,19 @@ export default function EligibilityChecker({ onPass }) {
   return (
     <section id="eligibility" aria-labelledby="eligibility-title" className="mx-auto max-w-6xl px-5 py-10">
       <div className="border border-editorial bg-black p-6 text-cream">
-        <p className="font-mono text-xs tracking-widest">07 / NMC ELIGIBILITY CHECK</p>
+        <p className="font-mono text-xs tracking-widest">{t('eligibility.kicker')}</p>
         <h2 id="eligibility-title" className="mt-2 font-display text-2xl font-bold text-white sm:text-3xl">
-          Check the four basics first
+          {t('eligibility.title')}
         </h2>
         <p className="mt-2 max-w-2xl font-body font-light text-cream">
-          For Indian students planning to practice in India, the NMC baseline is NEET-UG qualification plus 50% PCB aggregate (40% for reserved categories). No phone number is collected here.
+          {t('eligibility.intro')}
         </p>
       </div>
 
       <Card className="mt-4">
         <CardContent className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <label className="grid gap-1 font-mono text-xs text-ink">
-            01 / 12TH PCB PERCENTAGE
+            {t('eligibility.pcb')}
             <input
               type="number" min="0" max="100" step="0.5" inputMode="decimal" value={pcb}
               onChange={(event) => setPcb(event.target.value)} placeholder="e.g. 55"
@@ -80,25 +82,25 @@ export default function EligibilityChecker({ onPass }) {
             />
           </label>
           <label className="grid gap-1 font-mono text-xs text-ink">
-            02 / NEET STATUS
+            {t('eligibility.neet')}
             <select value={neet} onChange={(event) => setNeet(event.target.value)}
               className="min-h-[44px] border border-editorial bg-white px-3 font-mono text-sm text-black">
-              <option value="qualified">Qualified</option>
-              <option value="appearing">Appearing</option>
-              <option value="not-appeared">Not Appeared</option>
+              <option value="qualified">{t('eligibility.qualified')}</option>
+              <option value="appearing">{t('eligibility.appearing')}</option>
+              <option value="not-appeared">{t('eligibility.notAppeared')}</option>
             </select>
           </label>
           <label className="grid gap-1 font-mono text-xs text-ink">
-            03 / PASSPORT STATUS
+            {t('eligibility.passport')}
             <select value={passport} onChange={(event) => setPassport(event.target.value)}
               className="min-h-[44px] border border-editorial bg-white px-3 font-mono text-sm text-black">
-              <option value="valid">Valid passport</option>
-              <option value="applying">Applying</option>
-              <option value="none">Not yet applied</option>
+              <option value="valid">{t('eligibility.validPassport')}</option>
+              <option value="applying">{t('eligibility.applying')}</option>
+              <option value="none">{t('eligibility.notYet')}</option>
             </select>
           </label>
           <label className="grid gap-1 font-mono text-xs text-ink">
-            04 / TARGET 6-YEAR BUDGET (INR)
+            {t('eligibility.budget')}
             <input
               type="number" min="0" max="20000000" step="50000" inputMode="numeric" value={budget}
               onChange={(event) => setBudget(event.target.value)}
@@ -106,8 +108,8 @@ export default function EligibilityChecker({ onPass }) {
             />
           </label>
           <div className="flex flex-wrap gap-3 sm:col-span-2 lg:col-span-4">
-            <Button onClick={handleSubmit}>Check eligibility</Button>
-            <Button variant="outline" onClick={() => { setResult(null); setError(''); setPcb(''); }}>Clear</Button>
+            <Button onClick={handleSubmit}>{t('eligibility.check')}</Button>
+            <Button variant="outline" onClick={() => { setResult(null); setError(''); setPcb(''); }}>{t('eligibility.clear')}</Button>
           </div>
         </CardContent>
       </Card>
@@ -120,25 +122,30 @@ export default function EligibilityChecker({ onPass }) {
         <Card className="mt-4">
           <CardHeader>
             <Badge variant={result.passed ? 'default' : 'ink'}>
-              {result.passed ? 'NMC BASELINE MET' : 'NMC BASELINE NOT MET YET'}
+              {result.passed ? t('eligibility.passed') : t('eligibility.notPassed')}
             </Badge>
-            <CardTitle>Your result</CardTitle>
+            <CardTitle>{t('eligibility.resultTitle')}</CardTitle>
           </CardHeader>
           <CardContent className="grid gap-3 text-sm font-light">
             <p>
-              PCB {result.pcbNumber}%: {result.meetsPcb
-                ? 'meets the general-category threshold (50%).'
+              {result.meetsPcb
+                ? t('eligibility.pcbMeet', { pcb: result.pcbNumber })
                 : result.meetsPcbReserved
-                  ? 'meets the reserved-category threshold (40%); the general threshold is 50%.'
-                  : 'is below the 50% general and 40% reserved thresholds.'}
+                  ? t('eligibility.pcbReserved', { pcb: result.pcbNumber })
+                  : t('eligibility.pcbBelow', { pcb: result.pcbNumber })}
             </p>
             <p>
-              NEET {result.neetLabel}: {result.neetQualified
-                ? 'meets the NEET-UG requirement for returning to practice in India.'
-                : 'NEET qualification is required before admission under the NMC baseline.'}
+              {result.neetQualified
+                ? t('eligibility.neetMeet', { label: result.neetLabel })
+                : t('eligibility.neetMiss', { label: result.neetLabel })}
             </p>
             <p>
-              {matches.length} of {colleges.length} [SAMPLE DATA] universities fit the {formatInr(result.budget)} budget at 1 RUB = {CACHED_RUB_INR_RATE.toFixed(2)} INR (CACHED ESTIMATE).
+              {t('eligibility.matches', {
+                count: matches.length,
+                total: colleges.length,
+                budget: formatInr(result.budget),
+                rate: `1 RUB = ${CACHED_RUB_INR_RATE.toFixed(2)} INR (CACHED ESTIMATE)`
+              })}
             </p>
             <ul className="grid gap-2">
               {matches.map(({ college, estimate }) => (
@@ -156,9 +163,9 @@ export default function EligibilityChecker({ onPass }) {
                 onClick={handleDownload}
                 className="inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap border border-black bg-yellow px-5 py-2 font-mono text-sm font-medium text-black hover:bg-cream focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
               >
-                {pdfUnlocked ? 'Download the 2026 checklist (PDF)' : 'Unlock + download the 2026 checklist (PDF)'}
+                {pdfUnlocked ? t('eligibility.pdfUnlocked') : t('eligibility.unlockPdf')}
               </a>
-              <span className="font-mono text-xs text-ink">celebration honors reduced-motion settings</span>
+              <span className="font-mono text-xs text-ink">{t('eligibility.reducedNote')}</span>
             </div>
           </CardContent>
         </Card>
