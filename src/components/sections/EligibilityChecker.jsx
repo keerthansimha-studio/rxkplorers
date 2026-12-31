@@ -77,6 +77,15 @@ export default function EligibilityChecker({ onPass }) {
         <p className="mt-2 max-w-2xl font-body font-light text-cream">
           {t('eligibility.intro')}
         </p>
+        <a
+          href="https://www.nmc.org.in/"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-testid="nmc-link-eligibility"
+          className="mt-3 inline-flex min-h-[44px] items-center gap-2 border border-yellow bg-black px-4 font-mono text-xs font-medium text-yellow hover:bg-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow"
+        >
+          {t('nmc.linkEligibility')}
+        </a>
       </div>
 
       <Card className="mt-4">

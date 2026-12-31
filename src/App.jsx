@@ -14,6 +14,7 @@ import MediaSection from './components/sections/MediaSection.jsx';
 import CompareSection from './components/sections/CompareSection.jsx';
 import VideoCorner from './components/sections/VideoCorner.jsx';
 import ReviewsSection from './components/sections/ReviewsSection.jsx';
+import FooterSection from './components/sections/FooterSection.jsx';
 import ContactSection from './components/sections/ContactSection.jsx';
 import TallyQuizSlot from './components/sections/TallyQuizSlot.jsx';
 import DocumentUpload from './components/sections/DocumentUpload.jsx';
@@ -200,11 +201,7 @@ export default function App() {
           </Suspense>
         ) : null}
 
-        <footer className="border-t border-editorial bg-cream">
-          <div className="mx-auto max-w-6xl px-5 py-6 font-mono text-xs text-ink">
-            {t('footer.line')}
-          </div>
-        </footer>
+        <FooterSection />
       </div>
     </MotionConfig>
   );

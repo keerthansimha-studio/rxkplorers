@@ -49,6 +49,11 @@ at build time. Until then they render placeholder panels and load nothing.
 | Botpress / Chatbase bot | `VITE_CHATBOT_EMBED_URL` | `script-src` + `frame-src` + `connect-src` limited to the exact configured host (validate it is https and a single known origin) |
 | Tally.so quiz | `VITE_TALLY_FORM_ID` | Already covered: `frame-src https://tally.so` is in the V2 baseline |
 | Cal.com booking | `VITE_CAL_LINK` | Already covered: `frame-src https://cal.com` is in the V2 baseline |
+| Google Search Console | `REPLACE_WITH_GSC_TOKEN` meta | None (meta tag only, no network); add the meta line from the commented block in `index.html` |
+| Google Analytics 4 | `G-XXXXXXXXXX` gtag id | `script-src https://www.googletagmanager.com https://www.google-analytics.com`; `connect-src https://www.google-analytics.com https://*.google-analytics.com`; with Partytown the gtag script runs in the worker, so also serve `./~partytown/` (already copied) |
+| Microsoft Clarity | `CLARITY_PROJECT_ID` | `script-src https://www.clarity.ms`; `connect-src https://*.clarity.ms https://www.clarity.ms` |
+| Meta Pixel | `META_PIXEL_ID` | `script-src https://connect.facebook.net`; `img-src https://www.facebook.com https://connect.facebook.net`; `connect-src https://connect.facebook.net` |
+| PostHog | `PHC_PROJECT_KEY` | `script-src https://t.posthog.com`; `connect-src https://t.posthog.com` |
 | Web3Forms leads | `VITE_WEB3FORMS_KEY` | Already covered: `connect-src https://api.web3forms.com` is in the V2 baseline |
 | Cloudinary uploads | `VITE_CLOUDINARY_CLOUD` + `VITE_CLOUDINARY_PRESET` | Already covered: `connect-src https://api.cloudinary.com` and `img-src https://res.cloudinary.com` are in the V2 baseline |
 

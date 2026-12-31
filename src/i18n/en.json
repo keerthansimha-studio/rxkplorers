@@ -208,7 +208,7 @@
     "configuredNote": "Widget ID detected. The embed script itself is intentionally wired in Phase 2B; this panel stays a placeholder until then."
   },
   "footer": {
-    "line": "RXKPLORERS V2 · LAYER 3 · SAMPLE DATA THROUGHOUT · VERIFY CURRENT CYCLES BEFORE PAYMENTS"
+    "line": "RXKPLORERS V2 · LAYER 5 · SAMPLE DATA THROUGHOUT · VERIFY CURRENT CYCLES BEFORE PAYMENTS"
   },
   "contact": {
     "kicker": "16 / CONTACT & COUNSELING",
@@ -339,5 +339,41 @@
     "title": "Guided eligibility quiz",
     "intro": "An interactive quiz version of the four NMC checks, embedded from Tally.so once its form ID is configured.",
     "slot": "[TALLY.SO QUIZ SLOT]"
-  }
+  },
+  "nmc": {
+    "title": "Verify every claim on the official NMC website",
+    "instructions": "Parents should verify foreign medical institution compliance directly on the National Medical Commission website before trusting any listing, agent, or fee sheet. Check the college, the current-cycle recognition status, and the FMGL regulations yourself.",
+    "linkFooter": "Open nmc.org.in to verify",
+    "linkEligibility": "Verify NMC rules on nmc.org.in",
+    "linkSafety": "Verify recognition on nmc.org.in"
+  },
+  "legal": {
+    "privacyButton": "Privacy Policy",
+    "termsButton": "Terms of Service",
+    "privacyClose": "Close the privacy policy",
+    "termsClose": "Close the terms of service",
+    "privacyTitle": "Privacy Policy",
+    "privacyUpdated": "Plain language, no legal fog. Last updated with Phase U5 of this build.",
+    "privacyHostingTitle": "STATIC HOSTING",
+    "privacyHostingBody": "This site is a static web app. Pages, scripts, and data files are served as plain files; there is no server-side account system and no database that stores your activity.",
+    "privacyStorageTitle": "WHAT THIS SITE STORES ON YOUR DEVICE",
+    "privacyStorageReadiness": "rxkplorers:readiness in localStorage: your document-readiness checkboxes, kept on this device only.",
+    "privacyStorageLang": "rxkplorers:lang in localStorage: your English or Hindi choice, kept on this device only.",
+    "privacyStorageSession": "Session state during your visit: the ?src= campaign tag and your latest calculator brief, held in memory to prefill the WhatsApp message. Clearing the tab clears it.",
+    "privacyExternalTitle": "EXTERNAL DATA FETCHES (READ-ONLY, NO PERSONAL DATA)",
+    "privacyExternalWeather": "open-meteo.com: public weather readings for the listed cities, with a cached sample fallback.",
+    "privacyExternalFx": "open.er-api.com: the public RUB to INR exchange rate, with a cached sample fallback.",
+    "privacySubmissionTitle": "WHEN YOU EXPLICITLY CHOOSE TO SUBMIT",
+    "privacySubmissionBody": "Only when you press a submit or upload button is anything sent onward: the contact or guide form may go to Web3Forms and/or our Google Apps Script endpoint; a document you consent to upload may go to Cloudinary. Each of those actions is clearly labeled, needs explicit action from you, and never runs automatically.",
+    "privacyNoSale": "No data selling, no profiling, no third-party advertising scripts are active in this build. Analytics placeholders in the page source stay commented out until the site owner enables one with its own disclosure.",
+    "termsTitle": "Terms of Service",
+    "termsUpdated": "Plain language, no legal fog. Last updated with Phase U5 of this build.",
+    "termsInfoTitleBody": "RxKplorers is an independent information guide for families considering MBBS in Russia. It is not a university, not an agent, and not a government body.",
+    "termsDisclaimerTitle": "WHAT THIS SITE DOES NOT PROMISE",
+    "termsNoGuarantee": "No guaranteed admissions, no guaranteed visas, no guaranteed seats: nothing on this site is an offer, and no outcome is promised.",
+    "termsSampleData": "Figures labeled [SAMPLE DATA] or [ESTIMATED BENCHMARK] are illustrative starting points, not quotes from any university.",
+    "termsVerifyCycles": "You must verify current university fee cycles, dates, and hostel tariffs on official university pages before paying any fee.",
+    "termsNmcRules": "You must verify foreign medical institution compliance and the current NMC FMGL regulations on nmc.org.in before relying on any eligibility statement here."
+  },
+  "footer_line_new": "RXKPLORERS V2 · LAYER 5 · SAMPLE DATA THROUGHOUT · VERIFY CURRENT CYCLES BEFORE PAYMENTS"
 }
