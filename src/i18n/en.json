@@ -419,5 +419,100 @@
     "openAria": "Open the counselor and WhatsApp dock",
     "closeAria": "Close the dock panel",
     "panelAria": "Counselor panel with WhatsApp handoff"
+  },
+  "s1": {
+    "prefix": "One plan for your ",
+    "suffix": "",
+    "words": {
+      "list": [
+        "budget",
+        "university",
+        "eligibility",
+        "visa",
+        "winter",
+        "future"
+      ]
+    },
+    "intro": "The all-in-one guide to MBBS in Russia. Like a planner who has been there, it keeps your budget, universities, documents and deadlines connected.",
+    "cta": "Calculate 6-year cost",
+    "tour": "Take the 30-second tour",
+    "cornerFees": "FEES",
+    "cornerFlights": "FLIGHTS",
+    "cornerWinter": "WINTER",
+    "cornerDegrees": "DEGREES",
+    "mosaicAria": "Geometric mosaic of the RxKplorers planning tiles",
+    "breatherAria": "RxKplorers mark",
+    "cityDelhi": "New Delhi",
+    "cityMoscow": "Moscow"
+  },
+  "s2": {
+    "eyebrow": "What is RxKplorers",
+    "statement": "RxKplorers helps Indian families plan MBBS in Russia with every number in the open. There is less guesswork and more time to make the right call.",
+    "side": "Every admission follows the same five steps. RxKplorers keeps them moving, so you always know what comes next.",
+    "orbitAria": "Eight planning topics orbiting the RxKplorers mark"
+  },
+  "s3": {
+    "left": "Too many things pulling you away",
+    "right": "from the plan that actually matters",
+    "pills": {
+      "list": [
+        "Is NEET enough?",
+        "₹80L+ capitation, really?",
+        "Which universities are NMC-listed?",
+        "Is the medium really English?",
+        "Hidden agent fees?",
+        "Will winter be survivable?",
+        "Which city is safest?",
+        "What's the real 6-year total?",
+        "Who do I even trust?"
+      ]
+    }
+  },
+  "s4": {
+    "title": "Your medical seat shouldn't cost this much.",
+    "tuition": "Tuition",
+    "tuitionRange": "₹40–60L",
+    "capitation": "Capitation / donation",
+    "capitationRange": "₹20–50L",
+    "hostel": "Hostel & mess",
+    "hostelRange": "₹10–15L",
+    "coaching": "Coaching & counselling",
+    "coachingRange": "₹2–5L",
+    "travel": "Travel & misc",
+    "travelRange": "₹2–4L",
+    "stat": "₹60L – ₹1.1Cr⁺",
+    "overSix": "over six years",
+    "feeHeads": "5+ FEE HEADS",
+    "convLeft": "One government university, one honest number.",
+    "convRight": "Every rupee, in the open.",
+    "rimTuition": "Tuition",
+    "rimCapitation": "Capitation",
+    "rimHostel": "Hostel",
+    "rimMess": "Mess",
+    "russiaName": "Russia, government university",
+    "russiaRange": "₹18L – ₹32L",
+    "russiaNote": "six years, everything on the table",
+    "limeTitle": "Start with real numbers, not agent promises",
+    "limeBody": "Every figure in the calculator is editable and labeled. Change anything, share the exact quote with your family.",
+    "limeCta": "Build my 6-year budget"
+  },
+  "s11": {
+    "lines": {
+      "list": [
+        "Planned.",
+        "In the open.",
+        "Verified by you.",
+        "Free for every family."
+      ]
+    },
+    "aria": "Manifesto"
+  },
+  "anchors": {
+    "costs": "Costs",
+    "compare": "Compare",
+    "cities": "Cities",
+    "eligibility": "Eligibility",
+    "admissions": "Admissions",
+    "note": "Interactive planning tools open here soon."
   }
 }

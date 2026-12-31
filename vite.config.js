@@ -112,6 +112,9 @@ export default defineConfig({
   build: {
     outDir: 'dist',
     sourcemap: false,
+    // Inline nothing: every font/asset is emitted as a real file so the
+    // strict font-src 'self' CSP never has to allow data: URIs.
+    assetsInlineLimit: 0,
     rollupOptions: {
       output: {
         // Vite 8 (Rolldown) chunk groups. Only eagerly-used libraries are

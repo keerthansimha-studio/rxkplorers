@@ -11,6 +11,7 @@
 
 @import "tailwindcss";
 @import './styles/tokens.css';
+@import './styles/patterns.css';
 
 /*
  * RxKplorers v3 — Loopsii Design System tokens (Tailwind utility mappings).
@@ -23,7 +24,7 @@
   --color-paper-alt: #E8E8E3;
   --color-card: #FFFFFF;
   --color-ink: #1C1C1A;
-  --color-ink-soft: #73736E;
+  --color-ink-soft: #6B6B66;
   --color-ink-faint: #9E9E96;
   --color-hairline: #DBDAD2;
   --color-hairline-frame: #D8D8D4;
