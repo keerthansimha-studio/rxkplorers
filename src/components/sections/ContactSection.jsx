@@ -128,12 +128,12 @@ export default function ContactSection() {
 
   return (
     <section id="contact" aria-labelledby="contact-title" className="mx-auto max-w-6xl px-5 py-10">
-      <div className="border border-editorial bg-black p-6 text-cream">
+      <div className="rounded-xl border border-white/12 bg-night p-6 text-herotext">
         <p className="font-mono text-xs">{t('contact.kicker')}</p>
-        <h2 id="contact-title" className="mt-2 font-display text-2xl font-bold text-white sm:text-3xl">
+        <h2 id="contact-title" className="mt-2 font-display text-[1.3rem] font-bold leading-snug text-herotext sm:text-3xl">
           {t('contact.title')}
         </h2>
-        <p className="mt-2 max-w-2xl font-body text-cream">{t('contact.intro')}</p>
+        <p className="mt-2 max-w-2xl font-body text-herotext-2">{t('contact.intro')}</p>
       </div>
 
       <div className="mt-4 grid grid-cols-1 gap-3 lg:grid-cols-2">
@@ -224,7 +224,7 @@ export default function ContactSection() {
                 href={PDF_CHECKLIST_PATH}
                 download="checklist-2026.pdf"
                 onClick={handleGuideDownload}
-                className="inline-flex min-h-[44px] items-center justify-center gap-2 border border-black bg-yellow px-5 font-mono text-sm font-medium text-black hover:bg-cream focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
+                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-yellow px-5 font-body text-sm font-medium text-night transition-colors duration-150 hover:bg-[#d97706] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-deep"
               >
                 <Download size={18} strokeWidth={1.5} className="h-4 w-4" aria-hidden="true" />
                 {t('guide.directDownload')}
@@ -234,7 +234,7 @@ export default function ContactSection() {
                   href={waHandoff}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[44px] items-center justify-center gap-2 border border-black bg-white px-5 font-mono text-sm font-medium text-black hover:bg-cream focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
+                  className="inline-flex min-h-[44px] items-center justify-center gap-2 border border-editorial bg-white px-5 font-mono text-sm font-medium text-black hover:bg-cream focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
                 >
                   <MessageCircle size={18} strokeWidth={1.5} className="h-4 w-4" aria-hidden="true" />
                   {t('contact.whatsappHandoff')}
@@ -276,7 +276,7 @@ export default function ContactSection() {
                 href={PDF_CHECKLIST_PATH}
                 download="checklist-2026.pdf"
                 onClick={handleGuideDownload}
-                className="inline-flex min-h-[44px] items-center justify-center gap-2 border border-black bg-yellow px-5 font-mono text-sm font-medium text-black hover:bg-cream focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
+                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-yellow px-5 font-body text-sm font-medium text-night transition-colors duration-150 hover:bg-[#d97706] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-deep"
               >
                 <Download size={18} strokeWidth={1.5} className="h-4 w-4" aria-hidden="true" />
                 {t('guide.skipDownload')}

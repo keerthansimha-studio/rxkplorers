@@ -22,7 +22,7 @@ export const SheetContent = forwardRef(function SheetContent(
   };
   return (
     <DialogPrimitive.Portal>
-      <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-black/80" />
+      <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-night/85" />
       <DialogPrimitive.Content
         ref={ref}
         className={cn(
@@ -35,7 +35,7 @@ export const SheetContent = forwardRef(function SheetContent(
         {children}
         <DialogPrimitive.Close
           aria-label={closeLabel}
-          className="absolute right-3 top-3 inline-flex min-h-[44px] min-w-[44px] items-center justify-center border border-black bg-white text-black hover:bg-yellow"
+          className="absolute right-3 top-3 inline-flex min-h-[44px] min-w-[44px] items-center justify-center border border-editorial bg-white text-black hover:bg-yellow"
         >
           <X size={18} strokeWidth={1.5} className="h-5 w-5" aria-hidden="true" />
         </DialogPrimitive.Close>

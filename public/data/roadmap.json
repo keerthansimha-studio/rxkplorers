@@ -1,37 +1,55 @@
 [
   {
     "step": 1,
-    "id": "application",
-    "title": "Application",
-    "summary": "Shortlist universities, confirm the current NMC list, and submit the application documents the university requests.",
-    "documents": ["Passport copy", "12th marksheet", "NEET scorecard", "Medical fitness certificate"]
+    "id": "neet",
+    "title": "NEET qualification",
+    "summary": "Qualify NEET-UG; it is mandatory for returning to practise in India.",
+    "documents": [
+      "NEET-UG scorecard",
+      "12th marksheet with PCB"
+    ]
   },
   {
     "step": 2,
-    "id": "invitation",
-    "title": "University Invitation",
-    "summary": "Check the invitation letter for the exact programme, medium of instruction, tuition amount, and hostel fee before accepting.",
-    "documents": ["Official invitation letter", "Tuition and hostel fee sheet", "Medium-of-instruction confirmation"]
+    "id": "university-selection",
+    "title": "University selection",
+    "summary": "Shortlist NMC-listed government universities and compare six-year budgets.",
+    "documents": [
+      "NMC listing check",
+      "Fee sheet in writing",
+      "Budget plan"
+    ]
   },
   {
     "step": 3,
-    "id": "visa",
-    "title": "Visa",
-    "summary": "Apply for the student visa with the invitation and passport, then keep copies of the submitted file and visa stamp.",
-    "documents": ["Student visa application", "Invitation letter", "Passport valid for the full course period", "Proof of funds"]
+    "id": "invitation",
+    "title": "Invitation letter",
+    "summary": "Receive the official admission letter and university invitation.",
+    "documents": [
+      "Admission letter",
+      "Invitation letter"
+    ]
   },
   {
     "step": 4,
-    "id": "departure",
-    "title": "Departure",
-    "summary": "Book travel after the visa is stamped, carry original documents in hand luggage, and plan arrival during the university's reporting window.",
-    "documents": ["Original certificates", "Visa and migration documents", "University contact details", "Initial living budget"]
+    "id": "visa",
+    "title": "Visa & apostille",
+    "summary": "Apply for the student visa with apostilled documents and medical tests.",
+    "documents": [
+      "Apostilled marksheets",
+      "Medical/HIV tests",
+      "Visa application"
+    ]
   },
   {
     "step": 5,
-    "id": "registration",
-    "title": "Hostel & Registration",
-    "summary": "Complete hostel allotment, university enrolment, medical check, and local registration, then keep copies of every receipt.",
-    "documents": ["Hostel allotment slip", "Enrolment confirmation", "Medical check record", "All fee receipts"]
+    "id": "departure",
+    "title": "Pre-departure & arrival",
+    "summary": "Book flights, pack for the winter, and complete hostel registration on arrival.",
+    "documents": [
+      "Original certificates",
+      "Visa + invitation",
+      "Winter clothing kit"
+    ]
   }
 ]

@@ -32,7 +32,7 @@ export default function HandoffFab() {
             rel="noopener noreferrer"
             aria-label={t('fab.whatsappAria')}
             data-testid="wa-fab"
-            className="inline-flex min-h-[44px] items-center gap-2 border-2 border-black bg-yellow px-4 font-mono text-xs font-medium text-black shadow-[4px_4px_0_#0E0E0E] hover:bg-cream focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-yellow px-4 font-body text-sm font-medium text-night transition-colors duration-150 hover:bg-[#d97706] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-deep"
           >
             <MessageCircle size={18} strokeWidth={1.5} className="h-4 w-4" aria-hidden="true" />
             {t('fab.whatsapp')}
@@ -43,7 +43,7 @@ export default function HandoffFab() {
           onClick={() => setQrOpen(true)}
           aria-label={t('fab.qrAria')}
           data-testid="qr-fab"
-          className="inline-flex min-h-[44px] items-center gap-2 border-2 border-black bg-white px-4 font-mono text-xs font-medium text-black shadow-[4px_4px_0_#0E0E0E] hover:bg-cream focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
+          className="inline-flex min-h-[44px] items-center gap-2 border border-editorial bg-white px-4 font-mono text-xs font-medium text-black shadow-[0_2px_10px_rgba(11,17,30,0.10)] hover:bg-cream focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
         >
           <QrCode size={18} strokeWidth={1.5} className="h-4 w-4" aria-hidden="true" />
           {t('fab.qr')}
@@ -56,7 +56,7 @@ export default function HandoffFab() {
           <DialogDescription>{t('fab.qrIntro')}</DialogDescription>
           <div className="mt-4 grid grid-cols-1 place-items-center border border-editorial bg-white p-5" data-testid="qr-card">
             <Suspense fallback={<p className="font-mono text-xs text-ink">{t('fab.qrLoading')}</p>}>
-              {waUrl ? <QrCodeSvg value={waUrl} size={196} fgColor="#0E0E0E" bgColor="#FFFFFF" level="M" /> : null}
+              {waUrl ? <QrCodeSvg value={waUrl} size={196} fgColor="#0B111E" bgColor="#FFFFFF" level="M" /> : null}
             </Suspense>
             <p className="mt-3 max-w-[240px] break-all font-mono text-[10px] text-ink">{waUrl.slice(0, 120)}…</p>
           </div>

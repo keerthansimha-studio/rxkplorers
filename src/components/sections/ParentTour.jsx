@@ -1,7 +1,5 @@
-import { useState } from 'react';
-import { Compass } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Button } from '../ui/Button.jsx';
 import '../../styles/driver-overrides.css';
 
 const TOUR_STEPS = [
@@ -35,61 +33,61 @@ const TOUR_STEPS = [
 ];
 
 /**
- * Three-step guided tour for parents. driver.js loads on demand, and the
- * tour coordinates with Lenis by scrolling through the Lenis instance
- * (exposed by useLenis) before each highlight.
+ * Guided Driver.js tour, triggered from the hero's "Take the 30-second
+ * guided tour" text button (rx:start-tour event). Renders no visible chrome
+ * of its own except an off-screen status line. driver.js loads on demand and
+ * coordinates with Lenis by scrolling through the Lenis instance before each
+ * highlight.
  */
 export default function ParentTour() {
   const { t } = useTranslation();
   const [status, setStatus] = useState('');
-  const [busy, setBusy] = useState(false);
+  const busyRef = useRef(false);
 
-  async function startTour() {
-    setBusy(true);
-    try {
-      const [{ driver }] = await Promise.all([
-        import('driver.js'),
-        import('driver.js/dist/driver.css')
-      ]);
-      const lenis = window.__rxLenis;
-      const driverObj = driver({
-        overlayColor: '#0E0E0E',
-        showProgress: true,
-        allowKeyboardControl: true,
-        steps: TOUR_STEPS,
-        onHighlightStarted: (element) => {
-          if (!element) return;
-          if (lenis && typeof lenis.scrollTo === 'function') {
-            lenis.scrollTo(element, { offset: -90, duration: 0.6 });
-          } else {
-            element.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          }
-        },
-        onDestroyed: () => setStatus(t('tour.finished'))
-      });
-      driverObj.drive();
-    } catch {
-      setStatus('The guided tour could not load in this browser. The sections themselves all work.');
-    } finally {
-      setBusy(false);
+  useEffect(() => {
+    let cancelled = false;
+
+    async function startTour() {
+      if (busyRef.current || cancelled) return;
+      busyRef.current = true;
+      setStatus(t('tour.loading'));
+      try {
+        const [{ driver }] = await Promise.all([
+          import('driver.js'),
+          import('driver.js/dist/driver.css')
+        ]);
+        const lenis = window.__rxLenis;
+        const driverObj = driver({
+          overlayColor: '#0B111E',
+          showProgress: true,
+          allowKeyboardControl: true,
+          steps: TOUR_STEPS,
+          onHighlightStarted: (element) => {
+            if (!element) return;
+            if (lenis && typeof lenis.scrollTo === 'function') {
+              lenis.scrollTo(element, { offset: -90, duration: 0.6 });
+            } else {
+              element.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+          },
+          onDestroyed: () => setStatus(t('tour.finished'))
+        });
+        driverObj.drive();
+      } catch {
+        setStatus(t('tour.error'));
+      } finally {
+        busyRef.current = false;
+      }
     }
-  }
+
+    window.addEventListener('rx:start-tour', startTour);
+    return () => {
+      cancelled = true;
+      window.removeEventListener('rx:start-tour', startTour);
+    };
+  }, [t]);
 
   return (
-    <section aria-labelledby="tour-title" className="mx-auto max-w-6xl px-5 py-6">
-      <div className="flex flex-wrap items-center justify-between gap-4 border border-editorial bg-cream p-5">
-        <div>
-          <h2 id="tour-title" className="font-display text-lg font-bold">{t('tour.title')}</h2>
-          <p className="mt-1 font-body text-sm text-ink">
-            {t('tour.desc')}
-          </p>
-        </div>
-        <Button onClick={startTour} disabled={busy}>
-          <Compass size={18} strokeWidth={1.5} className="h-4 w-4" aria-hidden="true" />
-          {busy ? t('tour.loading') : t('tour.cta')}
-        </Button>
-      </div>
-      <p className="mt-2 font-mono text-xs text-ink" role="status" aria-live="polite">{status}</p>
-    </section>
+    <p className="sr-only" role="status" aria-live="polite">{status}</p>
   );
 }

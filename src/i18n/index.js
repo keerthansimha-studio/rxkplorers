@@ -5,12 +5,10 @@ import hi from './hi.json';
 
 export const LANG_STORAGE_KEY = 'rxkplorers:lang';
 
+// English-only UI for this phase: the interface always boots in English,
+// even if an earlier visit stored another language preference.
 function detectLanguage() {
-  try {
-    return window.localStorage.getItem(LANG_STORAGE_KEY) === 'hi' ? 'hi' : 'en';
-  } catch {
-    return 'en';
-  }
+  return 'en';
 }
 
 export function applyDocumentLang(language) {

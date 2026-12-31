@@ -18,9 +18,9 @@ const CountUp =
       : null;
 
 const STATS = [
-  { value: 6, suffix: '', label: 'Years MBBS Duration', lottie: 'medical-pulse', note: 'Standard programme length across the sample listings' },
-  { value: 5, suffix: '', label: 'Sample Partner Cities', lottie: null, note: 'Moscow, Kazan, Volgograd, St. Petersburg, Yoshkar-Ola ([SAMPLE DATA])' },
-  { value: 100, suffix: '%', label: 'English-Medium Filter', lottie: 'verified-shield', note: 'Sample listings filtered to English-medium programmes' }
+  { value: 6, suffix: '', label: 'MBBS programme duration', lottie: 'medical-pulse', note: 'Standard programme length across the sample listings' },
+  { value: 5, suffix: '', label: 'Sample partner cities', lottie: null, note: 'Moscow, Kazan, Volgograd, St. Petersburg, Yoshkar-Ola ([SAMPLE DATA])' },
+  { value: 100, suffix: '%', label: 'English-medium programmes', lottie: 'verified-shield', note: 'Sample listings filtered to English-medium programmes' }
 ];
 
 /** Factual headline figures only: no placement percentages, no invented counts. */

@@ -63,7 +63,7 @@ export default function SwiperGallery({ category }) {
           type="button"
           onClick={() => swiperRef.current?.slidePrev()}
           aria-label={t('media.prev')}
-          className="inline-flex min-h-[44px] items-center gap-2 border border-black bg-white px-4 font-mono text-xs font-medium text-black hover:bg-yellow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
+          className="inline-flex min-h-[44px] items-center gap-2 border border-editorial bg-white px-4 font-mono text-xs font-medium text-black hover:bg-yellow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
         >
           ← {t('media.prev')}
         </button>
@@ -71,7 +71,7 @@ export default function SwiperGallery({ category }) {
           type="button"
           onClick={() => swiperRef.current?.slideNext()}
           aria-label={t('media.next')}
-          className="inline-flex min-h-[44px] items-center gap-2 border border-black bg-yellow px-4 font-mono text-xs font-medium text-black hover:bg-cream focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
+          className="inline-flex min-h-[44px] items-center gap-2 border border-editorial bg-yellow px-4 font-mono text-xs font-medium text-black hover:bg-cream focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
         >
           {t('media.next')} →
         </button>

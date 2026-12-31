@@ -9,19 +9,19 @@ function formatClock(timeZone, now) {
       timeZone,
       hour: '2-digit',
       minute: '2-digit',
-      second: '2-digit',
       hour12: false
     }).format(now);
   } catch {
-    return '--:--:--';
+    return '--:--';
   }
 }
 
 /**
- * Unified honest proof bar: IST vs MSK dual clock plus live open-meteo
- * temperature with a 5s timeout and the sample winter-average fallback.
- * Also publishes the current city temperature to the winter guide via
- * onWeatherSync.
+ * Live corridor readout embedded in the dark hero: IST and MSK clocks plus
+ * the live Open-Meteo temperature with a cached winter-average fallback.
+ * Publishes the current city temperature to the winter guide via
+ * onWeatherSync. No debug labels: the only source tag is a tiny live/cached
+ * chip so families always know how fresh the reading is.
  */
 export default function LiveRussiaProofBar({ selectedCity, onWeatherSync }) {
   const { t } = useTranslation();
@@ -52,28 +52,35 @@ export default function LiveRussiaProofBar({ selectedCity, onWeatherSync }) {
     };
   }, [city?.id, city?.name, onWeatherSync]);
 
-  const sourceText = weather.live ? t('proofbar.sourceLive') : t('proofbar.sourceCached');
+  const sourceTag = weather.live ? t('proofbar.liveTag') : t('proofbar.cachedTag');
 
   return (
-    <section aria-label={t('proofbar.proofAria')} className="border-b border-editorial bg-black text-cream">
-      <div className="mx-auto grid max-w-6xl grid-cols-2 gap-4 px-5 py-4 sm:grid-cols-4">
-        <div>
-          <p className="font-mono text-[10px] text-cream/80">{t('proofbar.ist')}</p>
-          <p className="font-mono text-lg font-medium text-white" data-testid="clock-ist">{formatClock('Asia/Kolkata', now)}</p>
-        </div>
-        <div>
-          <p className="font-mono text-[10px] text-cream/80">{t('proofbar.msk')}</p>
-          <p className="font-mono text-lg font-medium text-white" data-testid="clock-msk">{formatClock('Europe/Moscow', now)}</p>
-        </div>
-        <div>
-          <p className="font-mono text-[10px] text-cream/80">{weatherLabel} {t('proofbar.temp')}</p>
-          <p className="font-mono text-lg font-medium text-yellow">{formatTemp(weather.temp)}</p>
-        </div>
-        <div>
-          <p className="font-mono text-[10px] text-cream/80">{t('proofbar.sourceLabel')}</p>
-          <p className="font-mono text-[11px] leading-snug text-cream/90">{sourceText}</p>
-        </div>
+    <div
+      aria-label={t('proofbar.proofAria')}
+      data-testid="corridor-bar"
+      className="pointer-events-auto grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-white/12 bg-white/8 sm:grid-cols-3"
+    >
+      <div className="flex items-center justify-between gap-2 px-4 py-2.5 sm:flex-col sm:items-start sm:justify-center sm:gap-0.5">
+        <p className="font-mono text-[11px] text-herotext-2">{t('proofbar.ist')}</p>
+        <p className="font-mono text-sm font-medium text-herotext" data-testid="clock-ist">
+          {formatClock('Asia/Kolkata', now)} <span className="text-[10px] text-herotext-2">IST</span>
+        </p>
       </div>
-    </section>
+      <div className="flex items-center justify-between gap-2 border-t border-white/12 px-4 py-2.5 sm:flex-col sm:items-start sm:justify-center sm:gap-0.5 sm:border-l sm:border-t-0">
+        <p className="font-mono text-[11px] text-herotext-2">{t('proofbar.msk')}</p>
+        <p className="font-mono text-sm font-medium text-herotext" data-testid="clock-msk">
+          {formatClock('Europe/Moscow', now)} <span className="text-[10px] text-herotext-2">MSK</span>
+        </p>
+      </div>
+      <div className="flex items-center justify-between gap-2 border-t border-white/12 px-4 py-2.5 sm:flex-col sm:items-start sm:justify-center sm:gap-0.5 sm:border-l sm:border-t-0">
+        <p className="font-mono text-[11px] text-herotext-2">
+          {weatherLabel} {t('proofbar.weather')}
+        </p>
+        <p className="whitespace-nowrap font-mono text-sm font-medium text-herotext" data-testid="corridor-temp">
+          {weather.temp === null ? '…' : formatTemp(weather.temp)}
+          <span className="ml-1.5 whitespace-nowrap rounded-full border border-white/20 px-1.5 py-0.5 text-[9px] text-herotext-2">{sourceTag}</span>
+        </p>
+      </div>
+    </div>
   );
 }

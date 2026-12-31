@@ -5,14 +5,14 @@ export const Card = forwardRef(function Card({ className, ...props }, ref) {
   return (
     <div
       ref={ref}
-      className={cn('border border-editorial bg-white text-black', className)}
+      className={cn('rounded-xl border border-editorial bg-white text-black', className)}
       {...props}
     />
   );
 });
 
 export const CardHeader = forwardRef(function CardHeader({ className, ...props }, ref) {
-  return <div ref={ref} className={cn('flex flex-col gap-1.5 border-b border-ink/40 p-5', className)} {...props} />;
+  return <div ref={ref} className={cn('flex flex-col gap-1.5 border-b border-editorial p-5', className)} {...props} />;
 });
 
 export const CardTitle = forwardRef(function CardTitle({ className, ...props }, ref) {
@@ -34,5 +34,5 @@ export const CardContent = forwardRef(function CardContent({ className, ...props
 });
 
 export const CardFooter = forwardRef(function CardFooter({ className, ...props }, ref) {
-  return <div ref={ref} className={cn('flex items-center gap-3 border-t border-ink/40 p-5', className)} {...props} />;
+  return <div ref={ref} className={cn('flex items-center gap-3 border-t border-editorial p-5', className)} {...props} />;
 });
