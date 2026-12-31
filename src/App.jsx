@@ -111,7 +111,7 @@ export default function App() {
         <FaqSection />
 
         {/* Phase 3 interactive islands */}
-        <Suspense fallback={<IslandFallback desktop={1957} mobile={3058} />}>
+        <Suspense fallback={<IslandFallback desktop={1973} mobile={3074} />}>
           <CostCalculatorIsland />
         </Suspense>
 

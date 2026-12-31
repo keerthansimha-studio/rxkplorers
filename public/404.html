@@ -1,0 +1,159 @@
+<!doctype html>
+<!--
+  RxKplorers 404 (Loopsii v3). Static GitHub Pages fallback: no scripts at
+  all (CSP script-src 'self' with zero script tags), one inline stylesheet,
+  self-hosted fonts, absolute /rxkplorers/ asset URLs because GitHub Pages
+  serves this file at ANY requested depth (relative ./ paths would break on
+  nested routes).
+-->
+<html lang="en-IN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; object-src 'none'"
+    />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#F4F3EF" />
+    <title>Page not found — RxKplorers</title>
+    <meta name="description" content="This page is not on the map. Head back to the RxKplorers MBBS Russia planner: six-year costs, NMC baseline, city guides." />
+    <link rel="icon" type="image/svg+xml" href="/rxkplorers/assets/icons/favicon.svg" />
+    <style>
+      @font-face {
+        font-family: 'Schibsted Grotesk';
+        font-style: normal;
+        font-weight: 400 900;
+        font-display: swap;
+        src: url('/rxkplorers/assets/fonts/404-schibsted-grotesk-latin.woff2') format('woff2');
+      }
+      @font-face {
+        font-family: 'Caveat';
+        font-style: normal;
+        font-weight: 400;
+        font-display: swap;
+        src: url('/rxkplorers/assets/fonts/404-caveat-400.woff2') format('woff2');
+      }
+      @font-face {
+        font-family: 'Caveat';
+        font-style: normal;
+        font-weight: 700;
+        font-display: swap;
+        src: url('/rxkplorers/assets/fonts/404-caveat-700.woff2') format('woff2');
+      }
+      :root {
+        --paper: #F4F3EF;
+        --hairline: #DBDAD2;
+        --ink: #1C1C1A;
+        --ink-soft: #6B6B66;
+        --coral: #E8764F;
+        --lime: #C4F041;
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; }
+      body {
+        background-color: var(--paper);
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpath d='M0 .5h48M.5 0v48' stroke='%23DBDAD2' stroke-width='1'/%3E%3Crect x='-2.5' y='-2.5' width='5' height='5' fill='%231C1C1A'/%3E%3C/svg%3E");
+        background-size: 48px 48px;
+        color: var(--ink);
+        font-family: 'Schibsted Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+        min-height: 100vh;
+      }
+      main {
+        max-width: 34rem;
+        margin: 0 auto;
+        padding: clamp(3.5rem, 12vh, 7rem) 1.25rem 3rem;
+        text-align: center;
+      }
+      .loop-mark {
+        width: 56px;
+        height: 56px;
+        margin: 0 auto 1.25rem;
+        display: grid;
+        place-items: center;
+        background: var(--coral);
+        border-radius: 9999px;
+      }
+      .loop-mark svg { width: 30px; height: 30px; }
+      .eyebrow {
+        font-family: 'Caveat', 'Segoe Script', cursive;
+        font-weight: 700;
+        font-size: clamp(2.5rem, 9vw, 3.25rem);
+        line-height: 1;
+        margin: 0 0 0.5rem;
+        transform: rotate(-2deg);
+      }
+      h1 {
+        font-size: clamp(2rem, 7vw, 3rem);
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        line-height: 1.1;
+        margin: 0 0 1rem;
+      }
+      p.lede {
+        font-size: 1.0625rem;
+        line-height: 1.65;
+        color: var(--ink-soft);
+        margin: 0 auto 2.25rem;
+        max-width: 26rem;
+      }
+      .cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        min-height: 48px;
+        padding: 0.75rem 1.5rem;
+        background: var(--ink);
+        color: var(--paper);
+        border-radius: 9999px;
+        font-weight: 600;
+        font-size: 1rem;
+        text-decoration: none;
+        transition: background-color 150ms ease;
+      }
+      .cta:hover { background: #3C3B39; }
+      .cta:active { transform: scale(0.98); }
+      .cta:focus-visible {
+        outline: 2px solid var(--ink);
+        outline-offset: 2px;
+      }
+      .cta .arrow { transition: transform 150ms ease; }
+      .cta:hover .arrow { transform: translateX(3px); }
+      footer {
+        max-width: 34rem;
+        margin: 0 auto;
+        padding: 0 1.25rem 2.5rem;
+        text-align: center;
+        font-size: 0.8125rem;
+        color: var(--ink-soft);
+      }
+      footer strong { color: var(--ink); font-weight: 600; }
+      @media (prefers-reduced-motion: reduce) {
+        .cta, .cta .arrow { transition: none; }
+        .cta:hover .arrow { transform: none; }
+        .eyebrow { transform: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="loop-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#1C1C1A" stroke-width="2.4" stroke-linecap="round">
+          <path d="M12 4.5a7.5 7.5 0 1 0 7.5 7.5c0-3-2.2-5.2-5-5.2-2.3 0-4.2 1.9-4.2 4.2 0 1.8 1.4 3.2 3.2 3.2" />
+        </svg>
+      </div>
+      <p class="eyebrow" aria-hidden="true">404</p>
+      <h1>Page not found</h1>
+      <p class="lede">This route isn't on our map. The planner is right where you left it — six-year costs, city guides, and the NMC baseline, all in the open.</p>
+      <a class="cta" href="/rxkplorers/">
+        Back to the planner
+        <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14M13 6l6 6-6 6" />
+        </svg>
+      </a>
+    </main>
+    <footer>
+      <strong>RxKplorers</strong> — MBBS in Russia, planned in the open
+    </footer>
+  </body>
+</html>

@@ -14,7 +14,7 @@
     <!-- Canonical + OpenGraph + Twitter Card (Phase U5) -->
     <link rel="canonical" href="https://keerthansimha-studio.github.io/rxkplorers/" />
     <meta property="og:title" content="RxKplorers — MBBS in Russia, planned in the open" />
-    <meta property="og:description" content="Six-year cost calculator, NMC eligibility checks, live city weather, and honest sample data for families planning MBBS in Russia." />
+    <meta property="og:description" content="Plan MBBS in Russia with clear six-year costs, NMC rules, winter conditions, and city details in one unified guide." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://keerthansimha-studio.github.io/rxkplorers/" />
     <meta property="og:image" content="https://keerthansimha-studio.github.io/rxkplorers/assets/og-preview.png" />
@@ -23,53 +23,29 @@
     <meta property="og:site_name" content="RxKplorers" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="RxKplorers — MBBS in Russia, planned in the open" />
-    <meta name="twitter:description" content="Six-year cost calculator, NMC eligibility checks, live city weather, and honest sample data for families planning MBBS in Russia." />
+    <meta name="twitter:description" content="Plan MBBS in Russia with clear six-year costs, NMC rules, winter conditions, and city details in one unified guide." />
     <meta name="twitter:image" content="https://keerthansimha-studio.github.io/rxkplorers/assets/og-preview.png" />
     <link rel="icon" type="image/svg+xml" href="./assets/icons/favicon.svg" />
-    <!-- Fonts are self-hosted via @fontsource packages (swap, zero external font requests). -->
+    <!-- Fonts are self-hosted via @fontsource packages (swap, zero external font requests).
+         The primary faces carry stable unhashed filenames (see vite.config.js assetFileNames)
+         and are preloaded at parse time so the swap lands before first paint. -->
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="./assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="./assets/fonts/caveat-latin-700-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="./assets/fonts/geist-mono-latin-400-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="./assets/fonts/geist-mono-latin-500-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="./assets/fonts/noto-sans-devanagari-devanagari-400-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="./assets/fonts/noto-sans-devanagari-devanagari-500-normal.woff2" />
 
     <!--
-      ANALYTICS & VERIFICATION PLACEHOLDERS (Phase U5, all commented out).
-      Nothing below executes; uncommenting any block requires applying the
-      matching CSP row documented in SECURITY.md ("Phase 2B activation notes")
-      first, so the site keeps making zero unconfigured network requests.
-
-      1) Google Search Console:
-      <meta name="google-site-verification" content="REPLACE_WITH_GSC_TOKEN" />
-
-      2) Google Analytics 4 (Partytown-ready: add type="text/partytown" to route
-         gtag through the ./~partytown/ web worker):
-      <script async type="text/partytown" src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
-      <script type="text/partytown">
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'G-XXXXXXXXXX');
-      </script>
-
-      3) Microsoft Clarity:
-      <script type="text/partytown">
-        (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","CLARITY_PROJECT_ID");
-      </script>
-
-      4) Meta Pixel:
-      <script type="text/partytown">
-        !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-        n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
-        t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];
-        s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-        fbq('init', 'META_PIXEL_ID'); fbq('track', 'PageView');
-      </script>
-
-      5) PostHog:
-      <script type="text/partytown">
-        !function(t,h,e){var a="https://t.posthog.com/js/pstag.js";t.posthog=t.posthog||function(){
-        (t.posthog.q=t.posthog.q||[]).push([h,e])};var g=h.createElement("script");
-        g.src=a;g.async=!0;h.head.appendChild(g)}(window,document);
-        posthog('init', 'PHC_PROJECT_KEY', { api_host: 'https://t.posthog.com' });
-      </script>
+      ANALYTICS (Phase 2B, all dormant). This file deliberately ships NO tracker
+      IDs, NO verification tokens and NO vendor snippets: placeholder literals
+      were removed in Phase 5 so the deployed HTML carries zero dummy tracker
+      identifiers. When real IDs exist, wire each service at runtime from
+      src/config/env.js (VITE_* values only) and apply the matching CSP row
+      documented in SECURITY.md ("Phase 2B activation notes") first, so the
+      site keeps making zero unconfigured network requests. Services planned:
+      Google Search Console, GA4 (Partytown-routed), Microsoft Clarity,
+      Meta Pixel, PostHog.
     -->
 
     <!--
@@ -80,51 +56,99 @@
     -->
     <script type="application/ld+json">
     {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "EducationalOrganization",
-      "name": "RxKplorers",
-      "url": "https://keerthansimha-studio.github.io/rxkplorers/",
-      "description": "Independent information guide for Indian families planning MBBS studies in Russia: sample costs, NMC baseline checks, city living conditions, and scam awareness.",
-      "areaServed": "IN",
-      "inLanguage": [
-        "en",
-        "hi"
-      ]
-    },
-    {
-      "@type": "WebSite",
-      "name": "RxKplorers",
-      "url": "https://keerthansimha-studio.github.io/rxkplorers/",
-      "inLanguage": [
-        "en",
-        "hi"
-      ]
-    },
-    {
-      "@type": "FAQPage",
-      "mainEntity": [
+      "@context": "https://schema.org",
+      "@graph": [
         {
-          "@type": "Question",
-          "name": "What does the full programme cost?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Tuition varies by university. The explorer lists four sample universities with per-year tuition, hostel, and food figures, and the budget calculator converts them into a six-year rupee total at the current exchange rate. Ask every university for an official year-wise fee sheet before transferring anything, and keep tuition receipts in the university's name."
-          }
+          "@type": "EducationalOrganization",
+          "name": "RxKplorers",
+          "url": "https://keerthansimha-studio.github.io/rxkplorers/",
+          "description": "Independent information guide for Indian families planning MBBS studies in Russia: sample costs, NMC baseline checks, city living conditions, and scam awareness.",
+          "areaServed": "IN",
+          "inLanguage": [
+            "en",
+            "hi"
+          ]
         },
         {
-          "@type": "Question",
-          "name": "What does NMC require to practice in India afterwards?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "For Indian students planning to practice in India, the baseline is NEET-UG qualification plus 50% aggregate in Physics, Chemistry, and Biology (40% for reserved categories). After graduating abroad, clearing the FMGE or its NExT successor is required for registration with the State Medical Council. Verify the current NMC notice and the university's status on the current list before applying."
-          }
+          "@type": "WebSite",
+          "name": "RxKplorers",
+          "url": "https://keerthansimha-studio.github.io/rxkplorers/",
+          "inLanguage": [
+            "en",
+            "hi"
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Do I need NEET for Russia?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. NEET qualification is required for Indian students who want to practise in India after an MBBS abroad. You can apply with your NEET scorecard even at lower percentiles; the eligibility tool shows the baseline honestly."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is it really English medium?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "The universities we list run full six-year English-medium programmes. Russian language classes are added for hospital rounds and daily life — we state that plainly instead of hiding it."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What does it really cost?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Government universities in Russia typically land between ₹18L and ₹32L for all six years, including tuition, hostel and mess. The calculator lets you change every number and see the total for yourself."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How cold is winter, really?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Most of our five cities sit between −6°C and −12°C in January. The city dossiers show real monthly averages, heating setups and what students actually wear."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Are these universities NMC-recognised?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "We only list government universities that appear in the NMC list. Always double-check the current listing on nmc.org.in before you pay anything — the readiness checklist walks you through it."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I practise in India after graduating?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes — after your MBBS you clear the FMGE/NExT examination conducted by the NMC. Our readiness checklist tracks the exact documents and eligibility steps for that path."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What documents do I need?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Passport, NEET scorecard, 10th and 12th marksheets, invitation letter, apostille, visa and medical tests. The readiness checklist keeps all six stages in one place on your device."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How does RxKplorers make money?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Honestly: right now it doesn't. RxKplorers is an independent guide and the planning tools are free — no agent commissions, no capitation cuts, and no university pays for placement here."
+              }
+            }
+          ]
         }
       ]
     }
-  ]
-}
     </script>
   </head>
   <body>
@@ -133,8 +157,6 @@
       Partytown setup stub (Phase U4+): third-party analytics scripts run inside
       the web worker copied to ./~partytown/. Enable per script by adding
       type="text/partytown" alongside the vendor snippet, for example:
-
-      <script type="text/partytown" src="https://example-analytics.example/lib.js"></script>
 
       Nothing is active until a service is intentionally wired, so the site makes
       zero unconfigured network requests today. More details: developer.mozilla.org
