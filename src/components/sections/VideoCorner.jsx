@@ -56,31 +56,31 @@ export default function VideoCorner() {
   return (
     <section id="reels" aria-labelledby="reels-title" className="mx-auto max-w-6xl px-5 py-10">
       <div className="border border-editorial bg-black p-6 text-cream">
-        <p className="font-mono text-xs tracking-widest">{t('video.kicker')}</p>
+        <p className="font-mono text-xs">{t('video.kicker')}</p>
         <h2 id="reels-title" className="mt-2 font-display text-2xl font-bold text-white sm:text-3xl">
           {t('video.title')}
         </h2>
-        <p className="mt-2 max-w-2xl font-body font-light text-cream">{t('video.intro')}</p>
+        <p className="mt-2 max-w-2xl font-body text-cream">{t('video.intro')}</p>
       </div>
 
-      <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" data-testid="reel-grid">
+      <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4" data-testid="reel-grid">
         {reels.map((reel) => {
           const playable = Boolean(resolveReelMedia(reel));
           const theme = THEME_CLASSES[reel.posterTheme] || THEME_CLASSES.cream;
           return (
             <article key={reel.id} className={`flex h-full flex-col gap-2 border p-4 ${theme}`}>
-              <p className="font-mono text-[10px] tracking-widest opacity-80">
+              <p className="font-mono text-[10px] opacity-80">
                 {reel.category} · {reel.dataLabel}
               </p>
               <h3 className="font-display text-base font-bold leading-snug">{reel.title}</h3>
-              <p className="font-body text-sm font-light opacity-90">{reel.caption}</p>
+              <p className="font-body text-sm opacity-90">{reel.caption}</p>
               {playable ? (
                 <button
                   type="button"
                   onClick={() => setOpenReel(reel)}
                   className="mt-auto inline-flex min-h-[44px] items-center gap-2 border border-black bg-white px-3 font-mono text-xs font-medium text-black hover:bg-yellow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
                 >
-                  <Play className="h-4 w-4" aria-hidden="true" />
+                  <Play size={18} strokeWidth={1.5} className="h-4 w-4" aria-hidden="true" />
                   {t('video.open')}
                 </button>
               ) : (

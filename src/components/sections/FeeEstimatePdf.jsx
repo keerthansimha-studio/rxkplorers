@@ -145,11 +145,11 @@ export default function FeeEstimatePdf() {
   return (
     <section id="pdf" aria-labelledby="pdf-title" className="mx-auto max-w-6xl px-5 py-10">
       <div className="border border-editorial bg-black p-6 text-cream">
-        <p className="font-mono text-xs tracking-widest">{t('pdf.kicker')}</p>
+        <p className="font-mono text-xs">{t('pdf.kicker')}</p>
         <h2 id="pdf-title" className="mt-2 font-display text-2xl font-bold text-white sm:text-3xl">
           {t('pdf.title')}
         </h2>
-        <p className="mt-2 max-w-2xl font-body font-light text-cream">
+        <p className="mt-2 max-w-2xl font-body text-cream">
           {t('pdf.intro')}
         </p>
       </div>
@@ -158,8 +158,8 @@ export default function FeeEstimatePdf() {
           <CardTitle>{t('pdf.build')}</CardTitle>
           <Badge variant="ink">{fx.line}</Badge>
         </CardHeader>
-        <CardContent className="grid gap-4 sm:grid-cols-2">
-          <label className="grid gap-1 font-mono text-xs text-ink">
+        <CardContent className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <label className="grid grid-cols-1 gap-1 font-mono text-xs text-ink">
             {t('pdf.name')}
             <input
               type="text"
@@ -170,7 +170,7 @@ export default function FeeEstimatePdf() {
               className={numberField}
             />
           </label>
-          <label className="grid gap-1 font-mono text-xs text-ink">
+          <label className="grid grid-cols-1 gap-1 font-mono text-xs text-ink">
             {t('pdf.university')}
             <select
               value={collegeId || college.id}

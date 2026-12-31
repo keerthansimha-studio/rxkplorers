@@ -70,11 +70,11 @@ export default function EligibilityChecker({ onPass }) {
   return (
     <section id="eligibility" aria-labelledby="eligibility-title" className="mx-auto max-w-6xl px-5 py-10">
       <div className="border border-editorial bg-black p-6 text-cream">
-        <p className="font-mono text-xs tracking-widest">{t('eligibility.kicker')}</p>
+        <p className="font-mono text-xs">{t('eligibility.kicker')}</p>
         <h2 id="eligibility-title" className="mt-2 font-display text-2xl font-bold text-white sm:text-3xl">
           {t('eligibility.title')}
         </h2>
-        <p className="mt-2 max-w-2xl font-body font-light text-cream">
+        <p className="mt-2 max-w-2xl font-body text-cream">
           {t('eligibility.intro')}
         </p>
         <a
@@ -89,8 +89,8 @@ export default function EligibilityChecker({ onPass }) {
       </div>
 
       <Card className="mt-4">
-        <CardContent className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <label className="grid gap-1 font-mono text-xs text-ink">
+        <CardContent className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <label className="grid grid-cols-1 gap-1 font-mono text-xs text-ink">
             {t('eligibility.pcb')}
             <input
               type="number" min="0" max="100" step="0.5" inputMode="decimal" value={pcb}
@@ -98,7 +98,7 @@ export default function EligibilityChecker({ onPass }) {
               className="min-h-[44px] border border-editorial bg-white px-3 font-mono text-sm text-black"
             />
           </label>
-          <label className="grid gap-1 font-mono text-xs text-ink">
+          <label className="grid grid-cols-1 gap-1 font-mono text-xs text-ink">
             {t('eligibility.neet')}
             <select value={neet} onChange={(event) => setNeet(event.target.value)}
               className="min-h-[44px] border border-editorial bg-white px-3 font-mono text-sm text-black">
@@ -107,7 +107,7 @@ export default function EligibilityChecker({ onPass }) {
               <option value="not-appeared">{t('eligibility.notAppeared')}</option>
             </select>
           </label>
-          <label className="grid gap-1 font-mono text-xs text-ink">
+          <label className="grid grid-cols-1 gap-1 font-mono text-xs text-ink">
             {t('eligibility.passport')}
             <select value={passport} onChange={(event) => setPassport(event.target.value)}
               className="min-h-[44px] border border-editorial bg-white px-3 font-mono text-sm text-black">
@@ -116,7 +116,7 @@ export default function EligibilityChecker({ onPass }) {
               <option value="none">{t('eligibility.notYet')}</option>
             </select>
           </label>
-          <label className="grid gap-1 font-mono text-xs text-ink">
+          <label className="grid grid-cols-1 gap-1 font-mono text-xs text-ink">
             {t('eligibility.budget')}
             <input
               type="number" min="0" max="20000000" step="50000" inputMode="numeric" value={budget}
@@ -132,7 +132,7 @@ export default function EligibilityChecker({ onPass }) {
       </Card>
 
       {error ? (
-        <p className="mt-3 border border-editorial bg-white p-4 text-sm font-light">{error}</p>
+        <p className="mt-3 border border-editorial bg-white p-4 text-sm">{error}</p>
       ) : null}
 
       {result ? (
@@ -143,7 +143,7 @@ export default function EligibilityChecker({ onPass }) {
             </Badge>
             <CardTitle>{t('eligibility.resultTitle')}</CardTitle>
           </CardHeader>
-          <CardContent className="grid gap-3 text-sm font-light">
+          <CardContent className="grid grid-cols-1 gap-3 text-sm">
             <p>
               {result.meetsPcb
                 ? t('eligibility.pcbMeet', { pcb: result.pcbNumber })
@@ -164,7 +164,7 @@ export default function EligibilityChecker({ onPass }) {
                 rate: `1 RUB = ${CACHED_RUB_INR_RATE.toFixed(2)} INR (CACHED ESTIMATE)`
               })}
             </p>
-            <ul className="grid gap-2">
+            <ul className="grid grid-cols-1 gap-2">
               {matches.map(({ college, estimate }) => (
                 <li key={college.id} className="flex flex-wrap items-center gap-2 border border-ink p-3">
                   <Badge variant="muted">[SAMPLE DATA]</Badge>
@@ -178,7 +178,7 @@ export default function EligibilityChecker({ onPass }) {
                 href={PDF_PATH}
                 download="checklist-2026.pdf"
                 onClick={handleDownload}
-                className="inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap border border-black bg-yellow px-5 py-2 font-mono text-sm font-medium text-black hover:bg-cream focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
+                className="inline-flex min-h-[44px] items-center justify-center gap-2 border border-black bg-yellow px-5 py-2 font-mono text-sm font-medium text-black hover:bg-cream focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
               >
                 {pdfUnlocked ? t('eligibility.pdfUnlocked') : t('eligibility.unlockPdf')}
               </a>

@@ -40,11 +40,11 @@ function Panel({ tone, label, title, line }) {
     <div
       className={`flex h-full w-full flex-col justify-end gap-2 p-5 ${dark ? 'bg-black text-cream' : 'bg-cream text-black'}`}
     >
-      <p className={`font-mono text-[10px] tracking-widest ${dark ? 'text-cream/80' : 'text-ink'}`}>{label}</p>
+      <p className={`font-mono text-[10px] ${dark ? 'text-cream/80' : 'text-ink'}`}>{label}</p>
       <p className={`font-display text-lg font-bold leading-snug sm:text-xl ${dark ? 'text-yellow' : 'text-black'}`}>
         {title}
       </p>
-      <p className={`max-w-md font-body text-sm font-light ${dark ? 'text-cream' : 'text-ink'}`}>{line}</p>
+      <p className={`max-w-md font-body text-sm ${dark ? 'text-cream' : 'text-ink'}`}>{line}</p>
     </div>
   );
 }
@@ -58,11 +58,11 @@ export default function CompareSection() {
   return (
     <section id="compare" aria-labelledby="compare-title" className="mx-auto max-w-6xl px-5 py-10">
       <div className="border border-editorial bg-black p-6 text-cream">
-        <p className="font-mono text-xs tracking-widest">{t('compare.kicker')}</p>
+        <p className="font-mono text-xs">{t('compare.kicker')}</p>
         <h2 id="compare-title" className="mt-2 font-display text-2xl font-bold text-white sm:text-3xl">
           {t('compare.title')}
         </h2>
-        <p className="mt-2 max-w-2xl font-body font-light text-cream">{t('compare.intro')}</p>
+        <p className="mt-2 max-w-2xl font-body text-cream">{t('compare.intro')}</p>
       </div>
 
       <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label={t('compare.title')}>
@@ -84,7 +84,7 @@ export default function CompareSection() {
       </div>
 
       <div className="mt-4 border border-editorial" data-testid="compare-slider">
-        <Suspense fallback={<div className="grid h-[420px] place-items-center bg-cream"><p className="font-mono text-xs text-ink">…</p></div>}>
+        <Suspense fallback={<div className="grid grid-cols-1 h-[420px] place-items-center bg-cream"><p className="font-mono text-xs text-ink">…</p></div>}>
           <ReactCompareSlider
             itemOne={<Panel tone="light" label={t('compare.india')} title={aspect.indiaTitle} line={aspect.indiaLine} />}
             itemTwo={<Panel tone="dark" label={t('compare.russia')} title={aspect.russiaTitle} line={aspect.russiaLine} />}

@@ -22,18 +22,18 @@ export default function BookingSection() {
   return (
     <section id="booking" aria-labelledby="booking-title" className="mx-auto max-w-6xl px-5 py-10">
       <div className="border border-editorial bg-black p-6 text-cream">
-        <p className="font-mono text-xs tracking-widest">{t('booking.kicker')}</p>
+        <p className="font-mono text-xs">{t('booking.kicker')}</p>
         <h2 id="booking-title" className="mt-2 font-display text-2xl font-bold text-white sm:text-3xl">
           {t('booking.title')}
         </h2>
-        <p className="mt-2 max-w-2xl font-body font-light text-cream">{t('booking.intro')}</p>
+        <p className="mt-2 max-w-2xl font-body text-cream">{t('booking.intro')}</p>
       </div>
       <Card className="mt-4">
         <CardHeader><CardTitle>{t('booking.cardTitle')}</CardTitle></CardHeader>
-        <CardContent className="grid gap-3">
-          <p className="text-sm font-light">{t('booking.cardIntro')}</p>
+        <CardContent className="grid grid-cols-1 gap-3">
+          <p className="text-sm">{t('booking.cardIntro')}</p>
           <Button onClick={() => setOpen(true)}>
-            <CalendarClock className="h-4 w-4" aria-hidden="true" />
+            <CalendarClock size={18} strokeWidth={1.5} className="h-4 w-4" aria-hidden="true" />
             {t('booking.cta')}
           </Button>
         </CardContent>

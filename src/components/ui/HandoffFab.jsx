@@ -34,7 +34,7 @@ export default function HandoffFab() {
             data-testid="wa-fab"
             className="inline-flex min-h-[44px] items-center gap-2 border-2 border-black bg-yellow px-4 font-mono text-xs font-medium text-black shadow-[4px_4px_0_#0E0E0E] hover:bg-cream focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
           >
-            <MessageCircle className="h-4 w-4" aria-hidden="true" />
+            <MessageCircle size={18} strokeWidth={1.5} className="h-4 w-4" aria-hidden="true" />
             {t('fab.whatsapp')}
           </a>
         ) : null}
@@ -45,7 +45,7 @@ export default function HandoffFab() {
           data-testid="qr-fab"
           className="inline-flex min-h-[44px] items-center gap-2 border-2 border-black bg-white px-4 font-mono text-xs font-medium text-black shadow-[4px_4px_0_#0E0E0E] hover:bg-cream focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
         >
-          <QrCode className="h-4 w-4" aria-hidden="true" />
+          <QrCode size={18} strokeWidth={1.5} className="h-4 w-4" aria-hidden="true" />
           {t('fab.qr')}
         </button>
       </div>
@@ -54,7 +54,7 @@ export default function HandoffFab() {
         <DialogContent closeLabel={t('fab.close')}>
           <DialogTitle>{t('fab.qrTitle')}</DialogTitle>
           <DialogDescription>{t('fab.qrIntro')}</DialogDescription>
-          <div className="mt-4 grid place-items-center border border-editorial bg-white p-5" data-testid="qr-card">
+          <div className="mt-4 grid grid-cols-1 place-items-center border border-editorial bg-white p-5" data-testid="qr-card">
             <Suspense fallback={<p className="font-mono text-xs text-ink">{t('fab.qrLoading')}</p>}>
               {waUrl ? <QrCodeSvg value={waUrl} size={196} fgColor="#0E0E0E" bgColor="#FFFFFF" level="M" /> : null}
             </Suspense>

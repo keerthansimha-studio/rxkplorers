@@ -86,10 +86,11 @@ function NavActions() {
         type="button"
         id="nav-search"
         onClick={openPalette}
+        aria-label={t('nav.search')}
         className="inline-flex min-h-[44px] items-center gap-2 border border-black bg-white px-3 font-mono text-xs font-medium text-black hover:bg-yellow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
       >
-        <Search className="h-4 w-4" aria-hidden="true" />
-        {t('nav.search')}
+        <Search size={18} strokeWidth={1.5} className="h-4 w-4" aria-hidden="true" />
+        <span className="hidden sm:inline">{t('nav.search')}</span>
         <span className="hidden text-ink sm:inline">Ctrl+K</span>
       </button>
       <LanguageToggle />
@@ -138,8 +139,8 @@ export default function App() {
         <header className="sticky top-0 z-40 border-b border-editorial bg-white">
           <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3">
             <a href="#route" className="flex items-center gap-2 border-b-2 border-yellow pb-1">
-              <Coffee className="h-5 w-5" aria-hidden="true" />
-              <span className="font-display text-lg font-extrabold tracking-tight">RxKplorers</span>
+              <Coffee size={18} strokeWidth={1.5} className="h-5 w-5" aria-hidden="true" />
+              <span className="font-display text-lg font-bold">RxKplorers</span>
             </a>
             <nav aria-label="Primary navigation" className="hidden items-center gap-1 lg:flex">
               {NAV_ITEMS.map(({ label, href, icon: Icon }) => (
@@ -190,7 +191,7 @@ export default function App() {
             aria-label={t('assistant.openAria')}
             className="inline-flex min-h-[44px] items-center gap-2 border-2 border-black bg-white px-4 font-mono text-xs font-medium text-black shadow-[4px_4px_0_#0E0E0E] hover:bg-cream focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
           >
-            <Bot className="h-4 w-4" aria-hidden="true" />
+            <Bot size={18} strokeWidth={1.5} className="h-4 w-4" aria-hidden="true" />
             {t('assistant.open')}
           </button>
         </div>

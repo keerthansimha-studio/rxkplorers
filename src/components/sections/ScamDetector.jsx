@@ -32,11 +32,11 @@ export default function ScamDetector() {
   return (
     <section id="safety" aria-labelledby="safety-title" className="mx-auto max-w-6xl px-5 py-10">
       <div className="border border-editorial bg-black p-6 text-cream">
-        <p className="font-mono text-xs tracking-widest">{t('scam.kicker')}</p>
+        <p className="font-mono text-xs">{t('scam.kicker')}</p>
         <h2 id="safety-title" className="mt-2 font-display text-2xl font-bold text-white sm:text-3xl">
           {t('scam.title')}
         </h2>
-        <p className="mt-2 max-w-2xl font-body font-light text-cream">
+        <p className="mt-2 max-w-2xl font-body text-cream">
           {t('scam.intro')}
         </p>
         <a
@@ -49,16 +49,16 @@ export default function ScamDetector() {
           {t('nmc.linkSafety')}
         </a>
       </div>
-      <div className="mt-4 grid gap-3 sm:grid-cols-2">
+      <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
         {traps.map((trap) => (
           <Card key={trap.id} className="flex flex-col gap-3">
             <CardHeader>
-              <Badge variant="default">{trap.category || 'WARNING'}</Badge>
+              <Badge variant="default">{trap.category ? trap.category.charAt(0) + trap.category.slice(1).toLowerCase() : 'Warning'}</Badge>
               <CardTitle>{trap.title}</CardTitle>
             </CardHeader>
-            <CardContent className="text-sm font-light">
+            <CardContent className="text-sm">
               <p>{trap.warning}</p>
-              <p className="mt-3 font-mono text-[10px] tracking-widest text-ink">{t('scam.checkLabel')}</p>
+              <p className="mt-3 font-mono text-[10px] text-ink">{t('scam.checkLabel')}</p>
               <ul className="mt-1 list-disc space-y-1 pl-5">
                 {(trap.checks || []).map((check) => (
                   <li key={check}>{check}</li>

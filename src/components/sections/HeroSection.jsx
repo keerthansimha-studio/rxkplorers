@@ -2,7 +2,6 @@ import { Suspense, lazy, useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useReveal } from '../../hooks/useReveal.js';
-import { Badge } from '../ui/Badge.jsx';
 import { useTranslation } from 'react-i18next';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -40,7 +39,7 @@ export default function HeroSection({ activeCityId, onSelectCity }) {
       <div className="relative mx-auto h-[78vh] min-h-[520px] max-w-6xl">
         <Suspense
           fallback={
-            <div className="absolute inset-0 grid place-items-center">
+            <div className="absolute inset-0 grid grid-cols-1 place-items-center">
               <p className="font-mono text-sm text-cream">Loading the 3D route…</p>
             </div>
           }
@@ -50,13 +49,13 @@ export default function HeroSection({ activeCityId, onSelectCity }) {
 
         <div ref={revealRef} className="pointer-events-none relative z-10 flex h-full flex-col justify-end p-6 sm:p-10">
           <div data-reveal className="pointer-events-auto max-w-xl border border-editorial bg-white/95 p-6">
-            <Badge variant="ink">{t('hero.badge')}</Badge>
-            <h1 className="mt-3 font-display text-3xl font-extrabold leading-tight text-black sm:text-4xl">
+            <h1 className="font-display text-3xl font-bold leading-tight text-black sm:text-4xl">
               {t('hero.title')}
             </h1>
-            <p className="mt-2 font-body text-sm font-light text-ink">
+            <p className="mt-2 font-body text-sm text-ink">
               {t('hero.sub')}
             </p>
+            <p className="mt-3 font-mono text-xs text-ink">{t('hero.badge')}</p>
           </div>
         </div>
       </div>

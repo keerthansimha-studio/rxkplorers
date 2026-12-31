@@ -59,11 +59,11 @@ export default function PortalSection() {
   return (
     <section id="portal" aria-labelledby="portal-title" className="mx-auto max-w-6xl px-5 py-10">
       <div className="border border-editorial bg-black p-6 text-cream">
-        <p className="font-mono text-xs tracking-widest">{t('portal.kicker')}</p>
+        <p className="font-mono text-xs">{t('portal.kicker')}</p>
         <h2 id="portal-title" className="mt-2 font-display text-2xl font-bold text-white sm:text-3xl">
           {t('portal.title')}
         </h2>
-        <p className="mt-2 max-w-2xl font-body font-light text-cream">{t('portal.intro')}</p>
+        <p className="mt-2 max-w-2xl font-body text-cream">{t('portal.intro')}</p>
       </div>
 
       <Card className="mt-4" data-testid="portal-card">
@@ -73,12 +73,12 @@ export default function PortalSection() {
             {clerkReady ? t('portal.badgeActive') : t('portal.badgeDormant')}
           </Badge>
         </CardHeader>
-        <CardContent className="grid gap-3">
+        <CardContent className="grid grid-cols-1 gap-3">
           <p className="font-mono text-sm">{t('portal.progress', { done, total: PREVIEW_DOCS.length, percent })}</p>
           <div className="h-2.5 w-full border border-ink bg-white">
             <div className="h-full bg-yellow" style={{ width: `${percent}%` }} />
           </div>
-          <ul className="grid gap-1 font-mono text-xs text-ink">
+          <ul className="grid grid-cols-1 gap-1 font-mono text-xs text-ink">
             {PREVIEW_DOCS.map((doc, index) => (
               <li key={doc}>
                 {flags[index] ? '[x]' : '[ ]'} {t(`portal.docs.${doc}`)}
@@ -91,7 +91,7 @@ export default function PortalSection() {
             </Suspense>
           ) : (
             <p className="flex items-center gap-2 font-mono text-xs font-medium text-ink">
-              <Lock className="h-4 w-4" aria-hidden="true" />
+              <Lock size={18} strokeWidth={1.5} className="h-4 w-4" aria-hidden="true" />
               {t('portal.dormantNote')}
             </p>
           )}

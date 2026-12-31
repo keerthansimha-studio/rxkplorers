@@ -37,7 +37,7 @@ export default function SwiperGallery({ category }) {
   const slides = CATEGORY_SLIDES[category] || [];
 
   return (
-    <div className="border border-editorial bg-white" data-testid={`swiper-${category}`}>
+    <div className="min-w-0 border border-editorial bg-white" data-testid={`swiper-${category}`}>
       <Swiper
         modules={[Keyboard, Navigation, Pagination, A11y]}
         onSwiper={(instance) => { swiperRef.current = instance; }}
@@ -48,7 +48,7 @@ export default function SwiperGallery({ category }) {
         className="h-[300px] bg-cream sm:h-[340px]"
       >
         {slides.map((slide) => (
-          <SwiperSlide key={slide.src} className="grid place-items-center bg-cream">
+          <SwiperSlide key={slide.src} className="grid grid-cols-1 place-items-center bg-cream">
             <img
               src={slide.src}
               alt={slide.alt}

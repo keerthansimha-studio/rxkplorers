@@ -24,7 +24,12 @@
   }
 
   body {
-    @apply bg-white text-black font-body font-light antialiased;
+    @apply bg-white text-black font-body font-normal antialiased;
+  }
+
+  /* Figures, clocks and fees: tabular numerals so number columns align. */
+  .font-mono {
+    font-variant-numeric: tabular-nums;
   }
 }
 

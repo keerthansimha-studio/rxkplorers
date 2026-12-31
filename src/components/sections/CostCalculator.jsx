@@ -202,11 +202,11 @@ export default function CostCalculator() {
   return (
     <section id="budget" aria-labelledby="budget-title" className="mx-auto max-w-6xl px-5 py-10">
       <div className="border border-editorial bg-black p-6 text-cream">
-        <p className="font-mono text-xs tracking-widest">{t('budget.kicker')}</p>
+        <p className="font-mono text-xs">{t('budget.kicker')}</p>
         <h2 id="budget-title" className="mt-2 font-display text-2xl font-bold text-white sm:text-3xl">
           {t('budget.title')}
         </h2>
-        <p className="mt-2 max-w-2xl font-body font-light text-cream">
+        <p className="mt-2 max-w-2xl font-body text-cream">
           {t('budget.intro')}
         </p>
       </div>
@@ -216,10 +216,10 @@ export default function CostCalculator() {
           <CardTitle>{t('budget.inputs')}</CardTitle>
           <Badge variant="ink">{t('budget.fxWindow', { line: fx.line })}</Badge>
         </CardHeader>
-        <CardContent className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          <label className="grid gap-1 font-mono text-xs text-ink">
+        <CardContent className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <label className="grid grid-cols-1 gap-1 font-mono text-xs text-ink">
             {t('budget.university')}
-            <select value={inputs.collegeId} onChange={update('collegeId')} className={selectField}>
+            <select value={college?.id || ''} onChange={update('collegeId')} className={selectField}>
               {colleges.map((item) => (
                 <option key={item.id} value={item.id}>
                   {item.name}, {item.city}
@@ -227,14 +227,14 @@ export default function CostCalculator() {
               ))}
             </select>
           </label>
-          <label className="grid gap-1 font-mono text-xs text-ink">
+          <label className="grid grid-cols-1 gap-1 font-mono text-xs text-ink">
             {t('budget.housing')}
             <select value={inputs.hostelMode} onChange={update('hostelMode')} className={selectField}>
               <option value="uni">{t('budget.hostelUni', { inr: formatInr(Math.round((Number(college.hostelRub) || 0) * fx.rate)) })}</option>
               <option value="custom">{t('budget.hostelCustom')}</option>
             </select>
           </label>
-          <label className="grid gap-1 font-mono text-xs text-ink">
+          <label className="grid grid-cols-1 gap-1 font-mono text-xs text-ink">
             {t('budget.customHousing')}
             <input
               type="number" min="0" max="2000000" step="1000" inputMode="numeric"
@@ -242,14 +242,14 @@ export default function CostCalculator() {
               disabled={inputs.hostelMode !== 'custom'} className={numberField}
             />
           </label>
-          <label className="grid gap-1 font-mono text-xs text-ink">
+          <label className="grid grid-cols-1 gap-1 font-mono text-xs text-ink">
             {t('budget.food')}
             <select value={inputs.foodMode} onChange={update('foodMode')} className={selectField}>
               <option value="sample">{t('budget.foodSample', { inr: formatInr(Number(college.yearlyFoodInr) || 0) })}</option>
               <option value="custom">{t('budget.customFood')}</option>
             </select>
           </label>
-          <label className="grid gap-1 font-mono text-xs text-ink">
+          <label className="grid grid-cols-1 gap-1 font-mono text-xs text-ink">
             {t('budget.customFoodLabel')}
             <input
               type="number" min="0" max="2000000" step="1000" inputMode="numeric"
@@ -257,21 +257,21 @@ export default function CostCalculator() {
               disabled={inputs.foodMode !== 'custom'} className={numberField}
             />
           </label>
-          <label className="grid gap-1 font-mono text-xs text-ink">
+          <label className="grid grid-cols-1 gap-1 font-mono text-xs text-ink">
             {t('budget.travel')}
             <input
               type="number" min="0" max="1000000" step="1000" inputMode="numeric"
               value={inputs.travel} onChange={update('travel')} className={numberField}
             />
           </label>
-          <label className="grid gap-1 font-mono text-xs text-ink">
+          <label className="grid grid-cols-1 gap-1 font-mono text-xs text-ink">
             {t('budget.benchmarkLow')}
             <input
               type="number" min="0" max="20000000" step="100000" inputMode="numeric"
               value={inputs.benchmarkLow} onChange={update('benchmarkLow')} className={numberField}
             />
           </label>
-          <label className="grid gap-1 font-mono text-xs text-ink">
+          <label className="grid grid-cols-1 gap-1 font-mono text-xs text-ink">
             {t('budget.benchmarkHigh')}
             <input
               type="number" min="0" max="20000000" step="100000" inputMode="numeric"
@@ -284,7 +284,6 @@ export default function CostCalculator() {
       <Card className="mt-4">
         <CardHeader>
           <CardTitle>{t('budget.chartTitle')}</CardTitle>
-          <Badge variant="muted">{t('budget.chartBadge')}</Badge>
         </CardHeader>
         <CardContent>
           <Suspense fallback={<p className="font-mono text-xs text-ink">Loading chart…</p>}>
@@ -296,7 +295,7 @@ export default function CostCalculator() {
         </CardContent>
       </Card>
 
-      <div className="mt-4 grid gap-3 sm:grid-cols-2">
+      <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
         <Card>
           <CardHeader><CardTitle>{t('budget.russiaCard')}</CardTitle></CardHeader>
           <CardContent className="font-mono text-sm">
@@ -325,9 +324,8 @@ export default function CostCalculator() {
       <Card className="mt-4">
         <CardHeader>
           <CardTitle>{t('budget.shareTitle')}</CardTitle>
-          <Badge variant="muted">{t('budget.shareBadge')}</Badge>
         </CardHeader>
-        <CardContent className="grid gap-3">
+        <CardContent className="grid grid-cols-1 gap-3">
           <div className="flex flex-wrap gap-3">
             <Button onClick={handleCopy}>{t('budget.copy')}</Button>
             {waHref ? (
@@ -335,13 +333,13 @@ export default function CostCalculator() {
                 href={waHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap border border-black bg-yellow px-5 py-2 font-mono text-sm font-medium text-black hover:bg-cream focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
+                className="inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-normal text-left border border-black bg-yellow px-5 py-2 font-mono text-sm font-medium text-black hover:bg-cream focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
               >
                 {t('budget.whatsapp')}
               </a>
             ) : null}
           </div>
-          <label className="grid gap-1 font-mono text-xs text-ink">
+          <label className="grid grid-cols-1 gap-1 font-mono text-xs text-ink">
             {t('budget.quoteUrl')}
             <input ref={linkInputRef} readOnly value={quoteUrl} className={numberField} onFocus={(e) => e.target.select()} />
           </label>

@@ -18,20 +18,19 @@ export default function AdmissionRoadmap() {
   return (
     <section id="roadmap" aria-labelledby="roadmap-title" className="mx-auto max-w-6xl px-5 py-10">
       <div className="border border-editorial bg-black p-6 text-cream">
-        <p className="font-mono text-xs tracking-widest">{t('roadmap.kicker')}</p>
+        <p className="font-mono text-xs">{t('roadmap.kicker')}</p>
         <h2 id="roadmap-title" className="mt-2 font-display text-2xl font-bold text-white sm:text-3xl">
           {t('roadmap.title')}
         </h2>
       </div>
-      <ol className="mt-4 grid gap-3 lg:grid-cols-5">
+      <ol className="mt-4 grid grid-cols-1 gap-3 lg:grid-cols-5">
         {steps.map((item) => (
           <li key={item.id}>
             <Card className="h-full">
               <CardHeader>
-                <span className="font-mono text-sm font-medium text-ink">{String(item.step).padStart(2, '0')}</span>
                 <CardTitle className="text-lg">{item.title}</CardTitle>
               </CardHeader>
-              <CardContent className="text-sm font-light">
+              <CardContent className="text-sm">
                 <p>{item.summary}</p>
                 <ul className="mt-3 space-y-1 font-mono text-[11px] text-ink">
                   {(item.documents || []).map((doc) => (
