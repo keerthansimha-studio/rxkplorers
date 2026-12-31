@@ -12,13 +12,13 @@ export default function TallyQuizSlot() {
   const configured = isConfigured(ENV.TALLY_FORM_ID) && TALLY_ID_RE.test(ENV.TALLY_FORM_ID);
 
   return (
-    <section id="quiz" aria-labelledby="quiz-title" className="mx-auto max-w-6xl px-5 pb-10">
-      <div className="border border-editorial bg-black p-6 text-cream">
+    <section id="quiz" aria-labelledby="quiz-title" className="pb-10">
+      <div className="rounded-xl border border-white/12 bg-night p-6 text-herotext">
         <p className="font-mono text-xs">{t('tally.kicker')}</p>
-        <h2 id="quiz-title" className="mt-2 font-display text-2xl font-bold text-white sm:text-3xl">
+        <h2 id="quiz-title" className="mt-2 font-display text-[1.3rem] font-bold leading-snug text-herotext sm:text-3xl">
           {t('tally.title')}
         </h2>
-        <p className="mt-2 max-w-2xl font-body text-cream">{t('tally.intro')}</p>
+        <p className="mt-2 max-w-2xl font-body text-herotext-2">{t('tally.intro')}</p>
       </div>
       <div className="mt-4" data-testid="tally-slot">
         {configured ? (
@@ -30,7 +30,7 @@ export default function TallyQuizSlot() {
             data-lenis-prevent
           />
         ) : (
-          <div className="border border-dashed border-ink bg-cream p-6 text-center">
+          <div className="border border-dashed border-editorial bg-cream p-6 text-center">
             <p className="font-mono text-xs font-medium text-ink">{t('tally.slot')}</p>
           </div>
         )}

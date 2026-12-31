@@ -48,11 +48,12 @@ function buildPopupElement(city, collegeCount) {
 
 /**
  * Interactive Leaflet map of the sample Russian medical cities, including
- * Yoshkar-Ola. Palette-locked circleMarkers, DOM-built popups (no markup
- * injection), live Open-Meteo weather with a cached fallback, and a static
- * city list for accessibility and offline use.
+ * Yoshkar-Ola. English-language CartoDB Voyager tiles (no Cyrillic map
+ * clutter), custom navy-and-saffron pins with permanent English labels,
+ * DOM-built popups (no markup injection), live Open-Meteo weather with a
+ * cached fallback, and a static city list for accessibility and offline use.
  */
-export default function RussiaMap() {
+export default function RussiaMap({ onSelectCity }) {
   const containerRef = useRef(null);
   const mapRef = useRef(null);
   const [mapReady, setMapReady] = useState(false);
@@ -75,24 +76,46 @@ export default function RussiaMap() {
         });
         mapInstance.setView([57.0, 44.0], 4);
 
-        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-          maxZoom: 18,
-          attribution: '&copy; OpenStreetMap contributors'
+        // English/Latin-friendly basemap so city labels never render in Cyrillic.
+        L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+          subdomains: 'abcd',
+          maxZoom: 19,
+          attribution: '&copy; OpenStreetMap contributors &copy; CARTO'
         }).addTo(mapInstance);
 
         for (const city of colleges) {
           const count = colleges.filter((item) => item.city === city.city).length;
           const { wrap, temp } = buildPopupElement(city, count);
 
-          const marker = L.circleMarker([city.lat, city.lon], {
-            radius: 9,
-            color: '#0E0E0E',
-            weight: 2,
-            fillColor: '#FFD400',
-            fillOpacity: 1
-          }).addTo(mapInstance);
+          // Crisp custom pin: saffron fill, deep-night border, English label.
+          const icon = L.divIcon({
+            className: 'rx-city-pin',
+            html: '<span class="rx-city-pin-dot"></span>',
+            iconSize: [22, 22],
+            iconAnchor: [11, 11]
+          });
 
+          const marker = L.marker([city.lat, city.lon], { icon, title: city.city }).addTo(mapInstance);
+          marker.bindTooltip(city.city, {
+            permanent: true,
+            direction: 'right',
+            offset: [10, 0],
+            className: 'rx-city-label'
+          });
           marker.bindPopup(wrap);
+
+          if (onSelectCity) {
+            marker.on('click', () => {
+              onSelectCity({
+                id: city.destinationId || city.id,
+                name: city.city,
+                lat: city.lat,
+                lon: city.lon,
+                avgWinterC: Number.isFinite(city.avgWinterC) ? city.avgWinterC : null
+              });
+            });
+          }
+
           marker.on('popupopen', async () => {
             temp.textContent = `${city.city} temperature: reading…`;
             const weather = await fetchCityWeather(city);
@@ -116,13 +139,13 @@ export default function RussiaMap() {
         mapRef.current = null;
       }
     };
-  }, [colleges]);
+  }, [colleges, onSelectCity]);
 
   return (
     <div className="grid grid-cols-1 gap-3">
       <div
         ref={containerRef}
-        className="h-[420px] w-full border border-editorial bg-cream"
+        className="h-[420px] w-full overflow-hidden rounded-xl border border-editorial bg-cream"
         aria-label="Interactive map of Russian medical university cities"
         role="application"
         data-testid="russia-map"
@@ -137,14 +160,14 @@ export default function RussiaMap() {
 
       <div className="grid grid-cols-1 gap-2" data-testid="map-city-list">
         {colleges.map((city) => (
-          <div key={city.id} className="border border-editorial bg-white p-3">
+          <div key={city.id} className="rounded-xl border border-editorial bg-white p-3">
             <p className="font-display text-base font-bold">
               {city.city} <span className="font-mono text-xs font-medium text-ink">· {city.name} [SAMPLE DATA]</span>
             </p>
             <p className="mt-1 text-sm">{FLIGHT_TIMES[city.id]}</p>
             <p className="mt-1 text-sm">{HEATING_NOTE}</p>
-            <p className="mt-1 font-mono text-xs text-ink">
-              COORDS {city.lat}, {city.lon} · WINTER AVERAGE {city.avgWinterC}°C [SAMPLE DATA]
+            <p className="mt-1 font-mono text-xs text-muted">
+              Winter average {city.avgWinterC}°C [SAMPLE DATA]
             </p>
           </div>
         ))}

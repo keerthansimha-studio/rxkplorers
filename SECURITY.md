@@ -28,7 +28,7 @@ Update `index.html` CSP cleanly as layers are added:
 - `script-src 'self'` (Partytown inline/worker paths must be documented and hashed or served from `./~partytown/` without `'unsafe-eval'`)
 - `style-src 'self' 'unsafe-inline' https://fonts.googleapis.com`
 - `font-src 'self' https://fonts.gstatic.com`
-- `img-src 'self' data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com https://res.cloudinary.com` (the bare `tile.openstreetmap.org` host is required: Leaflet's default tile URL has no `a.`/`b.` subdomain, and CSP `*.` does not match a host without one)
+- `img-src 'self' data: blob: https://*.basemaps.cartocdn.com https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com https://res.cloudinary.com` (the `*.basemaps.cartocdn.com` wildcard covers the English-language CARTO Voyager basemap used by the Russia map (subdomains a-d); `tile.openstreetmap.org` stays as a documented fallback host)
 - `connect-src 'self' https://api.open-meteo.com https://open.er-api.com https://api.web3forms.com https://api.cloudinary.com https://script.google.com https://script.googleusercontent.com`
 - `frame-src https://www.youtube.com https://www.youtube-nocookie.com https://tally.so https://cal.com`
 - `worker-src 'self' blob:`

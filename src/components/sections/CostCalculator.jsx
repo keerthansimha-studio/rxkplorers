@@ -201,22 +201,24 @@ export default function CostCalculator() {
 
   return (
     <section id="budget" aria-labelledby="budget-title" className="mx-auto max-w-6xl px-5 py-10">
-      <div className="border border-editorial bg-black p-6 text-cream">
+      <div className="rounded-xl border border-white/12 bg-night p-6 text-herotext">
         <p className="font-mono text-xs">{t('budget.kicker')}</p>
-        <h2 id="budget-title" className="mt-2 font-display text-2xl font-bold text-white sm:text-3xl">
+        <h2 id="budget-title" className="mt-2 font-display text-[1.3rem] font-bold leading-snug text-herotext sm:text-3xl">
           {t('budget.title')}
         </h2>
-        <p className="mt-2 max-w-2xl font-body text-cream">
+        <p className="mt-2 max-w-2xl font-body text-herotext-2">
           {t('budget.intro')}
         </p>
       </div>
 
-      <Card className="mt-4">
+      <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-12">
+      <div className="grid grid-cols-1 gap-4 lg:col-span-5">
+      <Card>
         <CardHeader>
           <CardTitle>{t('budget.inputs')}</CardTitle>
-          <Badge variant="ink">{t('budget.fxWindow', { line: fx.line })}</Badge>
+          <Badge variant="muted">{t('budget.fxWindow', { line: fx.line })}</Badge>
         </CardHeader>
-        <CardContent className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <CardContent className="grid grid-cols-1 gap-3">
           <label className="grid grid-cols-1 gap-1 font-mono text-xs text-ink">
             {t('budget.university')}
             <select value={college?.id || ''} onChange={update('collegeId')} className={selectField}>
@@ -281,7 +283,25 @@ export default function CostCalculator() {
         </CardContent>
       </Card>
 
-      <Card className="mt-4">
+      </div>
+      <div className="grid grid-cols-1 gap-4 lg:col-span-7">
+      <Card>
+        <CardHeader>
+          <CardTitle>{t('budget.russiaCard')}</CardTitle>
+          <Badge variant="muted">1 RUB ≈ ₹{fx.rate.toFixed(2)}</Badge>
+        </CardHeader>
+        <CardContent className="font-mono text-sm">
+          <p className="text-4xl font-medium tracking-tight text-black">{formatInr(calc.totals.total)}</p>
+          <p className="mt-2 text-xs text-ink">
+            Tuition {formatInr(calc.totals.tuition)} · Housing {formatInr(calc.totals.hostel)} · Food {formatInr(calc.totals.food)} · Visa+flights {formatInr(calc.totals.travel)}
+          </p>
+          <p className="mt-1 text-xs text-ink">
+            Tuition {calc.tuitionRubAnnual.toLocaleString('en-IN')} RUB/yr · Hostel {calc.hostelRubAnnual === null ? 'custom' : `${calc.hostelRubAnnual.toLocaleString('en-IN')} RUB/yr`}
+          </p>
+        </CardContent>
+      </Card>
+
+      <Card>
         <CardHeader>
           <CardTitle>{t('budget.chartTitle')}</CardTitle>
         </CardHeader>
@@ -295,21 +315,8 @@ export default function CostCalculator() {
         </CardContent>
       </Card>
 
-      <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
-        <Card>
-          <CardHeader><CardTitle>{t('budget.russiaCard')}</CardTitle></CardHeader>
-          <CardContent className="font-mono text-sm">
-            <p className="text-3xl font-medium text-black">{formatInr(calc.totals.total)}</p>
-            <p className="mt-2 text-xs text-ink">
-              Tuition {formatInr(calc.totals.tuition)} · Housing {formatInr(calc.totals.hostel)} · Food {formatInr(calc.totals.food)} · Visa+flights {formatInr(calc.totals.travel)}
-            </p>
-            <p className="mt-2 text-xs text-ink">
-              Tuition {calc.tuitionRubAnnual.toLocaleString('en-IN')} RUB/yr · Hostel {calc.hostelRubAnnual === null ? 'custom' : `${calc.hostelRubAnnual.toLocaleString('en-IN')} RUB/yr`}
-            </p>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardHeader><CardTitle>{t('budget.indiaCard')}</CardTitle></CardHeader>
+      <Card>
+        <CardHeader><CardTitle>{t('budget.indiaCard')}</CardTitle></CardHeader>
           <CardContent className="font-mono text-sm">
             <p className="text-3xl font-medium text-black">
               {formatInr(benchmarkLow)} – {formatInr(benchmarkHigh)}
@@ -320,8 +327,9 @@ export default function CostCalculator() {
           </CardContent>
         </Card>
       </div>
+      </div>
 
-      <Card className="mt-4">
+      <Card>
         <CardHeader>
           <CardTitle>{t('budget.shareTitle')}</CardTitle>
         </CardHeader>
@@ -333,7 +341,7 @@ export default function CostCalculator() {
                 href={waHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-normal text-left border border-black bg-yellow px-5 py-2 font-mono text-sm font-medium text-black hover:bg-cream focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
+                className="inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-normal text-left rounded-lg bg-yellow px-5 py-2 font-body text-sm font-medium text-night transition-colors duration-150 hover:bg-[#d97706] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-deep"
               >
                 {t('budget.whatsapp')}
               </a>
@@ -346,6 +354,8 @@ export default function CostCalculator() {
           <p className="font-mono text-xs text-ink" role="status" aria-live="polite">{copyStatus}</p>
         </CardContent>
       </Card>
+
+      <p className="mt-4 font-body text-sm text-muted">{t('budget.indicativeNote')}</p>
     </section>
   );
 }

@@ -21,12 +21,12 @@ export default function BookingSection() {
 
   return (
     <section id="booking" aria-labelledby="booking-title" className="mx-auto max-w-6xl px-5 py-10">
-      <div className="border border-editorial bg-black p-6 text-cream">
+      <div className="rounded-xl border border-white/12 bg-night p-6 text-herotext">
         <p className="font-mono text-xs">{t('booking.kicker')}</p>
-        <h2 id="booking-title" className="mt-2 font-display text-2xl font-bold text-white sm:text-3xl">
+        <h2 id="booking-title" className="mt-2 font-display text-[1.3rem] font-bold leading-snug text-herotext sm:text-3xl">
           {t('booking.title')}
         </h2>
-        <p className="mt-2 max-w-2xl font-body text-cream">{t('booking.intro')}</p>
+        <p className="mt-2 max-w-2xl font-body text-herotext-2">{t('booking.intro')}</p>
       </div>
       <Card className="mt-4">
         <CardHeader><CardTitle>{t('booking.cardTitle')}</CardTitle></CardHeader>
@@ -52,7 +52,7 @@ export default function BookingSection() {
                 className="h-[560px] w-full border border-editorial bg-white"
               />
             ) : (
-              <div className="border border-dashed border-ink bg-cream p-6 text-center">
+              <div className="border border-dashed border-editorial bg-cream p-6 text-center">
                 <p className="font-mono text-xs font-medium text-ink">{t('booking.slot')}</p>
               </div>
             )}

@@ -1,50 +1,83 @@
-import { lazy, Suspense, useState } from 'react';
+import { lazy, Suspense } from 'react';
 import { useTranslation } from 'react-i18next';
+import { MoveHorizontal } from 'lucide-react';
 
 const ReactCompareSlider = lazy(() => import('react-compare-slider').then((m) => ({ default: m.ReactCompareSlider })));
 
-const ASPECTS = [
+/**
+ * Rich India-private vs Russia-government dossier, compared row for row
+ * inside react-compare-slider: dragging the divider reveals the matching
+ * fact on both layers, so the handle feels genuinely informative for
+ * parents. Rows are fixed-height and mirrored so labels line up exactly.
+ */
+const ROWS = [
   {
     id: 'budget',
-    indiaTitle: '₹60,00,000 – ₹1,10,00,000',
-    indiaLine: 'Full-course private-college band; state, quota, and year move it in both directions.',
-    russiaTitle: '₹23,00,000 – ₹30,50,000',
-    russiaLine: 'Tuition, hostel, and food across the five sample universities at the cached 1.05 rate; visa and flights are extra.'
+    india: { value: '₹75L – ₹1.2Cr+', note: 'Private medical colleges; management quota pushes the top end higher [ESTIMATED BENCHMARK].' },
+    russia: { value: '₹18L – ₹32L', note: 'Six-year tuition + hostel across the sample universities at current rates [SAMPLE DATA].' }
+  },
+  {
+    id: 'capitation',
+    india: { value: 'High / management quota', note: 'Capitation and donation demands are common at private colleges; ask for every fee head in writing.' },
+    russia: { value: 'Zero donation — direct merit', note: 'Admission runs on NEET qualification plus 12th PCB; no donation line item exists.' }
   },
   {
     id: 'hostel',
-    indiaTitle: 'Hostel or day scholar, college by college',
-    indiaLine: 'Hostel blocks and rules differ by college; many private campuses separate boys and girls hostel quota by year.',
-    russiaTitle: 'Heated hostel blocks, 20 to 24 °C inside',
-    russiaLine: 'Sample universities list hostel places with central heating through the winter; rooms are compact and shared.'
+    india: { value: 'Extra / variable', note: 'Hostel and mess charges vary college by college and are rarely bundled into the quoted fee.' },
+    russia: { value: 'University hostel + Indian mess', note: 'Sample universities list on-campus hostels with Indian mess options [SAMPLE DATA].' }
   },
   {
-    id: 'transparency',
-    indiaTitle: 'Fees move with quota and management categories',
-    indiaLine: 'The same seat can carry different fee heads; ask for the year-wise written fee sheet before you commit.',
-    russiaTitle: 'Year-wise written fee sheet [SAMPLE DATA]',
-    russiaLine: 'Sample listings publish tuition, hostel, and food separately; ask the university for the current-cycle sheet in writing.'
+    id: 'licensing',
+    india: { value: 'NEET + high state cutoffs', note: 'A private MBBS seat still depends on state counselling cutoffs every year.' },
+    russia: { value: 'NEET + NMC FMGL 2021 compliant', note: 'Graduates return through the FMGL route; verify each university on nmc.org.in.' }
   },
   {
-    id: 'winter',
-    indiaTitle: 'Mild winters in most of India',
-    indiaLine: 'Clothing costs and heating needs stay low across most Indian cities.',
-    russiaTitle: '0 to -25 °C outside, heated inside',
-    russiaLine: 'Sample cities average -6 to -11 °C in winter; university buildings and hostels stay centrally heated at 20 to 24 °C.'
+    id: 'medium',
+    india: { value: 'English', note: 'Medium of instruction can differ by college and even by year; confirm in writing.' },
+    russia: { value: 'Full 6-year English medium', note: 'Sample programmes run in English for all six years; ask for the medium-of-instruction letter.' }
   }
 ];
 
-function Panel({ tone, label, title, line }) {
-  const dark = tone === 'dark';
+const ROW_HEIGHT = 'min-h-[72px]';
+
+function IndiaPanel() {
+  const { t } = useTranslation();
   return (
-    <div
-      className={`flex h-full w-full flex-col justify-end gap-2 p-5 ${dark ? 'bg-black text-cream' : 'bg-cream text-black'}`}
-    >
-      <p className={`font-mono text-[10px] ${dark ? 'text-cream/80' : 'text-ink'}`}>{label}</p>
-      <p className={`font-display text-lg font-bold leading-snug sm:text-xl ${dark ? 'text-yellow' : 'text-black'}`}>
-        {title}
-      </p>
-      <p className={`max-w-md font-body text-sm ${dark ? 'text-cream' : 'text-ink'}`}>{line}</p>
+    <div className="flex h-full w-full flex-col bg-white text-black">
+      <div className="border-b border-editorial bg-cream px-5 py-3">
+        <p className="font-display text-base font-bold text-black">{t('compare.indiaTitle')}</p>
+        <p className="font-mono text-[10px] text-muted">{t('compare.indiaTag')}</p>
+      </div>
+      <div className="flex flex-1 flex-col justify-center">
+        {ROWS.map((row) => (
+          <div key={row.id} className={`flex flex-col justify-center gap-0.5 border-b border-editorial px-5 py-2.5 ${ROW_HEIGHT}`}>
+            <p className="font-mono text-[10px] text-muted">{t(`compare.row_${row.id}`)}</p>
+            <p className="font-body text-sm font-medium text-crimson">{row.india.value}</p>
+            <p className="font-body text-xs leading-snug text-ink">{row.india.note}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function RussiaPanel() {
+  const { t } = useTranslation();
+  return (
+    <div className="flex h-full w-full flex-col bg-night text-right text-herotext">
+      <div className="border-b border-white/12 bg-night-2 px-5 py-3 text-right">
+        <p className="font-display text-base font-bold text-herotext">{t('compare.russiaTitle')}</p>
+        <p className="font-mono text-[10px] text-herotext-2">{t('compare.russiaTag')}</p>
+      </div>
+      <div className="flex flex-1 flex-col justify-center">
+        {ROWS.map((row) => (
+          <div key={row.id} className={`flex flex-col justify-center gap-0.5 border-b border-white/12 border-r-2 border-r-teal px-5 py-2.5 ${ROW_HEIGHT}`}>
+            <p className="font-mono text-[10px] text-herotext-2">{t(`compare.row_${row.id}`)}</p>
+            <p className="font-body text-sm font-medium text-[#FBBF24]">{row.russia.value}</p>
+            <p className="font-body text-xs leading-snug text-herotext-2">{row.russia.note}</p>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }
@@ -52,51 +85,44 @@ function Panel({ tone, label, title, line }) {
 /** India private [ESTIMATED BENCHMARK] vs Russia govt [SAMPLE DATA] comparison. */
 export default function CompareSection() {
   const { t } = useTranslation();
-  const [aspectId, setAspectId] = useState('budget');
-  const aspect = ASPECTS.find((item) => item.id === aspectId) || ASPECTS[0];
 
   return (
     <section id="compare" aria-labelledby="compare-title" className="mx-auto max-w-6xl px-5 py-10">
-      <div className="border border-editorial bg-black p-6 text-cream">
-        <p className="font-mono text-xs">{t('compare.kicker')}</p>
-        <h2 id="compare-title" className="mt-2 font-display text-2xl font-bold text-white sm:text-3xl">
+      <div className="rounded-xl border border-white/12 bg-night p-6 text-herotext">
+        <p className="font-mono text-xs text-herotext-2">{t('compare.kicker')}</p>
+        <h2 id="compare-title" className="mt-2 font-display text-[1.3rem] font-bold leading-snug text-herotext sm:text-3xl">
           {t('compare.title')}
         </h2>
-        <p className="mt-2 max-w-2xl font-body text-cream">{t('compare.intro')}</p>
+        <p className="mt-2 max-w-2xl font-body text-herotext-2">{t('compare.intro')}</p>
       </div>
 
-      <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label={t('compare.title')}>
-        {ASPECTS.map((item) => (
-          <button
-            key={item.id}
-            type="button"
-            onClick={() => setAspectId(item.id)}
-            aria-pressed={aspectId === item.id}
-            className={`inline-flex min-h-[44px] items-center border px-4 font-mono text-xs font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black ${
-              aspectId === item.id
-                ? 'border-black bg-yellow text-black'
-                : 'border-black bg-white text-black hover:bg-cream'
-            }`}
-          >
-            {t(`compare.${item.id}`)}
-          </button>
-        ))}
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+        <span className="inline-flex items-center gap-2 rounded-full border border-editorial bg-white px-4 py-2 font-body text-xs font-medium text-ink" aria-hidden="true">
+          <MoveHorizontal size={16} strokeWidth={1.5} aria-hidden="true" />
+          {t('compare.dragPill')}
+        </span>
+        <p className="font-mono text-xs text-muted">
+          {t('compare.indiaTag')} ← → {t('compare.russiaTag')}
+        </p>
       </div>
 
-      <div className="mt-4 border border-editorial" data-testid="compare-slider">
-        <Suspense fallback={<div className="grid grid-cols-1 h-[420px] place-items-center bg-cream"><p className="font-mono text-xs text-ink">…</p></div>}>
+      <div className="mt-3 overflow-hidden rounded-xl border border-editorial" data-testid="compare-slider">
+        <Suspense
+          fallback={
+            <div className="grid h-[460px] grid-cols-1 place-items-center bg-cream">
+              <p className="font-mono text-xs text-ink">…</p>
+            </div>
+          }
+        >
           <ReactCompareSlider
-            itemOne={<Panel tone="light" label={t('compare.india')} title={aspect.indiaTitle} line={aspect.indiaLine} />}
-            itemTwo={<Panel tone="dark" label={t('compare.russia')} title={aspect.russiaTitle} line={aspect.russiaLine} />}
-            style={{ width: '100%', height: 420 }}
+            itemOne={<IndiaPanel />}
+            itemTwo={<RussiaPanel />}
+            style={{ width: '100%', height: 460 }}
             keyboardIncrement="5%"
             aria-label={t('compare.dragAria')}
           />
         </Suspense>
       </div>
-      <p className="mt-2 font-mono text-xs text-ink">
-        {t('compare.india')} ← → {t('compare.russia')}
-      </p>
     </section>
   );
 }

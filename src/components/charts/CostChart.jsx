@@ -25,39 +25,39 @@ export default function CostChart({ data }) {
     <div className="h-[320px] w-full" data-testid="cost-chart">
       <ResponsiveContainer width="100%" height="100%">
         <BarChart data={data} margin={{ top: 8, right: 8, bottom: 4, left: 4 }}>
-          <CartesianGrid stroke="#4A473F" strokeOpacity={0.25} vertical={false} />
+          <CartesianGrid stroke="#E5E0D5" strokeOpacity={0.9} vertical={false} />
           <XAxis
             dataKey="year"
-            tick={{ fill: '#0E0E0E', fontSize: 11, fontFamily: 'JetBrains Mono, monospace' }}
-            axisLine={{ stroke: '#0E0E0E' }}
+            tick={{ fill: '#4B5563', fontSize: 11, fontFamily: 'JetBrains Mono, monospace' }}
+            axisLine={{ stroke: '#E5E0D5' }}
             tickLine={false}
           />
           <YAxis
             tickFormatter={formatInrCompact}
-            tick={{ fill: '#4A473F', fontSize: 11, fontFamily: 'JetBrains Mono, monospace' }}
-            axisLine={{ stroke: '#0E0E0E' }}
+            tick={{ fill: '#4B5563', fontSize: 11, fontFamily: 'JetBrains Mono, monospace' }}
+            axisLine={{ stroke: '#E5E0D5' }}
             tickLine={false}
             width={64}
           />
           <Tooltip
-            cursor={{ fill: '#F6F1E7' }}
+            cursor={{ fill: '#F1EDE4' }}
             contentStyle={{
               background: '#FFFFFF',
-              border: '1px solid #0E0E0E',
+              border: '1px solid #E5E0D5',
               borderRadius: 0,
               fontFamily: 'JetBrains Mono, monospace',
               fontSize: 12,
-              color: '#0E0E0E'
+              color: '#111827'
             }}
-            labelStyle={{ color: '#0E0E0E', fontWeight: 600 }}
-            itemStyle={{ color: '#0E0E0E' }}
+            labelStyle={{ color: '#111827', fontWeight: 600 }}
+            itemStyle={{ color: '#111827' }}
             formatter={(value) => formatInr(value)}
           />
           <Legend
-            wrapperStyle={{ fontFamily: 'JetBrains Mono, monospace', fontSize: 12, color: '#0E0E0E' }}
+            wrapperStyle={{ fontFamily: 'JetBrains Mono, monospace', fontSize: 12, color: '#111827' }}
           />
-          <Bar dataKey="russiaInr" name="Russia (sample university, INR/yr)" fill="#FFD400" stroke="#0E0E0E" strokeWidth={1} maxBarSize={42} />
-          <Bar dataKey="indiaInr" name="India private [ESTIMATED BENCHMARK], INR/yr" fill="#4A473F" maxBarSize={42} />
+          <Bar dataKey="russiaInr" name="Russia government total, INR/yr" fill="#0F766E" maxBarSize={42} />
+          <Bar dataKey="indiaInr" name="India private [ESTIMATED BENCHMARK], INR/yr" fill="#B91C1C" maxBarSize={42} />
         </BarChart>
       </ResponsiveContainer>
     </div>

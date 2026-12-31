@@ -36,8 +36,8 @@ const FALLBACK_REELS = [
 
 const THEME_CLASSES = {
   cream: 'bg-cream text-black border-editorial',
-  black: 'bg-black text-cream border-yellow',
-  yellow: 'bg-yellow text-black border-black',
+  black: 'bg-night text-herotext border-yellow',
+  yellow: 'bg-yellow text-black border-editorial',
   white: 'bg-white text-black border-editorial'
 };
 
@@ -55,12 +55,12 @@ export default function VideoCorner() {
 
   return (
     <section id="reels" aria-labelledby="reels-title" className="mx-auto max-w-6xl px-5 py-10">
-      <div className="border border-editorial bg-black p-6 text-cream">
+      <div className="rounded-xl border border-white/12 bg-night p-6 text-herotext">
         <p className="font-mono text-xs">{t('video.kicker')}</p>
-        <h2 id="reels-title" className="mt-2 font-display text-2xl font-bold text-white sm:text-3xl">
+        <h2 id="reels-title" className="mt-2 font-display text-[1.3rem] font-bold leading-snug text-herotext sm:text-3xl">
           {t('video.title')}
         </h2>
-        <p className="mt-2 max-w-2xl font-body text-cream">{t('video.intro')}</p>
+        <p className="mt-2 max-w-2xl font-body text-herotext-2">{t('video.intro')}</p>
       </div>
 
       <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4" data-testid="reel-grid">
@@ -78,7 +78,7 @@ export default function VideoCorner() {
                 <button
                   type="button"
                   onClick={() => setOpenReel(reel)}
-                  className="mt-auto inline-flex min-h-[44px] items-center gap-2 border border-black bg-white px-3 font-mono text-xs font-medium text-black hover:bg-yellow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
+                  className="mt-auto inline-flex min-h-[44px] items-center gap-2 border border-editorial bg-white px-3 font-mono text-xs font-medium text-black hover:bg-yellow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
                 >
                   <Play size={18} strokeWidth={1.5} className="h-4 w-4" aria-hidden="true" />
                   {t('video.open')}

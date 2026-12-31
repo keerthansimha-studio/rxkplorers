@@ -1,25 +1,34 @@
 {
   "nav": {
-    "route": "Route",
-    "budget": "Budget",
-    "map": "Map",
-    "safety": "Safety",
     "search": "Search Universities",
-    "langAria": "Switch language to Hindi"
+    "calc": "Cost Calculator",
+    "compare": "Compare",
+    "cities": "Russia Cities",
+    "eligibility": "Eligibility",
+    "campus": "Campus",
+    "admissions": "Admissions",
+    "ctaEligibility": "Check Eligibility",
+    "ctaEligibilityShort": "Eligibility",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
   },
   "hero": {
-    "badge": "New Delhi → Russia",
-    "title": "MBBS in Russia, planned in the open",
-    "sub": "Scroll to morph the helix into Earth, then tap a yellow city marker for live weather and sample university data. Everything stays in one honest layout."
+    "title": "Study MBBS in Russia with clear 6-year cost planning",
+    "sub": "Compare NMC-aligned government universities, total 6-year tuition and hostel budgets in INR, and live city conditions before you apply. Every number stays editable and verifiable.",
+    "ctaCost": "Calculate 6-Year Cost",
+    "ctaEligibility": "Check NMC Eligibility",
+    "ctaTour": "Take the 30-second guided tour",
+    "summaryFlight": "Flight time {{time}}",
+    "summaryUniversities": "{{count}} partner universities listed",
+    "summaryHint": "Click a gold city marker on the globe to see its flight time and listed universities."
   },
   "proofbar": {
-    "ist": "New Delhi / IST",
-    "msk": "Moscow / MSK",
-    "temp": "Temp",
-    "sourceLabel": "Data source",
-    "sourceLive": "Source · Open-Meteo live",
-    "sourceCached": "Source · cached winter average",
-    "proofAria": "Live Russia proof bar"
+    "ist": "New Delhi",
+    "msk": "Moscow",
+    "proofAria": "Live Russia proof bar",
+    "weather": "weather",
+    "liveTag": "Live",
+    "cachedTag": "Cached winter avg"
   },
   "stats": {
     "aria": "Key facts",
@@ -31,15 +40,13 @@
     "englishNote": "Sample listings filtered to English-medium programmes"
   },
   "tour": {
-    "title": "New to the site? Take the 3-step tour",
-    "desc": "Search and map cities, compare six-year costs, then check eligibility. About one minute.",
-    "cta": "How to use this site",
     "loading": "Loading tour…",
-    "finished": "Tour finished. Every tool stays available in the sections above."
+    "finished": "Tour finished. Every tool stays available in the sections above.",
+    "error": "The guided tour could not load in this browser. The sections themselves all work."
   },
   "budget": {
     "kicker": "Six-year cost calculator",
-    "title": "India private vs. Russia government, in one honest table",
+    "title": "India private vs. Russia government, in one clear table",
     "intro": "University figures are [SAMPLE DATA]. The Indian private range is an [ESTIMATED BENCHMARK] you can adjust. Verify every figure on official pages before any payment.",
     "inputs": "Inputs",
     "university": "University [SAMPLE DATA]",
@@ -67,7 +74,8 @@
     "copied": "Quote link copied to clipboard",
     "copyBlocked": "Clipboard access was blocked. Copy the full link shown below by hand.",
     "loading": "Loading university data…",
-    "fxWindow": "FX rate · {{line}} · 5-second fetch window"
+    "fxWindow": "FX rate · {{line}}",
+    "indicativeNote": "2026–27 Indicative Fee Guide — confirm the final university invoice before admission."
   },
   "pdf": {
     "kicker": "Parent fee estimate PDF",
@@ -124,7 +132,7 @@
   },
   "roadmap": {
     "kicker": "Admission roadmap",
-    "title": "Five steps from application to hostel"
+    "title": "Five steps from NEET to arrival"
   },
   "readiness": {
     "kicker": "Intake readiness",
@@ -162,12 +170,19 @@
   "map": {
     "kicker": "Russia map + live weather",
     "title": "Five sample cities, weather and heating in plain sight",
-    "intro": "Tap a yellow marker for flight times, listed universities, live temperature, and the indoor heating reality. {{cities}} cities, {{count}} sample universities."
+    "intro": "Tap a yellow marker for flight times, listed universities, live temperature, and the indoor heating reality. {{cities}} cities, {{count}} sample universities.",
+    "pickCityAria": "Choose a city for the dossier",
+    "dossierFlight": "Flight time from New Delhi",
+    "dossierTemp": "Live temperature",
+    "dossierHeating": "Central indoor heating",
+    "dossierUniversities": "Partner universities listed ({{count}})",
+    "dossierMess": "Indian mess & hostel summary",
+    "heatingShort": "Indoor heating keeps buildings and hostels at 20 to 24 °C all winter [SAMPLE DATA]."
   },
   "media": {
     "kicker": "Campus, hostel & mess photos",
     "title": "Sample galleries for campus, hostel, and the Indian mess",
-    "intro": "Editorial sample slides stand in for real photos until the Phase 2B media drop. Keyboard arrows work when a slider is focused.",
+    "intro": "Editorial sample slides stand in for real photos until the media drop. Keyboard arrows work when a slider is focused.",
     "campus": "Campus & Labs",
     "hostel": "Hostel Rooms",
     "mess": "Indian Mess & Dining",
@@ -178,14 +193,18 @@
   "compare": {
     "kicker": "Side-by-side comparison",
     "title": "India private vs. Russia government, up close",
-    "intro": "Drag the handle to compare the [ESTIMATED BENCHMARK] against the [SAMPLE DATA] reality on four fronts.",
-    "budget": "6-year Budget Range",
-    "hostel": "Hostel Setup",
-    "transparency": "Fee Transparency",
-    "winter": "Winter Climate + Indoor Heating",
-    "dragAria": "Drag to compare India private estimates with Russia government sample data",
-    "india": "India private [ESTIMATED BENCHMARK]",
-    "russia": "Russia govt [SAMPLE DATA]"
+    "intro": "Drag the handle to compare the [ESTIMATED BENCHMARK] against the [SAMPLE DATA] reality on five fronts, row by row.",
+    "dragPill": "Drag slider to compare",
+    "indiaTitle": "India private medical college",
+    "indiaTag": "India private [ESTIMATED BENCHMARK]",
+    "russiaTitle": "Russian government university",
+    "russiaTag": "Russia govt [SAMPLE DATA]",
+    "row_budget": "6-Year Total Budget",
+    "row_capitation": "Capitation / Donation",
+    "row_hostel": "Hostel & Indian Mess",
+    "row_licensing": "Licensing Pathway",
+    "row_medium": "Teaching Medium",
+    "dragAria": "Drag to compare India private estimates with Russia government sample data"
   },
   "video": {
     "kicker": "Student campus vlogs",
@@ -201,12 +220,12 @@
   "reviews": {
     "kicker": "Student & parent reviews",
     "title": "What families say",
-    "intro": "A verified review widget plugs in here in Phase 2B. Nothing loads until the widget ID is configured, and no third-party script runs before that.",
+    "intro": "A verified review widget plugs in here in a later update. Nothing loads until the widget ID is configured, and no third-party script runs before that.",
     "slot": "[REVIEW WIDGET SLOT — PLUG ELFSIGHT OR SOCIABLEKIT ID IN PHASE 2B]",
-    "configuredNote": "Widget ID detected. The embed script itself is intentionally wired in Phase 2B; this panel stays a placeholder until then."
+    "configuredNote": "Widget ID detected. The embed script itself is intentionally wired in a later update; this panel stays a placeholder until then."
   },
   "footer": {
-    "line": "RxKplorers V2 · Layer 5 · Sample data throughout · Verify current cycles before payments"
+    "line": "RxKplorers · Sample data throughout · Verify current cycles before payments"
   },
   "contact": {
     "kicker": "Contact & counseling",
@@ -259,7 +278,7 @@
     "verifiedLabel": "File verified locally",
     "fileLine": "{{name}} · {{size}} · {{type}}",
     "typeUnknown": "Type not reported",
-    "phase2bNote": "[CLOUDINARY / WEB3FORMS FILE UPLOAD READY IN PHASE 2B]",
+    "phase2bNote": "[SECURE UPLOAD SLOT — CLOUDINARY / WEB3FORMS]",
     "uploading": "Uploading securely…",
     "cloudRef": "Secure reference: {{id}} · {{format}} · {{size}}",
     "failed": "The upload did not go through. The file stays on your device; try again later.",
@@ -277,7 +296,8 @@
     "qrTitle": "Scan to continue on your phone",
     "qrIntro": "Point your phone camera at the code to open the same pre-filled WhatsApp brief.",
     "qrLoading": "Generating the QR code…",
-    "close": "Close the QR panel"
+    "close": "Close the QR panel",
+    "qrCardTitle": "Scan on parent's phone"
   },
   "booking": {
     "kicker": "Book counseling",
@@ -314,10 +334,10 @@
   "portal": {
     "kicker": "Student portal",
     "title": "Your document checklist, ready to sign in",
-    "intro": "The portal mirrors the readiness checklist stored on this device. Sign-in activates with the school's Clerk key in Phase 2B.",
+    "intro": "The portal mirrors the readiness checklist stored on this device. Sign-in activates when the school's Clerk key is configured.",
     "cardTitle": "Student document portal",
     "badgeActive": "Clerk configured",
-    "badgeDormant": "Login dormant · Phase 2B",
+    "badgeDormant": "Login dormant — activates when the Clerk key is configured",
     "progress": "{{done}} of {{total}} ready ({{percent}}%)",
     "docs": {
       "passport": "Valid passport",
@@ -327,7 +347,7 @@
       "medical": "Medical/HIV test prep",
       "budget": "6-year budget plan"
     },
-    "dormantNote": "Student Login activates when Clerk key is configured in Phase 2B.",
+    "dormantNote": "Student Login activates when the Clerk key is configured.",
     "loading": "Loading sign-in…",
     "signInIntro": "Sign in to sync this checklist to your student account.",
     "signedInNote": "Signed in. Your checklist stays on this device unless you export it."
@@ -351,7 +371,7 @@
     "privacyClose": "Close the privacy policy",
     "termsClose": "Close the terms of service",
     "privacyTitle": "Privacy Policy",
-    "privacyUpdated": "Plain language, no legal fog. Last updated with Phase U5 of this build.",
+    "privacyUpdated": "Plain language, no legal fog.",
     "privacyHostingTitle": "Static hosting",
     "privacyHostingBody": "This site is a static web app. Pages, scripts, and data files are served as plain files; there is no server-side account system and no database that stores your activity.",
     "privacyStorageTitle": "What this site stores on your device",
@@ -365,12 +385,18 @@
     "privacySubmissionBody": "Only when you press a submit or upload button is anything sent onward: the contact or guide form may go to Web3Forms and/or our Google Apps Script endpoint; a document you consent to upload may go to Cloudinary. Each of those actions is clearly labeled, needs explicit action from you, and never runs automatically.",
     "privacyNoSale": "No data selling, no profiling, no third-party advertising scripts are active in this build. Analytics placeholders in the page source stay commented out until the site owner enables one with its own disclosure.",
     "termsTitle": "Terms of Service",
-    "termsUpdated": "Plain language, no legal fog. Last updated with Phase U5 of this build.",
+    "termsUpdated": "Plain language, no legal fog.",
     "termsInfoTitleBody": "RxKplorers is an independent information guide for families considering MBBS in Russia. It is not a university, not an agent, and not a government body.",
     "termsDisclaimerTitle": "What this site does not promise",
     "termsNoGuarantee": "No guaranteed admissions, no guaranteed visas, no guaranteed seats: nothing on this site is an offer, and no outcome is promised.",
     "termsSampleData": "Figures labeled [SAMPLE DATA] or [ESTIMATED BENCHMARK] are illustrative starting points, not quotes from any university.",
     "termsVerifyCycles": "You must verify current university fee cycles, dates, and hostel tariffs on official university pages before paying any fee.",
     "termsNmcRules": "You must verify foreign medical institution compliance and the current NMC FMGL regulations on nmc.org.in before relying on any eligibility statement here."
+  },
+  "dock": {
+    "label": "Counselor & WhatsApp",
+    "openAria": "Open the counselor and WhatsApp dock",
+    "closeAria": "Close the dock panel",
+    "panelAria": "Counselor panel with WhatsApp handoff"
   }
 }

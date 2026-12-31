@@ -12,7 +12,7 @@ export const DialogOverlay = forwardRef(function DialogOverlay({ className, ...p
   return (
     <DialogPrimitive.Overlay
       ref={ref}
-      className={cn('fixed inset-0 z-50 bg-black/80', className)}
+      className={cn('fixed inset-0 z-50 bg-night/85', className)}
       {...props}
     />
   );
@@ -36,7 +36,7 @@ export const DialogContent = forwardRef(function DialogContent(
         {children}
         <DialogPrimitive.Close
           aria-label={closeLabel}
-          className="absolute right-3 top-3 inline-flex min-h-[44px] min-w-[44px] items-center justify-center border border-black bg-white text-black hover:bg-yellow"
+          className="absolute right-3 top-3 inline-flex min-h-[44px] min-w-[44px] items-center justify-center border border-editorial bg-white text-black hover:bg-yellow"
         >
           <X size={18} strokeWidth={1.5} className="h-5 w-5" aria-hidden="true" />
         </DialogPrimitive.Close>

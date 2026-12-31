@@ -1,20 +1,31 @@
 @import "tailwindcss";
 
 /*
- * RxKplorers V2 design tokens. Exactly six approved hex colors, no others.
- * Yellow fills always pair with #0E0E0E ink; yellow text never sits on
- * white or cream surfaces.
+ * RxKplorers "Midnight Aviation & Warm Paper" tokens (U6 makeover, locked).
+ * Dark hero canvas transitions into warm daylight paper surfaces. One warm
+ * saffron accent (#F59E0B) fills buttons paired only with deep night ink
+ * (#0B111E); on light backgrounds accent text uses darkened #B45309 (>= 4.5:1).
+ * Semantic teal/crimson appear only in charts, status, and verification.
  */
 @theme {
   --color-white: #FFFFFF;
-  --color-cream: #F6F1E7;
-  --color-black: #0E0E0E;
-  --color-yellow: #FFD400;
-  --color-ink: #4A473F;
-  --color-editorial: #1C1C1C;
+  --color-paper: #FAF8F4;
+  --color-cream: #F1EDE4;
+  --color-night: #0B111E;
+  --color-night-2: #131C2E;
+  --color-black: #111827;
+  --color-ink: #4B5563;
+  --color-muted: #6B7280;
+  --color-editorial: #E5E0D5;
+  --color-yellow: #F59E0B;
+  --color-accent-deep: #B45309;
+  --color-teal: #0F766E;
+  --color-crimson: #B91C1C;
+  --color-herotext: #F8FAFC;
+  --color-herotext-2: #CBD5E1;
 
-  --font-display: "Syne", "Noto Sans Devanagari", ui-sans-serif, system-ui, sans-serif;
-  --font-body: "Inter", "Noto Sans Devanagari", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Syne", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
@@ -24,25 +35,11 @@
   }
 
   body {
-    @apply bg-white text-black font-body font-normal antialiased;
+    @apply bg-paper text-black font-body font-normal antialiased;
   }
 
   /* Figures, clocks and fees: tabular numerals so number columns align. */
   .font-mono {
     font-variant-numeric: tabular-nums;
   }
-}
-
-/* Hindi (Devanagari) rendering safety: taller line-heights and no forced
-   letter-spacing once <html lang="hi"> is active. */
-html[lang="hi"] body {
-  line-height: 1.7;
-}
-html[lang="hi"] .font-display {
-  line-height: 1.4;
-  letter-spacing: 0;
-}
-html[lang="hi"] .font-mono {
-  letter-spacing: 0;
-  line-height: 1.65;
 }

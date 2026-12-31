@@ -105,21 +105,20 @@ export default function LivingWinterSimulator({ weather }) {
     : t('living.weatherEmpty');
 
   return (
-    <section id="living" aria-labelledby="living-title" className="mx-auto max-w-6xl px-5 py-10">
-      <div className="border border-editorial bg-black p-6 text-cream">
-        <p className="font-mono text-xs">{t('living.kicker')}</p>
-        <h2 id="living-title" className="mt-2 font-display text-2xl font-bold text-white sm:text-3xl">
+    <section id="living" aria-labelledby="living-title" className="rounded-xl border border-editorial bg-white p-5">
+      <div className="border-b border-editorial pb-3">
+        <h2 id="living-title" className="font-display text-lg font-bold text-black">
           {t('living.title')}
         </h2>
-        <p className="mt-2 max-w-2xl font-body text-cream">
+        <p className="mt-1 font-body text-sm text-ink">
           {t('living.intro')}
         </p>
       </div>
 
-      <Card className="mt-4">
+      <Card className="mt-4 border-0 p-0 shadow-none">
         <CardHeader>
           <CardTitle>{t('living.monthly')}</CardTitle>
-          <Badge variant="ink">1 RUB = {CACHED_RUB_INR_RATE.toFixed(2)} INR (cached estimate)</Badge>
+          <Badge variant="muted">1 RUB = {CACHED_RUB_INR_RATE.toFixed(2)} INR (cached estimate)</Badge>
         </CardHeader>
         <CardContent className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           <label className="grid grid-cols-1 gap-1 font-mono text-xs text-ink">
@@ -176,10 +175,10 @@ export default function LivingWinterSimulator({ weather }) {
               className="min-h-[44px] border border-editorial bg-white px-3 font-mono text-sm text-black" />
           </label>
         </CardContent>
-        <CardContent className="border-t border-ink/40">
+        <CardContent className="border-t border-editorial">
           <ul className="grid grid-cols-1 gap-2">
             {result.lines.map(([label, rub]) => (
-              <li key={label} className="flex items-baseline justify-between gap-3 border-b border-ink/40 pb-2 text-sm">
+              <li key={label} className="flex items-baseline justify-between gap-3 border-b border-editorial pb-2 text-sm">
                 <span>{label}</span>
                 <span className="font-mono font-medium">{formatRub(rub)} ≈ {formatInr(rub * CACHED_RUB_INR_RATE)}</span>
               </li>

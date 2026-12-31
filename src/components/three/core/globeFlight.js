@@ -2,11 +2,15 @@ import * as THREE from 'three';
 
 const PALETTE = {
   white: 0xFFFFFF,
-  cream: 0xF6F1E7,
-  black: 0x0E0E0E,
-  yellow: 0xFFD400,
-  ink: 0x4A473F,
-  border: 0x1C1C1C
+  surface: 0x131F35,
+  night: 0x1B2740,
+  day: 0x32476F,
+  gold: 0xF59E0B,
+  goldLight: 0xFBBF24,
+  graticule: 0xFFFFFF,
+  land: 0x44597E,
+  rim: 0x3B5480,
+  ring: 0xF8FAFC
 };
 
 export const ORIGIN = Object.freeze({
@@ -25,7 +29,10 @@ export const DESTINATIONS = Object.freeze([
 ]);
 
 const EARTH_RADIUS = 2.18;
-const BASE_ROTATION_Y = Math.PI + 0.35;
+// Angle the corridor toward ~55E so New Delhi sits low and the Russian
+// medical hubs arc clearly above it (corridor framing, no spin drift).
+const BASE_ROTATION_Y = Math.PI / 2 - ((55 + 180) * Math.PI) / 180;
+const BASE_TILT_X = 0.3;
 
 // Coarse lat/lon outlines used only as procedural landmass reference lines.
 const LANDMASS_LINES = [
@@ -72,7 +79,7 @@ export function latLonToVector3(lat, lon, radius = EARTH_RADIUS) {
   );
 }
 
-function createGraticule(radius) {
+function createGraticule(radius) { /* lat/lon graticule, 16% white */
   const points = [];
   for (let lat = -60; lat <= 60; lat += 30) {
     const ring = [];
@@ -92,7 +99,7 @@ function createGraticule(radius) {
     ring.slice(0, -1).flatMap((point, i) => [point, ring[i + 1]])
   );
   const geometry = new THREE.BufferGeometry().setFromPoints(segments);
-  const material = new THREE.LineBasicMaterial({ color: PALETTE.border });
+  const material = new THREE.LineBasicMaterial({ color: PALETTE.graticule, transparent: true, opacity: 0.16 });
   return new THREE.LineSegments(geometry, material);
 }
 
@@ -105,7 +112,7 @@ function createLandmassLines(radius) {
     }
   }
   const geometry = new THREE.BufferGeometry().setFromPoints(segments);
-  const material = new THREE.LineBasicMaterial({ color: PALETTE.ink });
+  const material = new THREE.LineBasicMaterial({ color: PALETTE.land, transparent: true, opacity: 0.85 });
   return new THREE.LineSegments(geometry, material);
 }
 
@@ -118,13 +125,13 @@ function createArc(from, to, index) {
   const curve = new THREE.QuadraticBezierCurve3(start, control, end);
   const points = curve.getPoints(72);
   const geometry = new THREE.BufferGeometry().setFromPoints(points);
-  const material = new THREE.LineBasicMaterial({ color: PALETTE.yellow });
+  const material = new THREE.LineBasicMaterial({ color: PALETTE.goldLight, transparent: true, opacity: 0.9 });
   const line = new THREE.Line(geometry, material);
   line.geometry.setDrawRange(0, 0);
 
   const traveller = new THREE.Mesh(
     new THREE.SphereGeometry(0.048, 10, 10),
-    new THREE.MeshBasicMaterial({ color: PALETTE.yellow })
+    new THREE.MeshBasicMaterial({ color: PALETTE.gold })
   );
   traveller.visible = false;
 
@@ -170,11 +177,11 @@ function createMarker(city) {
 
   const dot = new THREE.Mesh(
     new THREE.SphereGeometry(0.062, 12, 12),
-    new THREE.MeshBasicMaterial({ color: PALETTE.yellow, transparent: true, opacity: 1 })
+    new THREE.MeshBasicMaterial({ color: PALETTE.gold, transparent: true, opacity: 1 })
   );
   const ring = new THREE.Mesh(
     new THREE.RingGeometry(0.095, 0.125, 24),
-    new THREE.MeshBasicMaterial({ color: PALETTE.cream, side: THREE.DoubleSide, transparent: true, opacity: 1 })
+    new THREE.MeshBasicMaterial({ color: PALETTE.ring, side: THREE.DoubleSide, transparent: true, opacity: 1 })
   );
   const hit = new THREE.Mesh(
     new THREE.SphereGeometry(0.22, 8, 8),
@@ -195,13 +202,19 @@ export function createGlobeFlight() {
   globe.rotation.y = BASE_ROTATION_Y;
 
   const sphere = new THREE.Mesh(
-    new THREE.SphereGeometry(EARTH_RADIUS - 0.01, 40, 28),
-    new THREE.MeshBasicMaterial({ color: PALETTE.black })
+    new THREE.SphereGeometry(EARTH_RADIUS - 0.01, 48, 32),
+    new THREE.MeshBasicMaterial({ color: PALETTE.surface })
   );
   const graticule = createGraticule(EARTH_RADIUS);
   const landmass = createLandmassLines(EARTH_RADIUS + 0.005);
   const dayNightDots = createDayNightDots(EARTH_RADIUS + 0.015);
   globe.add(sphere, graticule, landmass, dayNightDots);
+  // Matte edge rim: a larger back-side shell, no neon bloom.
+  const rim = new THREE.Mesh(
+    new THREE.SphereGeometry(EARTH_RADIUS + 0.055, 48, 32),
+    new THREE.MeshBasicMaterial({ color: PALETTE.rim, transparent: true, opacity: 0.22, side: THREE.BackSide })
+  );
+  object.add(rim);
 
   const originMarker = createMarker(ORIGIN);
   originMarker.dot.material.color.setHex(PALETTE.white);
@@ -220,12 +233,13 @@ export function createGlobeFlight() {
   });
 
   object.add(globe);
-  object.visible = false;
+  object.visible = true;
+  object.rotation.x = BASE_TILT_X;
   let lowQuality = false;
   let activeCityId = null;
   let lastTerminatorAt = 0;
-  const DAY_COLOR = new THREE.Color(PALETTE.cream);
-  const NIGHT_COLOR = new THREE.Color(PALETTE.ink);
+  const DAY_COLOR = new THREE.Color(PALETTE.day);
+  const NIGHT_COLOR = new THREE.Color(PALETTE.night);
 
   function updateTerminator(now) {
     const interval = lowQuality ? 300000 : 30000;
@@ -264,7 +278,7 @@ export function createGlobeFlight() {
     setCityActive(id) {
       activeCityId = id;
       for (const marker of markers) {
-        marker.dot.material.color.setHex(marker.city.id === id ? PALETTE.white : PALETTE.yellow);
+        marker.dot.material.color.setHex(marker.city.id === id ? PALETTE.goldLight : PALETTE.gold);
       }
     },
     setQuality(mode) {
@@ -275,19 +289,15 @@ export function createGlobeFlight() {
     },
     update(progress, elapsed, motionEnabled) {
       updateTerminator(Date.now());
-      const reveal = smoothstep(0.45, 0.85, progress);
-      object.visible = reveal > 0.001;
-      if (!object.visible) return;
+      // Grounded corridor view: the globe is always fully present, angled to
+      // the India -> Russia corridor with a slow framing sway (never a spin).
+      object.visible = true;
+      globe.scale.setScalar(1);
+      globe.rotation.y = BASE_ROTATION_Y + (motionEnabled && !lowQuality ? Math.sin(elapsed * 0.07) * 0.05 : 0);
 
-      const scale = 0.25 + 0.75 * reveal;
-      globe.scale.setScalar(scale);
-      globe.rotation.y = BASE_ROTATION_Y + (motionEnabled && !lowQuality ? elapsed * 0.025 : 0);
-
-      const arcProgress = smoothstep(0.58, 0.95, progress);
       for (const arc of arcs) {
-        const count = Math.floor(arc.segments * arcProgress);
-        arc.line.geometry.setDrawRange(0, count);
-        arc.traveller.visible = !lowQuality && motionEnabled && arcProgress > 0.98;
+        arc.line.geometry.setDrawRange(0, arc.segments);
+        arc.traveller.visible = !lowQuality && motionEnabled;
         if (arc.traveller.visible) {
           const t = (elapsed * 0.16 + arc.travellerPhase) % 1;
           arc.traveller.position.copy(arc.curve.getPoint(t));
@@ -298,7 +308,7 @@ export function createGlobeFlight() {
         const active = marker.city.id === activeCityId;
         const pulse = motionEnabled && !lowQuality ? 1 + 0.16 * Math.sin(elapsed * 2.4 + marker.city.lon) : 1;
         marker.ring.scale.setScalar((active ? 1.5 : 1) * pulse);
-        marker.ring.material.color.setHex(active ? PALETTE.yellow : PALETTE.cream);
+        marker.ring.material.color.setHex(active ? PALETTE.goldLight : PALETTE.ring);
       }
     },
     getMarkerWorldPositions() {
@@ -310,7 +320,7 @@ export function createGlobeFlight() {
       return { markers: positions, scale: globe.scale.x };
     },
     dispose() {
-      object.traverse((child) => {
+      object.traverse((child) => { /* geometries + materials */
         if (child.geometry) child.geometry.dispose();
         if (child.material) child.material.dispose();
       });

@@ -7,7 +7,7 @@ import ReactPlayer from 'react-player';
  */
 export default function ReelPlayer({ url, title }) {
   return (
-    <div className="h-[70vh] max-h-[560px] w-full bg-black" data-testid="reel-player">
+    <div className="h-[70vh] max-h-[560px] w-full bg-night" data-testid="reel-player">
       <ReactPlayer
         src={url}
         controls

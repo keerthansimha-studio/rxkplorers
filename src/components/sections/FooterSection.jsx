@@ -21,20 +21,20 @@ export default function FooterSection() {
   ];
 
   return (
-    <footer className="border-t border-editorial bg-cream" data-testid="site-footer">
-      <div className="mx-auto grid grid-cols-1 max-w-6xl gap-4 px-5 py-6">
-        <div className="grid grid-cols-1 gap-2 border border-editorial bg-white p-4" data-testid="nmc-verify">
+    <footer className="bg-night text-herotext" data-testid="site-footer">
+      <div className="mx-auto grid grid-cols-1 max-w-6xl gap-4 px-5 py-8">
+        <div className="grid grid-cols-1 gap-2 rounded-xl border border-white/12 bg-white/5 p-5" data-testid="nmc-verify">
           <p className="flex items-center gap-2 font-display text-base font-bold">
             <ShieldCheck size={18} strokeWidth={1.5} className="h-5 w-5" aria-hidden="true" />
             {t('nmc.title')}
           </p>
-          <p className="max-w-3xl font-body text-sm text-ink">{t('nmc.instructions')}</p>
+          <p className="max-w-3xl font-body text-sm text-herotext-2">{t('nmc.instructions')}</p>
           <a
             href={NMC_URL}
             target="_blank"
             rel="noopener noreferrer"
             data-testid="nmc-link-footer"
-            className="inline-flex min-h-[44px] items-center gap-2 border border-black bg-yellow px-4 font-mono text-sm font-medium text-black hover:bg-cream focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
+            className="mt-1 inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-yellow px-4 font-body text-sm font-medium text-night transition-colors duration-150 hover:bg-[#d97706] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-herotext"
           >
             <ExternalLink size={18} strokeWidth={1.5} className="h-4 w-4" aria-hidden="true" />
             {t('nmc.linkFooter')}
@@ -45,14 +45,14 @@ export default function FooterSection() {
           <button
             type="button"
             onClick={() => setLegalOpen('privacy')}
-            className="inline-flex min-h-[44px] items-center border border-black bg-white px-4 font-mono text-sm font-medium text-black hover:bg-yellow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
+            className="inline-flex min-h-[44px] items-center rounded-lg border border-white/20 bg-white/8 px-4 font-body text-sm font-medium text-herotext transition-colors duration-150 hover:bg-white/14 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-herotext"
           >
             {t('legal.privacyButton')}
           </button>
           <button
             type="button"
             onClick={() => setLegalOpen('terms')}
-            className="inline-flex min-h-[44px] items-center border border-black bg-white px-4 font-mono text-sm font-medium text-black hover:bg-yellow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
+            className="inline-flex min-h-[44px] items-center rounded-lg border border-white/20 bg-white/8 px-4 font-body text-sm font-medium text-herotext transition-colors duration-150 hover:bg-white/14 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-herotext"
           >
             {t('legal.termsButton')}
           </button>
@@ -62,14 +62,14 @@ export default function FooterSection() {
               href={NMC_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[44px] items-center gap-2 px-2 font-mono text-xs text-ink underline hover:text-black"
+              className="inline-flex min-h-[44px] items-center gap-2 px-2 font-body text-sm text-herotext-2 underline transition-colors duration-150 hover:text-herotext"
             >
               {link.label}
             </a>
           ))}
         </div>
 
-        <p className="font-mono text-xs text-ink">{t('footer.line')}</p>
+        <p className="font-mono text-xs text-herotext-2">{t('footer.line')}</p>
       </div>
 
       <Dialog open={legalOpen === 'privacy'} onOpenChange={(next) => { if (!next) setLegalOpen(null); }}>
@@ -110,7 +110,6 @@ export default function FooterSection() {
               <li>{t('legal.termsVerifyCycles')}</li>
               <li>{t('legal.termsNmcRules')}</li>
             </ul>
-            <p>{t('legal.termsCloseBody')}</p>
           </div>
         </DialogContent>
       </Dialog>

@@ -33,12 +33,12 @@ export default function DocumentUpload() {
 
   return (
     <section id="upload" aria-labelledby="upload-title" className="mx-auto max-w-6xl px-5 py-10">
-      <div className="border border-editorial bg-black p-6 text-cream">
+      <div className="rounded-xl border border-white/12 bg-night p-6 text-herotext">
         <p className="font-mono text-xs">{t('upload.kicker')}</p>
-        <h2 id="upload-title" className="mt-2 font-display text-2xl font-bold text-white sm:text-3xl">
+        <h2 id="upload-title" className="mt-2 font-display text-[1.3rem] font-bold leading-snug text-herotext sm:text-3xl">
           {t('upload.title')}
         </h2>
-        <p className="mt-2 max-w-2xl font-body text-cream">{t('upload.intro')}</p>
+        <p className="mt-2 max-w-2xl font-body text-herotext-2">{t('upload.intro')}</p>
       </div>
 
       <Card className="mt-4">

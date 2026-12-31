@@ -1,8 +1,16 @@
 import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
-import { createMorphParticles } from './core/morphParticles.js';
 import { createGlobeFlight, DESTINATIONS } from './core/globeFlight.js';
-import { createStudyElements } from './core/studyElements.js';
+
+// Small screen-space nudges so nearby corridor cities (Moscow, Kazan,
+// Yoshkar-Ola) never overwrite each other's labels.
+const LABEL_OFFSETS = {
+  moscow: { dx: -58, dy: -30 },
+  kazan: { dx: 40, dy: -36 },
+  'yoshkar-ola': { dx: -118, dy: 30 },
+  'st-petersburg': { dx: -108, dy: 12 },
+  volgograd: { dx: 68, dy: 38 }
+};
 
 const FPS_THRESHOLD = 40;
 const SAMPLE_DURATION_MS = 1800;
@@ -13,21 +21,19 @@ function clamp(value, min, max) {
 }
 
 /**
- * Lazy-loaded Three.js hero: particle morph (DNA -> medical cross -> Earth),
- * New Delhi -> 5 Russian city flight arcs with a real-time UTC solar
- * terminator, projected city labels, FPS auto-scaler, reduced-motion static
- * mode, WebGL fallback, and a startup curtain. Zero markup-injection APIs.
+ * Lazy-loaded Three.js hero: one grounded interactive Earth globe centered on
+ * the New Delhi -> 5 Russian medical hub corridor, with animated gold flight
+ * arcs, projected city labels, raycast picking, an FPS auto-scaler, a live
+ * day/night terminator, reduced-motion static mode, and a WebGL fallback.
+ * Zero markup-injection APIs.
  */
 export default function HeroCanvas({ activeCityId, onSelectCity }) {
   const containerRef = useRef(null);
   const canvasHostRef = useRef(null);
   const labelRefs = useRef(new Map());
-  const tooltipRef = useRef(null);
-  const progressRef = useRef(0);
   const selectCityRef = useRef(onSelectCity);
-  const [status, setStatus] = useState('Starting 3D scene…');
   const [failed, setFailed] = useState(false);
-  const [tooltip, setTooltip] = useState(null);
+  const [ready, setReady] = useState(false);
 
   selectCityRef.current = onSelectCity;
 
@@ -48,11 +54,10 @@ export default function HeroCanvas({ activeCityId, onSelectCity }) {
       renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
     } catch {
       setFailed(true);
-      setStatus('3D unavailable on this device. The guide below works without it.');
       return undefined;
     }
 
-    renderer.setClearColor(0x0E0E0E, 1);
+    renderer.setClearColor(0x0B111E, 1);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
     host.appendChild(renderer.domElement);
     renderer.domElement.className = 'hero-canvas-surface';
@@ -62,10 +67,8 @@ export default function HeroCanvas({ activeCityId, onSelectCity }) {
     camera.position.set(0, 0.35, 9.2);
     camera.lookAt(0, 0, 0);
 
-    const morph = createMorphParticles({ count: 4200 });
     const globe = createGlobeFlight();
-    const study = createStudyElements();
-    scene.add(morph.object, globe.object, study.object);
+    scene.add(globe.object);
 
     const state = {
       quality: 'standard',
@@ -98,10 +101,7 @@ export default function HeroCanvas({ activeCityId, onSelectCity }) {
       if (state.quality === 'low') return;
       state.quality = 'low';
       renderer.setPixelRatio(1);
-      morph.setDensity(0.5);
       globe.setQuality('low');
-      study.setQuality('low');
-      setStatus('3D route · reduced quality (low FPS detected)');
     }
 
     function sampleFps(now) {
@@ -119,17 +119,10 @@ export default function HeroCanvas({ activeCityId, onSelectCity }) {
       state.sampled = true;
       const fps = Math.round((state.frameCount * 1000) / elapsed);
       if (fps < FPS_THRESHOLD) applyLowQuality();
-      else setStatus(`3D route · standard quality (${fps} FPS)`);
     }
 
     // ---- projected city labels (direct style updates, no per-frame React state) ----
     const worldHelper = new THREE.Vector3();
-    const labelScreens = new Map();
-
-    function showTooltipFor(cityId) {
-      const city = DESTINATIONS.find((item) => item.id === cityId);
-      setTooltip(city ? city.name : null);
-    }
 
     function updateLabels() {
       const positions = globe.getMarkerWorldPositions();
@@ -146,13 +139,13 @@ export default function HeroCanvas({ activeCityId, onSelectCity }) {
         const facing = normalized.dot(cameraDir);
         if (globe.object.visible !== true || facing <= horizonCos + 0.02) {
           label.style.display = 'none';
-          labelScreens.delete(entry.city.id);
           continue;
         }
         const projected = entry.world.clone().project(camera);
-        const x = Math.round((projected.x * 0.5 + 0.5) * rect.width);
-        const y = Math.round((-projected.y * 0.5 + 0.5) * rect.height);
-        labelScreens.set(entry.city.id, { x, y });
+        const base = LABEL_OFFSETS[entry.city.id] || { dx: 0, dy: 0 };
+        const k = Math.max(0.62, Math.min(1, rect.width / 1100));
+        const x = Math.round((projected.x * 0.5 + 0.5) * rect.width) + Math.round(base.dx * k);
+        const y = Math.round((-projected.y * 0.5 + 0.5) * rect.height) + Math.round(base.dy * k);
         label.style.display = 'block';
         label.style.transform = `translate3d(${x}px, ${y}px, 0)`;
       }
@@ -163,7 +156,6 @@ export default function HeroCanvas({ activeCityId, onSelectCity }) {
     const pointer = new THREE.Vector2();
 
     function hitTest(event) {
-      if (progressRef.current < 0.6) return null;
       const rect = renderer.domElement.getBoundingClientRect();
       pointer.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
       pointer.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
@@ -192,11 +184,8 @@ export default function HeroCanvas({ activeCityId, onSelectCity }) {
     let curtainRemoved = false;
 
     function renderFrame() {
-      const progress = progressRef.current;
       const elapsed = (performance.now() - startClock) / 1000;
-      morph.update(progress, elapsed, motionAllowed);
-      globe.update(progress, elapsed, motionAllowed);
-      study.update(progress, elapsed, motionAllowed);
+      globe.update(1, elapsed, motionAllowed);
       renderer.render(scene, camera);
       updateLabels();
     }
@@ -245,7 +234,6 @@ export default function HeroCanvas({ activeCityId, onSelectCity }) {
       if (!motionAllowed) {
         stop();
         renderStatic();
-        setStatus('Reduced motion · static 3D view');
       } else {
         start();
       }
@@ -262,11 +250,10 @@ export default function HeroCanvas({ activeCityId, onSelectCity }) {
       }
     });
 
-    setStatus(motionAllowed ? '3D route · standard quality' : 'Reduced motion · static 3D view');
     renderStatic();
     syncMotionPreference();
+    setReady(true);
 
-    // expose progress setter for the Lenis/ScrollTrigger sync in App
     cleanupFns.push(() => {
       observer.disconnect();
       stop();
@@ -279,11 +266,8 @@ export default function HeroCanvas({ activeCityId, onSelectCity }) {
     });
 
     window.__rxHeroScene = {
-      setProgress(value) {
-        progressRef.current = clamp(value, 0, 1);
-        if (!state.running) renderFrame();
-      },
       refresh() {
+        globe.setCityActive(window.__rxActiveCityId || null);
         if (!state.running) renderFrame();
       }
     };
@@ -297,6 +281,7 @@ export default function HeroCanvas({ activeCityId, onSelectCity }) {
 
   // keep the globe's active-city highlight in sync with app state
   useEffect(() => {
+    window.__rxActiveCityId = activeCityId || null;
     window.__rxHeroScene?.refresh();
   }, [activeCityId]);
 
@@ -317,20 +302,15 @@ export default function HeroCanvas({ activeCityId, onSelectCity }) {
             className={`hero-city-label${activeCityId === city.id ? ' is-active' : ''}`}
             style={{ display: 'none' }}
             onClick={() => onSelectCity?.(city)}
-            onMouseEnter={() => showTooltipFor(city.id)}
-            onFocus={() => showTooltipFor(city.id)}
-            onMouseLeave={() => setTooltip(null)}
-            onBlur={() => setTooltip(null)}
             aria-label={`Focus ${city.name}`}
           >
             {city.name}
           </button>
         ))}
-        <div ref={tooltipRef} className="hero-tooltip font-mono" hidden={!tooltip} aria-hidden="true">
-          {tooltip || ''}
-        </div>
       </div>
-      <p className="hero-status font-mono" role="status" aria-live="polite">{status}</p>
+      <p className="sr-only" role="status" aria-live="polite">
+        {ready ? 'Interactive globe ready' : 'Loading the interactive globe'}
+      </p>
       {failed ? (
         <div className="hero-webgl-fallback" role="note">
           3D globe unavailable on this device. Every calculator, checklist, and guide on this page works without it.

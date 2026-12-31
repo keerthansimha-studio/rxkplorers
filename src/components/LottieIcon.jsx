@@ -64,11 +64,15 @@ export default function LottieIcon({ name, size = 40, className = '' }) {
           type="button"
           onClick={toggle}
           aria-label={playing ? `Pause the ${label} animation` : `Play the ${label} animation`}
-          className="absolute -right-1.5 -bottom-1.5 grid grid-cols-1 h-[44px] w-[44px] cursor-pointer place-items-center border border-ink bg-white/90 text-black"
+          className="absolute -right-1.5 -bottom-1.5 grid h-11 w-11 cursor-pointer place-items-center rounded-full bg-white/75 text-black shadow-none backdrop-blur-sm transition-colors duration-150 hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-deep"
         >
-          <span aria-hidden="true" className="font-mono text-[10px] leading-none">
-            {playing ? '❚❚' : '▶'}
-          </span>
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+            {playing ? (
+              <g><rect x="6" y="4" width="4" height="16" rx="1" /><rect x="14" y="4" width="4" height="16" rx="1" /></g>
+            ) : (
+              <polygon points="6 3 20 12 6 21 6 3" />
+            )}
+          </svg>
         </button>
       ) : null}
     </span>

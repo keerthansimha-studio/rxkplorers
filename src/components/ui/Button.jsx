@@ -7,9 +7,9 @@ export const buttonVariants = cva(
   {
     variants: {
       variant: {
-        primary: 'border-black bg-yellow text-black hover:bg-cream',
-        ink: 'border-editorial bg-black text-cream hover:bg-editorial',
-        outline: 'border-black bg-white text-black hover:bg-cream',
+        primary: 'rounded-lg bg-yellow text-night transition-colors duration-150 hover:bg-[#d97706]',
+        ink: 'border-editorial bg-night text-herotext hover:bg-editorial',
+        outline: 'rounded-lg border border-editorial bg-white text-black transition-colors duration-150 hover:bg-cream',
         ghost: 'border-transparent bg-transparent text-black hover:bg-cream'
       },
       size: {

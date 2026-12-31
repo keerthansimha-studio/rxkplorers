@@ -68,13 +68,13 @@ export default function EligibilityChecker({ onPass }) {
   }
 
   return (
-    <section id="eligibility" aria-labelledby="eligibility-title" className="mx-auto max-w-6xl px-5 py-10">
-      <div className="border border-editorial bg-black p-6 text-cream">
+    <section id="eligibility" aria-labelledby="eligibility-title" className="pt-10">
+      <div className="rounded-xl border border-white/12 bg-night p-6 text-herotext">
         <p className="font-mono text-xs">{t('eligibility.kicker')}</p>
-        <h2 id="eligibility-title" className="mt-2 font-display text-2xl font-bold text-white sm:text-3xl">
+        <h2 id="eligibility-title" className="mt-2 font-display text-[1.3rem] font-bold leading-snug text-herotext sm:text-3xl">
           {t('eligibility.title')}
         </h2>
-        <p className="mt-2 max-w-2xl font-body text-cream">
+        <p className="mt-2 max-w-2xl font-body text-herotext-2">
           {t('eligibility.intro')}
         </p>
         <a
@@ -82,7 +82,7 @@ export default function EligibilityChecker({ onPass }) {
           target="_blank"
           rel="noopener noreferrer"
           data-testid="nmc-link-eligibility"
-          className="mt-3 inline-flex min-h-[44px] items-center gap-2 border border-yellow bg-black px-4 font-mono text-xs font-medium text-yellow hover:bg-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow"
+          className="mt-3 inline-flex min-h-[44px] items-center gap-2 border border-yellow bg-night px-4 font-mono text-xs font-medium text-yellow hover:bg-night-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow"
         >
           {t('nmc.linkEligibility')}
         </a>
@@ -178,7 +178,7 @@ export default function EligibilityChecker({ onPass }) {
                 href={PDF_PATH}
                 download="checklist-2026.pdf"
                 onClick={handleDownload}
-                className="inline-flex min-h-[44px] items-center justify-center gap-2 border border-black bg-yellow px-5 py-2 font-mono text-sm font-medium text-black hover:bg-cream focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
+                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-yellow px-5 py-2 font-body text-sm font-medium text-night transition-colors duration-150 hover:bg-[#d97706] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-deep"
               >
                 {pdfUnlocked ? t('eligibility.pdfUnlocked') : t('eligibility.unlockPdf')}
               </a>

@@ -8,6 +8,9 @@ const cache = new Map();
  * winter average as the honest offline fallback.
  */
 export async function fetchCityWeather(city) {
+  if (!city || !Number.isFinite(city.lat) || !Number.isFinite(city.lon)) {
+    return { temp: null, live: false };
+  }
   const cached = cache.get(city.id);
   if (cached && Date.now() - cached.time < CACHE_TTL_MS) return cached.data;
 

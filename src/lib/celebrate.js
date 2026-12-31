@@ -15,7 +15,7 @@ export function celebrate() {
       startVelocity: 38,
       scalar: 0.9,
       disableForReducedMotion: true,
-      colors: ['#FFD400', '#FFFFFF', '#F6F1E7', '#0E0E0E'],
+      colors: ['#F59E0B', '#FBBF24', '#FFFFFF', '#0B111E'],
       origin: { y: 0.7 }
     });
   } catch {

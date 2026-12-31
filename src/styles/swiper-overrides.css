@@ -4,35 +4,35 @@
    bullets and focus rings come from Swiper itself. */
 
 :root {
-  --swiper-theme-color: #FFD400;
-  --swiper-pagination-color: #FFD400;
-  --swiper-pagination-bullet-inactive-color: #F6F1E7;
+  --swiper-theme-color: #F59E0B;
+  --swiper-pagination-color: #F59E0B;
+  --swiper-pagination-bullet-inactive-color: #F1EDE4;
 }
 
 .swiper {
-  --swiper-theme-color: #FFD400;
-  --swiper-pagination-color: #FFD400;
-  --swiper-pagination-bullet-inactive-color: #F6F1E7;
+  --swiper-theme-color: #F59E0B;
+  --swiper-pagination-color: #F59E0B;
+  --swiper-pagination-bullet-inactive-color: #F1EDE4;
   --swiper-pagination-bullet-inactive-opacity: 0.7;
   --swiper-pagination-bullet-size: 10px;
   --swiper-pagination-bullet-horizontal-gap: 5px;
 }
 
 .swiper-pagination-bullet {
-  border: 1px solid #0E0E0E;
-  background-color: #F6F1E7;
+  border: 1px solid #0B111E;
+  background-color: #F1EDE4;
 }
 
 .swiper-pagination-bullet-active {
-  background-color: #FFD400;
-  border-color: #0E0E0E;
+  background-color: #F59E0B;
+  border-color: #0B111E;
 }
 
 .swiper-slide:focus-visible {
-  outline: 2px solid #FFD400;
+  outline: 2px solid #F59E0B;
   outline-offset: -4px;
 }
 
 .swiper-notification {
-  color: #4A473F;
+  color: #4B5563;
 }

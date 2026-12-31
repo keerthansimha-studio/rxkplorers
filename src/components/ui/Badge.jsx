@@ -7,10 +7,10 @@ export const badgeVariants = cva(
   {
     variants: {
       variant: {
-        default: 'border-black bg-yellow text-black',
-        ink: 'border-editorial bg-black text-cream',
-        outline: 'border-ink bg-white text-black',
-        muted: 'border-ink/50 bg-cream text-ink'
+        default: 'rounded-lg bg-yellow text-night',
+        ink: 'rounded-lg border border-white/15 bg-white/10 text-herotext-2',
+        outline: 'rounded-lg border-editorial bg-white text-black',
+        muted: 'rounded-lg border-editorial bg-cream text-ink'
       }
     },
     defaultVariants: {
