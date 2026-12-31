@@ -514,5 +514,207 @@
     "eligibility": "Eligibility",
     "admissions": "Admissions",
     "note": "Interactive planning tools open here soon."
+  },
+  "s5": {
+    "eyebrow": "The planner toolkit",
+    "title": "Six tools, zero guesswork",
+    "counterAria": "Showing tool {{n}} of 6",
+    "prev": "Previous tool",
+    "next": "Next tool",
+    "indicatorAria": "Go to tool {{n}}",
+    "stackAria": "Planner toolkit slides",
+    "slides": {
+      "list": [
+        {
+          "title": "Know your six-year total",
+          "body": "Enter your PCB score, NEET score and budget once — the calculator builds the whole six-year rupee picture for one government university.",
+          "cta": "Open the calculator"
+        },
+        {
+          "title": "See India vs Russia side by side",
+          "body": "Put the private-India quote and the Russia government number next to each other, then drag the slider until both sides make sense.",
+          "cta": "Open the comparison"
+        },
+        {
+          "title": "Check eligibility in four fields",
+          "body": "Four fields stand between you and a realistic shortlist. Fill them in and see the baseline verdict instantly.",
+          "cta": "Check eligibility"
+        },
+        {
+          "title": "Five cities, in plain sight",
+          "body": "Winter temperatures, flight times, hostels and Indian mess options for all five cities, mapped in the open.",
+          "cta": "See the cities"
+        },
+        {
+          "title": "Catch the traps before they catch you",
+          "body": "Guaranteed-seat promises, bundled receipts, hostel hikes — the audit lists each trap and how to verify your way around it.",
+          "cta": "Run the trap audit"
+        },
+        {
+          "title": "Never lose a document again",
+          "body": "The readiness checklist keeps every document, deadline and apostille on one local list that stays on your device.",
+          "cta": "Open the checklist"
+        }
+      ]
+    },
+    "mock": {
+      "totalLabel": "SIX-YEAR TOTAL",
+      "rubRate": "1 RUB = ₹1.05",
+      "compareA": "India private",
+      "compareB": "Russia government",
+      "eligible": "Eligible baseline",
+      "fields": {
+        "list": [
+          "PCB %",
+          "NEET status",
+          "Passport",
+          "Budget"
+        ]
+      },
+      "fieldValues": {
+        "list": [
+          "88%",
+          "Qualified",
+          "Ready",
+          "₹30L"
+        ]
+      },
+      "corridorFrom": "New Delhi",
+      "temp": "−6°C",
+      "flight": "6.5h",
+      "trap1": "NEET check",
+      "trap2": "Written fee sheet",
+      "docsProgress": "3 of 6 ready",
+      "savedLocally": "Saved on this device"
+    }
+  },
+  "s6": {
+    "eyebrow": "What's included",
+    "title": "Everything you need, at every stage.",
+    "railAria": "Planner stages",
+    "stages": {
+      "list": [
+        {
+          "name": "Eligibility",
+          "tagline": "Qualify on paper first"
+        },
+        {
+          "name": "Selection",
+          "tagline": "Choose with real numbers"
+        },
+        {
+          "name": "Paperwork",
+          "tagline": "Visa, apostille, tests"
+        },
+        {
+          "name": "Arrival",
+          "tagline": "Land warm and ready"
+        }
+      ]
+    },
+    "tiles": {
+      "list": [
+        "NEET & PCB baseline",
+        "NMC-listed shortlists",
+        "Trap & scam audit",
+        "6-year budget sheet",
+        "5 city dossiers",
+        "University comparison",
+        "Invitation letter",
+        "Visa & apostille",
+        "Medical/HIV tests",
+        "Winter clothing kit",
+        "Hostel & Indian mess",
+        "Readiness checklist & PDF guide"
+      ]
+    }
+  },
+  "s7": {
+    "eyebrow": "The roadmap",
+    "title": "No fake promises. Just the actual plan.",
+    "planTag": "PLAN",
+    "statusLive": "Live",
+    "statusNext": "Up next",
+    "cards": {
+      "list": [
+        [
+          "Eligibility checks",
+          "6-year cost calculator",
+          "India-vs-Russia compare"
+        ],
+        [
+          "Five city dossiers",
+          "Scam & trap detector",
+          "Readiness checklist"
+        ],
+        [
+          "Campus, hostel & mess gallery",
+          "Student vlog reels",
+          "Verified reviews"
+        ],
+        [
+          "Counseling calendar",
+          "Document portal sign-in",
+          "Full Hindi review"
+        ]
+      ]
+    }
+  },
+  "s9": {
+    "title": "One decision. Everything laid out.",
+    "monoLabel": "RUSSIA, SIX YEARS",
+    "caption": "Government universities · Indicative range",
+    "includedTitle": "What's included",
+    "items": {
+      "list": [
+        "NMC-aligned government universities only",
+        "Full 6-year English-medium programmes",
+        "University hostel + Indian mess options",
+        "Every number editable and sourced",
+        "Free parent guide PDF"
+      ]
+    },
+    "cta": "Download the 2026 Parent Guide",
+    "subline": "≈ ₹20,685/month living run-rate (indicative estimate)"
+  },
+  "s10": {
+    "eyebrow": "FAQ",
+    "title": "Good questions, straight answers.",
+    "items": {
+      "list": [
+        {
+          "q": "Do I need NEET for Russia?",
+          "a": "Yes. NEET qualification is required for Indian students who want to practise in India after an MBBS abroad. You can apply with your NEET scorecard even at lower percentiles; the eligibility tool shows the baseline honestly."
+        },
+        {
+          "q": "Is it really English medium?",
+          "a": "The universities we list run full six-year English-medium programmes. Russian language classes are added for hospital rounds and daily life — we state that plainly instead of hiding it."
+        },
+        {
+          "q": "What does it really cost?",
+          "a": "Government universities in Russia typically land between ₹18L and ₹32L for all six years, including tuition, hostel and mess. The calculator lets you change every number and see the total for yourself."
+        },
+        {
+          "q": "How cold is winter, really?",
+          "a": "Most of our five cities sit between −6°C and −12°C in January. The city dossiers show real monthly averages, heating setups and what students actually wear."
+        },
+        {
+          "q": "Are these universities NMC-recognised?",
+          "a": "We only list government universities that appear in the NMC list. Always double-check the current listing on nmc.org.in before you pay anything — the readiness checklist walks you through it."
+        },
+        {
+          "q": "Can I practise in India after graduating?",
+          "a": "Yes — after your MBBS you clear the FMGE/NExT examination conducted by the NMC. Our readiness checklist tracks the exact documents and eligibility steps for that path."
+        },
+        {
+          "q": "What documents do I need?",
+          "a": "Passport, NEET scorecard, 10th and 12th marksheets, invitation letter, apostille, visa and medical tests. The readiness checklist keeps all six stages in one place on your device."
+        },
+        {
+          "q": "How does RxKplorers make money?",
+          "a": "Honestly: right now it doesn't. RxKplorers is an independent guide and the planning tools are free — no agent commissions, no capitation cuts, and no university pays for placement here."
+        }
+      ]
+    }
   }
 }
