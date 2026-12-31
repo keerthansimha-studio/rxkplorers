@@ -16,7 +16,7 @@ export default function FaqSection() {
   const itemList = Array.isArray(items) ? items : [];
 
   return (
-    <section className="py-16 lg:py-24" aria-labelledby="faq-title" data-testid="faq">
+    <section id="faq" className="scroll-mt-24 py-16 lg:py-24" aria-labelledby="faq-title" data-testid="faq">
       <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-5 lg:grid-cols-12 lg:gap-12">
         <div className="lg:col-span-5 lg:sticky lg:top-28 lg:self-start" data-testid="faq-header">
           <p className="script-eyebrow">{t('s10.eyebrow', '')}</p>

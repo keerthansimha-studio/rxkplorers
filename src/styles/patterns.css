@@ -109,3 +109,44 @@
   overflow: hidden;
   min-height: 0;
 }
+
+/* ---- Driver.js guided tour -> Loopsii paper popover ---- */
+.loopsii-tour .ds-popover,
+.driver-popover.loopsii-tour {
+  background: #FFFFFF !important;
+  color: #1C1C1A !important;
+  border: 1px solid #DBDAD2 !important;
+  border-radius: 16px !important;
+  box-shadow: 0 12px 32px rgba(28, 28, 26, 0.18) !important;
+  font-family: 'Schibsted Grotesk Variable', 'Noto Sans Devanagari', sans-serif !important;
+}
+.driver-popover.loopsii-tour .driver-popover-title {
+  font-size: 18px !important;
+  font-weight: 600 !important;
+  color: #1C1C1A !important;
+}
+.driver-popover.loopsii-tour .driver-popover-description {
+  font-size: 14px !important;
+  color: #6B6B66 !important;
+}
+.driver-popover.loopsii-tour .driver-popover-close-btn {
+  color: #1C1C1A !important;
+}
+.driver-popover.loopsii-tour .driver-popover-progress-text {
+  font-family: 'Geist Mono', monospace !important;
+  font-size: 11px !important;
+  color: #6B6B66 !important;
+}
+.driver-popover.loopsii-tour .driver-popover-navigation-btns button {
+  background: #1C1C1A !important;
+  color: #F4F3EF !important;
+  border-radius: 999px !important;
+  border: 0 !important;
+  font-family: 'Schibsted Grotesk Variable', sans-serif !important;
+  font-size: 13px !important;
+  min-height: 40px !important;
+  padding: 0 16px !important;
+}
+.driver-popover.loopsii-tour .driver-popover-arrow {
+  display: none !important;
+}

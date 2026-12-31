@@ -30,7 +30,7 @@ export default function FloatingDock() {
         <div
           role="group"
           aria-label={t('dock.panelAria')}
-          className="grid grid-cols-1 gap-2 rounded-xl border border-editorial bg-white p-3 shadow-[0_8px_28px_rgba(11,17,30,0.16)]"
+          className="grid grid-cols-1 gap-2 rounded-xl border border-editorial bg-white p-3 shadow-[0_8px_28px_rgba(28,28,26,0.14)]"
           data-testid="dock-panel"
         >
           <button
@@ -53,7 +53,7 @@ export default function FloatingDock() {
               rel="noopener noreferrer"
               aria-label={t('fab.whatsappAria')}
               data-testid="wa-fab"
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-yellow px-4 font-body text-sm font-medium text-night transition-colors duration-150 hover:bg-[#d97706] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-deep"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-yellow px-4 font-body text-sm font-medium text-night transition-colors duration-150 hover:bg-lime-wash focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-deep"
             >
               <MessageCircle size={18} strokeWidth={1.5} aria-hidden="true" />
               {t('fab.whatsapp')}
@@ -67,7 +67,7 @@ export default function FloatingDock() {
         aria-expanded={open}
         aria-label={open ? t('dock.closeAria') : t('dock.openAria')}
         data-testid="dock-toggle"
-        className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-night px-5 py-2.5 font-body text-sm font-medium text-herotext shadow-[0_8px_24px_rgba(11,17,30,0.28)] transition-colors duration-150 hover:bg-[#18223A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-deep"
+        className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-night px-5 py-2.5 font-body text-sm font-medium text-herotext shadow-[0_8px_24px_rgba(28,28,26,0.24)] transition-colors duration-150 hover:bg-[#2A2A26] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-deep"
       >
         <MessageCircle size={18} strokeWidth={1.5} aria-hidden="true" />
         {t('dock.label')}

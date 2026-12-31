@@ -102,7 +102,7 @@ export default function DropzoneBox({ consent, onVerified, onError, onReset, upl
         data-testid="dropzone"
         className={`grid min-h-[140px] place-items-center border-2 border-dashed p-6 text-center transition-colors ${
           isDragActive ? 'border-editorial bg-yellow' : 'border-ink bg-cream'
-        } ${consent ? '' : 'opacity-60'}`}
+        } ${consent ? '' : 'opacity-70'}`}
       >
         <input {...getInputProps()} aria-hidden="true" />
         <div>

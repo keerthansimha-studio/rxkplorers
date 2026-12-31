@@ -6,3 +6,6 @@ desktop.ini
 # Dependencies / build output
 node_modules/
 dist/
+
+# regression harness build output
+tests/.build/
