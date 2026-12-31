@@ -38,7 +38,7 @@ export const DialogContent = forwardRef(function DialogContent(
           aria-label={closeLabel}
           className="absolute right-3 top-3 inline-flex min-h-[44px] min-w-[44px] items-center justify-center border border-black bg-white text-black hover:bg-yellow"
         >
-          <X className="h-5 w-5" aria-hidden="true" />
+          <X size={18} strokeWidth={1.5} className="h-5 w-5" aria-hidden="true" />
         </DialogPrimitive.Close>
       </DialogPrimitive.Content>
     </DialogPortal>
@@ -53,7 +53,7 @@ export const DialogTitle = forwardRef(function DialogTitle({ className, ...props
   return (
     <DialogPrimitive.Title
       ref={ref}
-      className={cn('font-display text-2xl font-bold tracking-tight', className)}
+      className={cn('font-display text-2xl font-bold', className)}
       {...props}
     />
   );
@@ -63,7 +63,7 @@ export const DialogDescription = forwardRef(function DialogDescription({ classNa
   return (
     <DialogPrimitive.Description
       ref={ref}
-      className={cn('text-sm font-light text-ink', className)}
+      className={cn('text-sm text-ink', className)}
       {...props}
     />
   );

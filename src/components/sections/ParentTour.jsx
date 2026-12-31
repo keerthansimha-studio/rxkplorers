@@ -80,12 +80,12 @@ export default function ParentTour() {
       <div className="flex flex-wrap items-center justify-between gap-4 border border-editorial bg-cream p-5">
         <div>
           <h2 id="tour-title" className="font-display text-lg font-bold">{t('tour.title')}</h2>
-          <p className="mt-1 font-body text-sm font-light text-ink">
+          <p className="mt-1 font-body text-sm text-ink">
             {t('tour.desc')}
           </p>
         </div>
         <Button onClick={startTour} disabled={busy}>
-          <Compass className="h-4 w-4" aria-hidden="true" />
+          <Compass size={18} strokeWidth={1.5} className="h-4 w-4" aria-hidden="true" />
           {busy ? t('tour.loading') : t('tour.cta')}
         </Button>
       </div>

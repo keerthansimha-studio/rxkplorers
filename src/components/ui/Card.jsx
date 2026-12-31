@@ -19,14 +19,14 @@ export const CardTitle = forwardRef(function CardTitle({ className, ...props }, 
   return (
     <h3
       ref={ref}
-      className={cn('font-display text-xl font-bold leading-tight tracking-tight', className)}
+      className={cn('font-display text-xl font-bold leading-tight', className)}
       {...props}
     />
   );
 });
 
 export const CardDescription = forwardRef(function CardDescription({ className, ...props }, ref) {
-  return <p ref={ref} className={cn('text-sm font-light text-ink', className)} {...props} />;
+  return <p ref={ref} className={cn('text-sm text-ink', className)} {...props} />;
 });
 
 export const CardContent = forwardRef(function CardContent({ className, ...props }, ref) {

@@ -50,7 +50,7 @@ export function useFxRate() {
     };
   }, []);
 
-  const badge = state.live ? 'LIVE' : 'CACHED ESTIMATE';
+  const badge = state.live ? 'Live' : 'Cached estimate';
   return {
     ...state,
     badge,

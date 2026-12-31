@@ -14,11 +14,11 @@ export default function TallyQuizSlot() {
   return (
     <section id="quiz" aria-labelledby="quiz-title" className="mx-auto max-w-6xl px-5 pb-10">
       <div className="border border-editorial bg-black p-6 text-cream">
-        <p className="font-mono text-xs tracking-widest">{t('tally.kicker')}</p>
+        <p className="font-mono text-xs">{t('tally.kicker')}</p>
         <h2 id="quiz-title" className="mt-2 font-display text-2xl font-bold text-white sm:text-3xl">
           {t('tally.title')}
         </h2>
-        <p className="mt-2 max-w-2xl font-body font-light text-cream">{t('tally.intro')}</p>
+        <p className="mt-2 max-w-2xl font-body text-cream">{t('tally.intro')}</p>
       </div>
       <div className="mt-4" data-testid="tally-slot">
         {configured ? (

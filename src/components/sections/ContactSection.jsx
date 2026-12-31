@@ -129,22 +129,22 @@ export default function ContactSection() {
   return (
     <section id="contact" aria-labelledby="contact-title" className="mx-auto max-w-6xl px-5 py-10">
       <div className="border border-editorial bg-black p-6 text-cream">
-        <p className="font-mono text-xs tracking-widest">{t('contact.kicker')}</p>
+        <p className="font-mono text-xs">{t('contact.kicker')}</p>
         <h2 id="contact-title" className="mt-2 font-display text-2xl font-bold text-white sm:text-3xl">
           {t('contact.title')}
         </h2>
-        <p className="mt-2 max-w-2xl font-body font-light text-cream">{t('contact.intro')}</p>
+        <p className="mt-2 max-w-2xl font-body text-cream">{t('contact.intro')}</p>
       </div>
 
-      <div className="mt-4 grid gap-3 lg:grid-cols-2">
+      <div className="mt-4 grid grid-cols-1 gap-3 lg:grid-cols-2">
         <Card>
           <CardHeader>
             <CardTitle>{t('contact.formTitle')}</CardTitle>
             <Badge variant="muted">{t('contact.privacyBadge')}</Badge>
           </CardHeader>
           <CardContent>
-            <form onSubmit={handleSubmit} className="grid gap-4" noValidate>
-              <label className="grid gap-1 font-mono text-xs text-ink">
+            <form onSubmit={handleSubmit} className="grid grid-cols-1 gap-4" noValidate>
+              <label className="grid grid-cols-1 gap-1 font-mono text-xs text-ink">
                 {t('contact.name')}
                 <input
                   type="text"
@@ -155,7 +155,7 @@ export default function ContactSection() {
                   className={fieldClass}
                 />
               </label>
-              <label className="grid gap-1 font-mono text-xs text-ink">
+              <label className="grid grid-cols-1 gap-1 font-mono text-xs text-ink">
                 {t('contact.mobile')}
                 <input
                   type="tel"
@@ -167,7 +167,7 @@ export default function ContactSection() {
                   className={fieldClass}
                 />
               </label>
-              <label className="grid gap-1 font-mono text-xs text-ink">
+              <label className="grid grid-cols-1 gap-1 font-mono text-xs text-ink">
                 {t('contact.message')}
                 <textarea
                   rows={3}
@@ -202,11 +202,11 @@ export default function ContactSection() {
               </div>
               <div className="flex flex-wrap items-center gap-3">
                 <Button type="submit" disabled={cooldown > 0}>
-                  <Send className="h-4 w-4" aria-hidden="true" />
+                  <Send size={18} strokeWidth={1.5} className="h-4 w-4" aria-hidden="true" />
                   {cooldown > 0 ? t('contact.waiting', { seconds: cooldown }) : t('contact.submit')}
                 </Button>
                 <Button variant="outline" onClick={() => setGuideOpen(true)}>
-                  <Download className="h-4 w-4" aria-hidden="true" />
+                  <Download size={18} strokeWidth={1.5} className="h-4 w-4" aria-hidden="true" />
                   {t('guide.cta')}
                 </Button>
               </div>
@@ -215,18 +215,18 @@ export default function ContactSection() {
           </CardContent>
         </Card>
 
-        <div className="grid gap-3">
+        <div className="grid grid-cols-1 gap-3">
           <Card>
             <CardHeader><CardTitle>{t('guide.cardTitle')}</CardTitle></CardHeader>
-            <CardContent className="grid gap-3">
-              <p className="text-sm font-light">{t('guide.cardIntro')}</p>
+            <CardContent className="grid grid-cols-1 gap-3">
+              <p className="text-sm">{t('guide.cardIntro')}</p>
               <a
                 href={PDF_CHECKLIST_PATH}
                 download="checklist-2026.pdf"
                 onClick={handleGuideDownload}
                 className="inline-flex min-h-[44px] items-center justify-center gap-2 border border-black bg-yellow px-5 font-mono text-sm font-medium text-black hover:bg-cream focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
               >
-                <Download className="h-4 w-4" aria-hidden="true" />
+                <Download size={18} strokeWidth={1.5} className="h-4 w-4" aria-hidden="true" />
                 {t('guide.directDownload')}
               </a>
               {waHandoff ? (
@@ -236,7 +236,7 @@ export default function ContactSection() {
                   rel="noopener noreferrer"
                   className="inline-flex min-h-[44px] items-center justify-center gap-2 border border-black bg-white px-5 font-mono text-sm font-medium text-black hover:bg-cream focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
                 >
-                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                  <MessageCircle size={18} strokeWidth={1.5} className="h-4 w-4" aria-hidden="true" />
                   {t('contact.whatsappHandoff')}
                 </a>
               ) : null}
@@ -249,8 +249,8 @@ export default function ContactSection() {
         <DialogContent closeLabel={t('guide.close')}>
           <DialogTitle>{t('guide.modalTitle')}</DialogTitle>
           <DialogDescription>{t('guide.modalIntro')}</DialogDescription>
-          <form onSubmit={handleGuideSubmit} className="mt-4 grid gap-3" noValidate>
-            <label className="grid gap-1 font-mono text-xs text-ink">
+          <form onSubmit={handleGuideSubmit} className="mt-4 grid grid-cols-1 gap-3" noValidate>
+            <label className="grid grid-cols-1 gap-1 font-mono text-xs text-ink">
               {t('guide.name')}
               <input
                 type="text"
@@ -260,7 +260,7 @@ export default function ContactSection() {
                 className={fieldClass}
               />
             </label>
-            <label className="grid gap-1 font-mono text-xs text-ink">
+            <label className="grid grid-cols-1 gap-1 font-mono text-xs text-ink">
               {t('guide.mobile')}
               <input
                 type="tel"
@@ -278,7 +278,7 @@ export default function ContactSection() {
                 onClick={handleGuideDownload}
                 className="inline-flex min-h-[44px] items-center justify-center gap-2 border border-black bg-yellow px-5 font-mono text-sm font-medium text-black hover:bg-cream focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
               >
-                <Download className="h-4 w-4" aria-hidden="true" />
+                <Download size={18} strokeWidth={1.5} className="h-4 w-4" aria-hidden="true" />
                 {t('guide.skipDownload')}
               </a>
             </div>

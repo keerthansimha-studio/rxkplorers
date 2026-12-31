@@ -22,13 +22,13 @@ export default function FooterSection() {
 
   return (
     <footer className="border-t border-editorial bg-cream" data-testid="site-footer">
-      <div className="mx-auto grid max-w-6xl gap-4 px-5 py-6">
-        <div className="grid gap-2 border border-editorial bg-white p-4" data-testid="nmc-verify">
+      <div className="mx-auto grid grid-cols-1 max-w-6xl gap-4 px-5 py-6">
+        <div className="grid grid-cols-1 gap-2 border border-editorial bg-white p-4" data-testid="nmc-verify">
           <p className="flex items-center gap-2 font-display text-base font-bold">
-            <ShieldCheck className="h-5 w-5" aria-hidden="true" />
+            <ShieldCheck size={18} strokeWidth={1.5} className="h-5 w-5" aria-hidden="true" />
             {t('nmc.title')}
           </p>
-          <p className="max-w-3xl font-body text-sm font-light text-ink">{t('nmc.instructions')}</p>
+          <p className="max-w-3xl font-body text-sm text-ink">{t('nmc.instructions')}</p>
           <a
             href={NMC_URL}
             target="_blank"
@@ -36,7 +36,7 @@ export default function FooterSection() {
             data-testid="nmc-link-footer"
             className="inline-flex min-h-[44px] items-center gap-2 border border-black bg-yellow px-4 font-mono text-sm font-medium text-black hover:bg-cream focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
           >
-            <ExternalLink className="h-4 w-4" aria-hidden="true" />
+            <ExternalLink size={18} strokeWidth={1.5} className="h-4 w-4" aria-hidden="true" />
             {t('nmc.linkFooter')}
           </a>
         </div>
@@ -76,7 +76,7 @@ export default function FooterSection() {
         <DialogContent className="max-w-[40rem]" closeLabel={t('legal.privacyClose')}>
           <DialogTitle>{t('legal.privacyTitle')}</DialogTitle>
           <DialogDescription>{t('legal.privacyUpdated')}</DialogDescription>
-          <div className="mt-4 grid gap-3 overflow-y-auto pr-1 font-body text-sm font-light text-black" data-lenis-prevent data-testid="privacy-modal">
+          <div className="mt-4 grid grid-cols-1 gap-3 overflow-y-auto pr-1 font-body text-sm text-black" data-lenis-prevent data-testid="privacy-modal">
             <p className="font-mono text-xs font-medium text-ink">{t('legal.privacyHostingTitle')}</p>
             <p>{t('legal.privacyHostingBody')}</p>
             <p className="font-mono text-xs font-medium text-ink">{t('legal.privacyStorageTitle')}</p>
@@ -101,7 +101,7 @@ export default function FooterSection() {
         <DialogContent className="max-w-[40rem]" closeLabel={t('legal.termsClose')}>
           <DialogTitle>{t('legal.termsTitle')}</DialogTitle>
           <DialogDescription>{t('legal.termsUpdated')}</DialogDescription>
-          <div className="mt-4 grid gap-3 overflow-y-auto pr-1 font-body text-sm font-light text-black" data-lenis-prevent data-testid="terms-modal">
+          <div className="mt-4 grid grid-cols-1 gap-3 overflow-y-auto pr-1 font-body text-sm text-black" data-lenis-prevent data-testid="terms-modal">
             <p>{t('legal.termsInfoTitleBody')}</p>
             <p className="font-mono text-xs font-medium text-ink">{t('legal.termsDisclaimerTitle')}</p>
             <ul className="list-disc space-y-1 pl-5">

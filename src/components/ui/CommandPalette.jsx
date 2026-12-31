@@ -78,7 +78,7 @@ export default function CommandPalette({ open, onOpenChange }) {
         </DialogDescription>
         <Command label="Site search" shouldFilter={false} loop className="pb-3">
           <div className="flex items-center gap-2 border-b border-editorial px-4">
-            <Search className="h-4 w-4 text-ink" aria-hidden="true" />
+            <Search size={18} strokeWidth={1.5} className="h-4 w-4 text-ink" aria-hidden="true" />
             <Command.Input
               value={query}
               onValueChange={setQuery}
@@ -91,7 +91,7 @@ export default function CommandPalette({ open, onOpenChange }) {
             No sample university or tool matches that wording.
           </Command.Empty>
           <div className="max-h-[46vh] overflow-y-auto px-2 py-2" data-lenis-prevent>
-            <Command.Group heading="Universities [SAMPLE DATA]" className="[&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:py-1 [&_[cmdk-group-heading]]:font-mono [&_[cmdk-group-heading]]:text-[10px] [&_[cmdk-group-heading]]:tracking-widest [&_[cmdk-group-heading]]:text-ink">
+            <Command.Group heading="Universities [SAMPLE DATA]" className="[&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:py-1 [&_[cmdk-group-heading]]:font-mono [&_[cmdk-group-heading]]:text-[10px] [&_[cmdk-group-heading]]:[&_[cmdk-group-heading]]:text-ink">
               {collegeResults.map((college) => (
                 <Command.Item
                   key={college.id}
@@ -104,7 +104,7 @@ export default function CommandPalette({ open, onOpenChange }) {
                 </Command.Item>
               ))}
             </Command.Group>
-            <Command.Group heading="Quick actions" className="mt-2 [&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:py-1 [&_[cmdk-group-heading]]:font-mono [&_[cmdk-group-heading]]:text-[10px] [&_[cmdk-group-heading]]:tracking-widest [&_[cmdk-group-heading]]:text-ink">
+            <Command.Group heading="Quick actions" className="mt-2 [&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:py-1 [&_[cmdk-group-heading]]:font-mono [&_[cmdk-group-heading]]:text-[10px] [&_[cmdk-group-heading]]:[&_[cmdk-group-heading]]:text-ink">
               {quickResults.map((action) => (
                 <Command.Item
                   key={action.id}
@@ -113,7 +113,7 @@ export default function CommandPalette({ open, onOpenChange }) {
                   className="flex min-h-[44px] cursor-pointer items-center justify-between gap-3 px-3 font-mono text-sm text-black aria-selected:bg-cream aria-selected:outline aria-selected:outline-2 aria-selected:outline-black"
                 >
                   <span className="flex items-center gap-2">
-                    <action.icon className="h-4 w-4" aria-hidden="true" />
+                    <action.icon className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
                     {action.label}
                   </span>
                   <span className="text-xs text-ink">{action.hint}</span>

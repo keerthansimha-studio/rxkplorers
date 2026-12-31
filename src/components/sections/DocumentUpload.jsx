@@ -34,11 +34,11 @@ export default function DocumentUpload() {
   return (
     <section id="upload" aria-labelledby="upload-title" className="mx-auto max-w-6xl px-5 py-10">
       <div className="border border-editorial bg-black p-6 text-cream">
-        <p className="font-mono text-xs tracking-widest">{t('upload.kicker')}</p>
+        <p className="font-mono text-xs">{t('upload.kicker')}</p>
         <h2 id="upload-title" className="mt-2 font-display text-2xl font-bold text-white sm:text-3xl">
           {t('upload.title')}
         </h2>
-        <p className="mt-2 max-w-2xl font-body font-light text-cream">{t('upload.intro')}</p>
+        <p className="mt-2 max-w-2xl font-body text-cream">{t('upload.intro')}</p>
       </div>
 
       <Card className="mt-4">
@@ -46,7 +46,7 @@ export default function DocumentUpload() {
           <CardTitle>{t('upload.boxTitle')}</CardTitle>
           <Badge variant="muted">{t('upload.limitsBadge')}</Badge>
         </CardHeader>
-        <CardContent className="grid gap-4">
+        <CardContent className="grid grid-cols-1 gap-4">
           <label className="flex min-h-[44px] items-center gap-3 font-body text-sm">
             <input
               type="checkbox"

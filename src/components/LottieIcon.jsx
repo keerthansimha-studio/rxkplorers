@@ -64,7 +64,7 @@ export default function LottieIcon({ name, size = 40, className = '' }) {
           type="button"
           onClick={toggle}
           aria-label={playing ? `Pause the ${label} animation` : `Play the ${label} animation`}
-          className="absolute -right-1.5 -bottom-1.5 grid h-[44px] w-[44px] cursor-pointer place-items-center border border-ink bg-white/90 text-black"
+          className="absolute -right-1.5 -bottom-1.5 grid grid-cols-1 h-[44px] w-[44px] cursor-pointer place-items-center border border-ink bg-white/90 text-black"
         >
           <span aria-hidden="true" className="font-mono text-[10px] leading-none">
             {playing ? '❚❚' : '▶'}

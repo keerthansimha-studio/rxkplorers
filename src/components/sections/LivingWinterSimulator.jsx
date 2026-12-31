@@ -85,11 +85,11 @@ export default function LivingWinterSimulator({ weather }) {
     const housingRub = housing === 'flat' ? clamped(flatRub, 100000) : hostelMonthly;
     const foodRub = food === 'cook' ? COOK_RUB_MONTH : MESS_RUB_MONTH;
     const lines = [
-      ['HOUSING', housingRub],
-      ['FOOD', foodRub],
-      ['LOCAL METRO / TRANSIT', clamped(transit, 50000)],
-      ['MOBILE SIM / DATA', clamped(sim, 50000)],
-      ['LAUNDRY / MISC', clamped(misc, 50000)]
+      ['Housing', housingRub],
+      ['Food', foodRub],
+      ['Local metro / transit', clamped(transit, 50000)],
+      ['Mobile sim / data', clamped(sim, 50000)],
+      ['Laundry / misc', clamped(misc, 50000)]
     ];
     const rubTotal = lines.reduce((sum, [, rub]) => sum + rub, 0);
     return { lines, rubTotal, inrTotal: Math.round(rubTotal * CACHED_RUB_INR_RATE), inrYear: Math.round(rubTotal * CACHED_RUB_INR_RATE * 12), hostelMonthly };
@@ -107,11 +107,11 @@ export default function LivingWinterSimulator({ weather }) {
   return (
     <section id="living" aria-labelledby="living-title" className="mx-auto max-w-6xl px-5 py-10">
       <div className="border border-editorial bg-black p-6 text-cream">
-        <p className="font-mono text-xs tracking-widest">{t('living.kicker')}</p>
+        <p className="font-mono text-xs">{t('living.kicker')}</p>
         <h2 id="living-title" className="mt-2 font-display text-2xl font-bold text-white sm:text-3xl">
           {t('living.title')}
         </h2>
-        <p className="mt-2 max-w-2xl font-body font-light text-cream">
+        <p className="mt-2 max-w-2xl font-body text-cream">
           {t('living.intro')}
         </p>
       </div>
@@ -119,10 +119,10 @@ export default function LivingWinterSimulator({ weather }) {
       <Card className="mt-4">
         <CardHeader>
           <CardTitle>{t('living.monthly')}</CardTitle>
-          <Badge variant="ink">1 RUB = {CACHED_RUB_INR_RATE.toFixed(2)} INR (CACHED ESTIMATE)</Badge>
+          <Badge variant="ink">1 RUB = {CACHED_RUB_INR_RATE.toFixed(2)} INR (cached estimate)</Badge>
         </CardHeader>
-        <CardContent className="grid gap-4 sm:grid-cols-3">
-          <label className="grid gap-1 font-mono text-xs text-ink">
+        <CardContent className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <label className="grid grid-cols-1 gap-1 font-mono text-xs text-ink">
             {t('living.housing')}
             <select
               value={housing}
@@ -133,7 +133,7 @@ export default function LivingWinterSimulator({ weather }) {
               <option value="flat">{t('living.flatOption')}</option>
             </select>
           </label>
-          <label className="grid gap-1 font-mono text-xs text-ink">
+          <label className="grid grid-cols-1 gap-1 font-mono text-xs text-ink">
             {t('living.flatInput')}
             <input
               type="number"
@@ -146,7 +146,7 @@ export default function LivingWinterSimulator({ weather }) {
               className="min-h-[44px] border border-editorial bg-white px-3 font-mono text-sm text-black disabled:bg-cream disabled:text-ink"
             />
           </label>
-          <label className="grid gap-1 font-mono text-xs text-ink">
+          <label className="grid grid-cols-1 gap-1 font-mono text-xs text-ink">
             {t('living.food')}
             <select
               value={food}
@@ -157,19 +157,19 @@ export default function LivingWinterSimulator({ weather }) {
               <option value="cook">{t('living.cookOption')}</option>
             </select>
           </label>
-          <label className="grid gap-1 font-mono text-xs text-ink">
+          <label className="grid grid-cols-1 gap-1 font-mono text-xs text-ink">
             {t('living.transit')}
             <input type="number" min="0" max="50000" step="100" value={transit}
               onChange={(event) => setTransit(event.target.value)}
               className="min-h-[44px] border border-editorial bg-white px-3 font-mono text-sm text-black" />
           </label>
-          <label className="grid gap-1 font-mono text-xs text-ink">
+          <label className="grid grid-cols-1 gap-1 font-mono text-xs text-ink">
             {t('living.sim')}
             <input type="number" min="0" max="50000" step="50" value={sim}
               onChange={(event) => setSim(event.target.value)}
               className="min-h-[44px] border border-editorial bg-white px-3 font-mono text-sm text-black" />
           </label>
-          <label className="grid gap-1 font-mono text-xs text-ink">
+          <label className="grid grid-cols-1 gap-1 font-mono text-xs text-ink">
             {t('living.misc')}
             <input type="number" min="0" max="50000" step="100" value={misc}
               onChange={(event) => setMisc(event.target.value)}
@@ -177,10 +177,10 @@ export default function LivingWinterSimulator({ weather }) {
           </label>
         </CardContent>
         <CardContent className="border-t border-ink/40">
-          <ul className="grid gap-2">
+          <ul className="grid grid-cols-1 gap-2">
             {result.lines.map(([label, rub]) => (
               <li key={label} className="flex items-baseline justify-between gap-3 border-b border-ink/40 pb-2 text-sm">
-                <span className="font-light">{label}</span>
+                <span>{label}</span>
                 <span className="font-mono font-medium">{formatRub(rub)} ≈ {formatInr(rub * CACHED_RUB_INR_RATE)}</span>
               </li>
             ))}
@@ -190,7 +190,7 @@ export default function LivingWinterSimulator({ weather }) {
             </li>
           </ul>
           <p className="mt-3 font-mono text-xs text-ink">{t('living.yearly', { inr: formatInr(result.inrYear) })}</p>
-          <p className="mt-2 text-xs font-light text-ink">
+          <p className="mt-2 text-xs text-ink">
             {t('living.presetNote')}
           </p>
         </CardContent>
@@ -200,7 +200,7 @@ export default function LivingWinterSimulator({ weather }) {
         <CardHeader>
           <CardTitle>{t('living.winter')}</CardTitle>
         </CardHeader>
-        <CardContent className="grid gap-3">
+        <CardContent className="grid grid-cols-1 gap-3">
           <div className="flex flex-wrap gap-2">
             {WINTER_STOPS.map((entry) => (
               <Button
@@ -222,13 +222,13 @@ export default function LivingWinterSimulator({ weather }) {
             {weatherText}{Number.isFinite(stop) ? t('living.chosenStop', { stop }) : ''}
           </p>
           {activeStop ? (
-            <ul className="list-disc space-y-1 pl-5 text-sm font-light">
+            <ul className="list-disc space-y-1 pl-5 text-sm">
               {activeStop.layers.map((line) => (
                 <li key={line}>{line}</li>
               ))}
             </ul>
           ) : (
-            <p className="text-sm font-light text-ink">{t('living.layersPrompt')}</p>
+            <p className="text-sm text-ink">{t('living.layersPrompt')}</p>
           )}
         </CardContent>
       </Card>

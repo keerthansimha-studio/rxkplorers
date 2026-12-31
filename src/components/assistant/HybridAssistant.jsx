@@ -44,7 +44,7 @@ function buildCorpus(faqEntries, colleges, scamEntries) {
   }
   for (const item of scamEntries || []) {
     entries.push({
-      source: 'SCAM WARNING',
+      source: 'Scam warning',
       question: String(item.title || ''),
       answer: String(item.warning || ''),
       keywords: [item.category, ...String(item.title || '').toLowerCase().split(/[^a-z0-9]+/)].filter(Boolean)
@@ -175,18 +175,18 @@ export default function HybridAssistant({ open, onOpenChange }) {
           ) : (
             messages.map((message, index) => (
               <div key={index} className="mb-3 border border-editorial bg-white p-3">
-                <p className="font-mono text-[10px] tracking-widest text-ink">
+                <p className="font-mono text-[10px] text-ink">
                   {message.role === 'user' ? t('assistant.youLabel') : (message.mode === 'ai' ? t('assistant.badgeAi') : t('assistant.badgeLocal'))}
                 </p>
-                <p className="mt-1 whitespace-pre-wrap font-body text-sm font-light">{message.text}</p>
+                <p className="mt-1 whitespace-pre-wrap font-body text-sm">{message.text}</p>
               </div>
             ))
           )}
           {busy ? <p className="font-mono text-xs text-ink">{t('assistant.thinking')}</p> : null}
         </div>
 
-        <form onSubmit={handleSend} className="mt-3 grid gap-2 border-t border-editorial pt-3">
-          <label className="grid gap-1 font-mono text-xs text-ink">
+        <form onSubmit={handleSend} className="mt-3 grid grid-cols-1 gap-2 border-t border-editorial pt-3">
+          <label className="grid grid-cols-1 gap-1 font-mono text-xs text-ink">
             {t('assistant.inputLabel')}
             <textarea
               rows={2}
@@ -199,7 +199,7 @@ export default function HybridAssistant({ open, onOpenChange }) {
           </label>
           <div className="flex flex-wrap gap-2">
             <Button type="submit" disabled={busy || !draft.trim()}>
-              <Send className="h-4 w-4" aria-hidden="true" />
+              <Send size={18} strokeWidth={1.5} className="h-4 w-4" aria-hidden="true" />
               {t('assistant.send')}
             </Button>
             <Button variant="outline" onClick={() => { setMessages([]); historyRef.current = []; }}>

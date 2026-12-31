@@ -22,12 +22,12 @@ const ITEMS = [
   },
   {
     id: 'apostille',
-    label: 'MEA Apostille Prep',
+    label: 'MEA apostille prep',
     guidance: 'Attest documents at the state level first, then apostille through the MEA chain; keep two sets.'
   },
   {
     id: 'medical',
-    label: 'Medical/HIV Test Prep',
+    label: 'Medical/HIV test prep',
     guidance: 'Universities and the visa file commonly request recent medical and HIV test reports.'
   },
   {
@@ -74,11 +74,11 @@ export default function ReadinessTracker() {
   return (
     <section id="readiness" aria-labelledby="readiness-title" className="mx-auto max-w-6xl px-5 py-10">
       <div className="border border-editorial bg-black p-6 text-cream">
-        <p className="font-mono text-xs tracking-widest">{t('readiness.kicker')}</p>
+        <p className="font-mono text-xs">{t('readiness.kicker')}</p>
         <h2 id="readiness-title" className="mt-2 font-display text-2xl font-bold text-white sm:text-3xl">
           {t('readiness.title')}
         </h2>
-        <p className="mt-2 max-w-2xl font-body font-light text-cream">
+        <p className="mt-2 max-w-2xl font-body text-cream">
           {t('readiness.intro')}
         </p>
       </div>
@@ -92,7 +92,7 @@ export default function ReadinessTracker() {
           </div>
         </CardHeader>
         <CardContent>
-          <ul className="grid gap-3">
+          <ul className="grid grid-cols-1 gap-3">
             {ITEMS.map((item, index) => (
               <li key={item.id} className="border border-editorial p-3">
                 <label className="flex min-h-[44px] cursor-pointer items-center gap-3">
@@ -108,7 +108,7 @@ export default function ReadinessTracker() {
                   />
                   <span className="font-display text-base font-bold">{item.label}</span>
                 </label>
-                <p className="mt-1 text-sm font-light text-ink">{item.guidance}</p>
+                <p className="mt-1 text-sm text-ink">{item.guidance}</p>
               </li>
             ))}
           </ul>

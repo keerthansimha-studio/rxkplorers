@@ -58,19 +58,19 @@ export default function LiveRussiaProofBar({ selectedCity, onWeatherSync }) {
     <section aria-label={t('proofbar.proofAria')} className="border-b border-editorial bg-black text-cream">
       <div className="mx-auto grid max-w-6xl grid-cols-2 gap-4 px-5 py-4 sm:grid-cols-4">
         <div>
-          <p className="font-mono text-[10px] tracking-widest text-cream/80">{t('proofbar.ist')}</p>
+          <p className="font-mono text-[10px] text-cream/80">{t('proofbar.ist')}</p>
           <p className="font-mono text-lg font-medium text-white" data-testid="clock-ist">{formatClock('Asia/Kolkata', now)}</p>
         </div>
         <div>
-          <p className="font-mono text-[10px] tracking-widest text-cream/80">{t('proofbar.msk')}</p>
+          <p className="font-mono text-[10px] text-cream/80">{t('proofbar.msk')}</p>
           <p className="font-mono text-lg font-medium text-white" data-testid="clock-msk">{formatClock('Europe/Moscow', now)}</p>
         </div>
         <div>
-          <p className="font-mono text-[10px] tracking-widest text-cream/80">{weatherLabel.toUpperCase()} {t('proofbar.temp')}</p>
+          <p className="font-mono text-[10px] text-cream/80">{weatherLabel} {t('proofbar.temp')}</p>
           <p className="font-mono text-lg font-medium text-yellow">{formatTemp(weather.temp)}</p>
         </div>
         <div>
-          <p className="font-mono text-[10px] tracking-widest text-cream/80">{t('proofbar.sourceLabel')}</p>
+          <p className="font-mono text-[10px] text-cream/80">{t('proofbar.sourceLabel')}</p>
           <p className="font-mono text-[11px] leading-snug text-cream/90">{sourceText}</p>
         </div>
       </div>

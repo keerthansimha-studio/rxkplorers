@@ -95,7 +95,7 @@ export default function DropzoneBox({ consent, onVerified, onError, onReset, upl
   });
 
   return (
-    <div className="grid gap-4">
+    <div className="grid grid-cols-1 gap-4">
       <div
         {...getRootProps()}
         aria-label={t('upload.dropzoneAria')}
@@ -106,7 +106,7 @@ export default function DropzoneBox({ consent, onVerified, onError, onReset, upl
       >
         <input {...getInputProps()} aria-hidden="true" />
         <div>
-          <FileUp className="mx-auto h-6 w-6" aria-hidden="true" />
+          <FileUp size={18} strokeWidth={1.5} className="mx-auto h-6 w-6" aria-hidden="true" />
           <p className="mt-2 font-mono text-xs text-ink">
             {consent ? t('upload.dropHint') : t('upload.consentFirst')}
           </p>

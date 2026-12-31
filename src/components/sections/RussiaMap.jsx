@@ -97,7 +97,7 @@ export default function RussiaMap() {
             temp.textContent = `${city.city} temperature: reading…`;
             const weather = await fetchCityWeather(city);
             if (!temp.isConnected) return;
-            temp.textContent = `${city.city} temperature: ${formatTemp(weather.temp)} (${weather.live ? 'LIVE' : 'CACHED WINTER AVERAGE'})`;
+            temp.textContent = `${city.city} temperature: ${formatTemp(weather.temp)} (${weather.live ? 'live' : 'cached winter average'})`;
           });
         }
 
@@ -119,7 +119,7 @@ export default function RussiaMap() {
   }, [colleges]);
 
   return (
-    <div className="grid gap-3">
+    <div className="grid grid-cols-1 gap-3">
       <div
         ref={containerRef}
         className="h-[420px] w-full border border-editorial bg-cream"
@@ -135,14 +135,14 @@ export default function RussiaMap() {
         <p className="font-mono text-xs text-ink" role="status">Loading the map…</p>
       )}
 
-      <div className="grid gap-2" data-testid="map-city-list">
+      <div className="grid grid-cols-1 gap-2" data-testid="map-city-list">
         {colleges.map((city) => (
           <div key={city.id} className="border border-editorial bg-white p-3">
             <p className="font-display text-base font-bold">
               {city.city} <span className="font-mono text-xs font-medium text-ink">· {city.name} [SAMPLE DATA]</span>
             </p>
-            <p className="mt-1 text-sm font-light">{FLIGHT_TIMES[city.id]}</p>
-            <p className="mt-1 text-sm font-light">{HEATING_NOTE}</p>
+            <p className="mt-1 text-sm">{FLIGHT_TIMES[city.id]}</p>
+            <p className="mt-1 text-sm">{HEATING_NOTE}</p>
             <p className="mt-1 font-mono text-xs text-ink">
               COORDS {city.lat}, {city.lon} · WINTER AVERAGE {city.avgWinterC}°C [SAMPLE DATA]
             </p>

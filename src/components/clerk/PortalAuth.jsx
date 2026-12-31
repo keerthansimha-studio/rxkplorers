@@ -10,14 +10,14 @@ export default function PortalAuth({ publishableKey }) {
   const { t } = useTranslation();
   return (
     <ClerkProvider publishableKey={publishableKey}>
-      <div className="grid gap-3 border border-editorial bg-white p-4" data-testid="clerk-portal">
+      <div className="grid grid-cols-1 gap-3 border border-editorial bg-white p-4" data-testid="clerk-portal">
         <SignedOut>
-          <p className="font-body text-sm font-light">{t('portal.signInIntro')}</p>
+          <p className="font-body text-sm">{t('portal.signInIntro')}</p>
           <SignIn signUpForceRedirectUrl={typeof window !== 'undefined' ? window.location.pathname : '/'} />
         </SignedOut>
         <SignedIn>
           <div className="flex items-center justify-between gap-3">
-            <p className="font-body text-sm font-light">{t('portal.signedInNote')}</p>
+            <p className="font-body text-sm">{t('portal.signedInNote')}</p>
             <UserButton afterSignOutUrl={typeof window !== 'undefined' ? window.location.pathname : '/'} />
           </div>
         </SignedIn>

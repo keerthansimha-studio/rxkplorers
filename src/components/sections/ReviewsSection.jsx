@@ -16,11 +16,11 @@ export default function ReviewsSection() {
   return (
     <section id="reviews" aria-labelledby="reviews-title" className="mx-auto max-w-6xl px-5 py-10">
       <div className="border border-editorial bg-black p-6 text-cream">
-        <p className="font-mono text-xs tracking-widest">{t('reviews.kicker')}</p>
+        <p className="font-mono text-xs">{t('reviews.kicker')}</p>
         <h2 id="reviews-title" className="mt-2 font-display text-2xl font-bold text-white sm:text-3xl">
           {t('reviews.title')}
         </h2>
-        <p className="mt-2 max-w-2xl font-body font-light text-cream">{t('reviews.intro')}</p>
+        <p className="mt-2 max-w-2xl font-body text-cream">{t('reviews.intro')}</p>
       </div>
       <div className="mt-4" data-testid="reviews-slot">
         {configured ? (
