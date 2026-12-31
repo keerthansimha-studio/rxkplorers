@@ -10,7 +10,14 @@
     "ctaEligibility": "पात्रता जांचें",
     "ctaEligibilityShort": "पात्रता",
     "openMenu": "मेन्यू खोलें",
-    "closeMenu": "मेन्यू बंद करें"
+    "closeMenu": "मेन्यू बंद करें",
+    "links": {
+      "costs": "लागत",
+      "compare": "तुलना",
+      "cities": "शहर",
+      "eligibility": "पात्रता",
+      "admissions": "एडमिशन"
+    }
   },
   "hero": {
     "title": "रूस में MBBS, साफ 6-साल की लागत योजना के साथ",
@@ -225,7 +232,21 @@
     "configuredNote": "विजेट आईडी मिल गई। एम्बेड स्क्रिप्ट जानबूझकर बाद के अपडेट में जुड़ेगी; तब तक यह पैनल प्लेसहोल्डर रहेगा।"
   },
   "footer": {
-    "line": "RxKplorers · पूरे साइट पर सैंपल डेटा · भुगतान से पहले मौजूदा साइकल जांचें"
+    "ctaTitle": "यहाँ अपनी MBBS योजना शुरू करें",
+    "ctaSubline": "एक गाइड, सारे जवाब, एक ईमानदार आंकड़ा",
+    "ctaButton": "मुफ्त काउंसलिंग कॉल बुक करें",
+    "cardExplore": "देखें",
+    "cardTalk": "बात करें और फॉलो करें",
+    "cardLegal": "कानूनी",
+    "linkCosts": "लागत",
+    "linkCities": "शहर",
+    "linkGuide": "पैरेंट गाइड",
+    "linkWhatsApp": "WhatsApp",
+    "linkYouTube": "YouTube",
+    "linkInstagram": "Instagram",
+    "ticker": "हर हफ्ते वेरिफाइड · परिवारों के साथ बना · ",
+    "footnotePre": "हर यूनिवर्सिटी और नियम",
+    "footnotePost": " पर जांचें।"
   },
   "contact": {
     "kicker": "संपर्क और काउंसलिंग",

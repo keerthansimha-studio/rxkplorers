@@ -10,7 +10,14 @@
     "ctaEligibility": "Check Eligibility",
     "ctaEligibilityShort": "Eligibility",
     "openMenu": "Open menu",
-    "closeMenu": "Close menu"
+    "closeMenu": "Close menu",
+    "links": {
+      "costs": "Costs",
+      "compare": "Compare",
+      "cities": "Cities",
+      "eligibility": "Eligibility",
+      "admissions": "Admissions"
+    }
   },
   "hero": {
     "title": "Study MBBS in Russia with clear 6-year cost planning",
@@ -225,7 +232,21 @@
     "configuredNote": "Widget ID detected. The embed script itself is intentionally wired in a later update; this panel stays a placeholder until then."
   },
   "footer": {
-    "line": "RxKplorers · Sample data throughout · Verify current cycles before payments"
+    "ctaTitle": "Start your MBBS plan here",
+    "ctaSubline": "One guide, all your answers, one honest number",
+    "ctaButton": "Book a free counseling call",
+    "cardExplore": "Explore",
+    "cardTalk": "Talk & follow",
+    "cardLegal": "Legal",
+    "linkCosts": "Costs",
+    "linkCities": "Cities",
+    "linkGuide": "Parent guide",
+    "linkWhatsApp": "WhatsApp",
+    "linkYouTube": "YouTube",
+    "linkInstagram": "Instagram",
+    "ticker": "Verified weekly · shaped by families · ",
+    "footnotePre": "Verify every university and rule on",
+    "footnotePost": "."
   },
   "contact": {
     "kicker": "Contact & counseling",

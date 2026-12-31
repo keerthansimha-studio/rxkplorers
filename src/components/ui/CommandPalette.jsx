@@ -91,7 +91,7 @@ export default function CommandPalette({ open, onOpenChange }) {
             No sample university or tool matches that wording.
           </Command.Empty>
           <div className="max-h-[46vh] overflow-y-auto px-2 py-2" data-lenis-prevent>
-            <Command.Group heading="Universities [SAMPLE DATA]" className="[&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:py-1 [&_[cmdk-group-heading]]:font-mono [&_[cmdk-group-heading]]:text-[10px] [&_[cmdk-group-heading]]:[&_[cmdk-group-heading]]:text-ink">
+            <Command.Group heading="Universities" className="[&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:py-1 [&_[cmdk-group-heading]]:font-mono [&_[cmdk-group-heading]]:text-[10px] [&_[cmdk-group-heading]]:[&_[cmdk-group-heading]]:text-ink">
               {collegeResults.map((college) => (
                 <Command.Item
                   key={college.id}
