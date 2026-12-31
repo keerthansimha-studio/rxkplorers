@@ -65,8 +65,8 @@ export default defineConfig({
         start_url: './',
         scope: './',
         display: 'standalone',
-        theme_color: '#0E0E0E',
-        background_color: '#0E0E0E',
+        theme_color: '#F4F3EF',
+        background_color: '#F4F3EF',
         icons: [
           {
             src: './assets/icons/favicon.svg',
@@ -112,8 +112,31 @@ export default defineConfig({
   build: {
     outDir: 'dist',
     sourcemap: false,
+    // Inline nothing: every font/asset is emitted as a real file so the
+    // strict font-src 'self' CSP never has to allow data: URIs.
+    assetsInlineLimit: 0,
     rollupOptions: {
       output: {
+        // Fonts keep a stable, unhashed filename so index.html can preload
+        // the primary text faces (Schibsted Grotesk latin variable, Caveat 700,
+        // Geist Mono) at HTML parse time; the swap then lands before first
+        // paint and the M1 sizer never has to re-measure (CLS fix, Phase 5).
+        // Cache-busting relies on file content changing on release, which is
+        // acceptable for faces that rarely change.
+        assetFileNames(info) {
+          const name = (info.names && info.names[0]) || 'asset';
+          const dot = name.lastIndexOf('.');
+          const base = dot >= 0 ? name.slice(0, dot) : name;
+          const ext = dot >= 0 ? name.slice(dot + 1) : '';
+          // Fonts keep a stable, unhashed filename so index.html can preload
+          // the primary text faces at HTML parse time; the swap then lands
+          // before first paint and the M1 sizer never re-measures (CLS).
+          if (ext === 'woff2') return `assets/fonts/${base}.woff2`;
+          // Rolldown's [ext] placeholder carries no leading dot, so the dot
+          // is reconstructed here explicitly.
+          if (ext) return `assets/${base}-[hash].${ext}`;
+          return 'assets/[name]-[hash][ext]';
+        },
         // Vite 8 (Rolldown) chunk groups. Only eagerly-used libraries are
         // pinned to named chunks; on-demand libraries (recharts, jspdf,
         // leaflet, cmdk/fuse, driver.js) rely on their React.lazy / dynamic

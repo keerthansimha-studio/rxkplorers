@@ -7,10 +7,15 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "node --test-force-exit tests/regression.mjs"
   },
   "dependencies": {
     "@clerk/clerk-react": "^5.61.12",
+    "@fontsource-variable/schibsted-grotesk": "^6.0.2",
+    "@fontsource/caveat": "^6.0.2",
+    "@fontsource/geist-mono": "^6.0.2",
+    "@fontsource/noto-sans-devanagari": "^6.0.1",
     "canvas-confetti": "^1.9.4",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
@@ -45,6 +50,9 @@
     "@sentry/react": "^11.30.0",
     "@tailwindcss/vite": "^4.3.5",
     "@vitejs/plugin-react": "^6.4.0",
+    "axe-core": "^4.10.2",
+    "esbuild": "^0.28.2",
+    "jsdom": "^31.3.0",
     "tailwindcss": "^4.3.5",
     "vite": "^8.4.6",
     "vite-plugin-pwa": "^2.0.0"

@@ -1,0 +1,172 @@
+/*
+ * Loopsii Design System (v3) — Phase 0 token source of truth.
+ * Warm paper workspace, hairline notebook grid, one ink, six working
+ * accents. Raw CSS custom properties live here; Tailwind utility mappings
+ * are declared in src/index.css @theme. Governance: CLAUDE.md §3.
+ */
+:root {
+  /* Surfaces */
+  --paper: #F4F3EF;
+  --paper-alt: #E8E8E3;
+  --card: #FFFFFF;
+  --card-radius: 14px;
+  --card-padding: 26px;
+  --card-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+
+  /* Ink (never pure black) */
+  --ink: #1C1C1A;
+  --ink-soft: #6B6B66;
+  --ink-faint: #9E9E96;
+
+  /* Hairlines */
+  --hairline: #DBDAD2;
+  --hairline-frame: #D8D8D4;
+  --guide: #CCCCCC;
+
+  /* Working accents */
+  --lime: #C4F041;
+  --lime-wash: #E2F298;
+  --coral: #E8764F;
+  --coral-wash: #F6D0C7;
+  --sky: #BCE6FA;
+  --sky-soft: #D0E5F2;
+  --steel: #92BDD3;
+  --sage: #A3C2A0;
+  --sage-ink: #0F6E57; /* WCAG AA text-safe deep green */
+  --amber: #E4A657;
+  --periwinkle: #A6C3EF;
+  --periwinkle-pattern: #9BB8E8;
+  --alert: #FF6E6E;
+
+  /* Type stacks */
+  --font-stack-display: 'Schibsted Grotesk Variable', 'Noto Sans Devanagari', ui-sans-serif, system-ui, sans-serif;
+  --font-stack-body: 'Schibsted Grotesk Variable', 'Noto Sans Devanagari', ui-sans-serif, system-ui, sans-serif;
+  --font-stack-script: 'Caveat', 'Noto Sans Devanagari', cursive;
+  --font-stack-mono: 'Geist Mono', 'Noto Sans Devanagari', ui-monospace, 'SFMono-Regular', monospace;
+}
+
+/* ---- Notebook grid: 1px hairlines every 48px + 5px ink registration dots at intersections ---- */
+.bg-notebook-grid {
+  background-color: var(--paper);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpath d='M0 .5h48M.5 0v48' stroke='%23DBDAD2' stroke-width='1'/%3E%3Crect x='-2.5' y='-2.5' width='5' height='5' fill='%231C1C1A'/%3E%3C/svg%3E");
+  background-size: 48px 48px;
+  background-repeat: repeat;
+}
+
+/* ---- White paper card ---- */
+.card-paper {
+  background-color: var(--card);
+  border: 1px solid var(--hairline);
+  border-radius: var(--card-radius);
+  padding: var(--card-padding);
+  box-shadow: var(--card-shadow);
+}
+
+/* ---- Print marks: inset guide rule + corner crop ticks ---- */
+.card-print-marks {
+  position: relative;
+}
+.card-print-marks::before {
+  content: '';
+  position: absolute;
+  inset: 9px;
+  border: 1px solid var(--guide);
+  border-radius: 4px;
+  pointer-events: none;
+}
+.card-print-marks::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--ink), var(--ink)),
+    linear-gradient(var(--ink), var(--ink)),
+    linear-gradient(var(--ink), var(--ink)),
+    linear-gradient(var(--ink), var(--ink)),
+    linear-gradient(var(--ink), var(--ink)),
+    linear-gradient(var(--ink), var(--ink)),
+    linear-gradient(var(--ink), var(--ink)),
+    linear-gradient(var(--ink), var(--ink));
+  background-repeat: no-repeat;
+  background-size:
+    14px 2px, 2px 14px,
+    14px 2px, 2px 14px,
+    14px 2px, 2px 14px,
+    14px 2px, 2px 14px;
+  background-position:
+    left 4px top 4px, left 4px top 4px,
+    right 4px top 4px, right 4px top 4px,
+    left 4px bottom 4px, left 4px bottom 4px,
+    right 4px bottom 4px, right 4px bottom 4px;
+}
+
+/* ---- Handwritten accents: tilted Caveat eyebrows ---- */
+.script-eyebrow {
+  font-family: var(--font-stack-script);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--ink);
+  transform: rotate(-2deg);
+  display: inline-block;
+}
+.script-eyebrow--tilt-r { transform: rotate(2.5deg); }
+
+/* ---- Mono micro-labels ---- */
+.mono-micro {
+  font-family: var(--font-stack-mono);
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
+}
+
+/* ---- Periwinkle argyle micro-pattern (footer band) ---- */
+.bg-periwinkle-argyle {
+  background-color: var(--periwinkle);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Cpath d='M14 1L27 14L14 27L1 14Z' fill='none' stroke='%239BB8E8' stroke-width='1'/%3E%3C/svg%3E");
+  background-size: 28px 28px;
+  background-repeat: repeat;
+}
+
+/* ---- Pixel sprites stay crisp ---- */
+.pixelated {
+  image-rendering: pixelated;
+}
+
+/* ---- Ticker marquee (M11): hover pauses, reduced motion is static ---- */
+@keyframes rx-ticker {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.ticker-strip {
+  display: flex;
+  width: max-content;
+  animation: rx-ticker 36s linear infinite;
+}
+.ticker-viewport:hover .ticker-strip {
+  animation-play-state: paused;
+}
+
+/* ---- Devanagari rendering safety ---- */
+html[lang='hi'] body {
+  line-height: 1.65;
+}
+
+/* ---- Global reduced-motion respect ---- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .ticker-strip {
+    animation: none !important;
+  }
+}

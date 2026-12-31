@@ -10,7 +10,14 @@
     "ctaEligibility": "Check Eligibility",
     "ctaEligibilityShort": "Eligibility",
     "openMenu": "Open menu",
-    "closeMenu": "Close menu"
+    "closeMenu": "Close menu",
+    "links": {
+      "costs": "Costs",
+      "compare": "Compare",
+      "cities": "Cities",
+      "eligibility": "Eligibility",
+      "admissions": "Admissions"
+    }
   },
   "hero": {
     "title": "Study MBBS in Russia with clear 6-year cost planning",
@@ -47,9 +54,9 @@
   "budget": {
     "kicker": "Six-year cost calculator",
     "title": "India private vs. Russia government, in one clear table",
-    "intro": "University figures are [SAMPLE DATA]. The Indian private range is an [ESTIMATED BENCHMARK] you can adjust. Verify every figure on official pages before any payment.",
+    "intro": "University figures are indicative starting points you can adjust. Verify every figure on official pages before any payment.",
     "inputs": "Inputs",
-    "university": "University [SAMPLE DATA]",
+    "university": "University (indicative figures)",
     "housing": "Housing",
     "hostelUni": "University hostel ({{inr}}/yr INR)",
     "hostelCustom": "Custom housing budget (INR/yr)",
@@ -84,11 +91,11 @@
     "build": "Build the PDF",
     "name": "Student name (max 80 characters)",
     "namePlaceholder": "E.g. Aarav Sharma",
-    "university": "University [SAMPLE DATA]",
+    "university": "University (indicative figures)",
     "cta": "Download personalized fee estimate PDF",
     "generating": "Generating…",
     "building": "Building the PDF locally…",
-    "includes": "Includes {{inr}}/yr visa + flight allowance [SAMPLE DATA]",
+    "includes": "Includes {{inr}}/yr visa + flight allowance",
     "saved": "Saved {{file}}",
     "errorName": "Enter the student name first (letters, spaces, and common punctuation, up to 80 characters).",
     "errorPdf": "The PDF could not be generated in this browser. The quote link and table above still work."
@@ -137,7 +144,7 @@
   "readiness": {
     "kicker": "Intake readiness",
     "title": "Track your document readiness",
-    "intro": "Progress saves on this device only. Confirm current cycle dates on university and consulate pages before you act.",
+    "intro": "Six documents between you and a complete application. Ticks stay on this device only.",
     "counter": "{{done}} of {{total}} ready ({{percent}}%)"
   },
   "living": {
@@ -177,7 +184,7 @@
     "dossierHeating": "Central indoor heating",
     "dossierUniversities": "Partner universities listed ({{count}})",
     "dossierMess": "Indian mess & hostel summary",
-    "heatingShort": "Indoor heating keeps buildings and hostels at 20 to 24 °C all winter [SAMPLE DATA]."
+    "heatingShort": "Indoor heating keeps buildings and hostels at 20 to 24 °C all winter."
   },
   "media": {
     "kicker": "Campus, hostel & mess photos",
@@ -188,17 +195,28 @@
     "mess": "Indian Mess & Dining",
     "prev": "Previous slide",
     "next": "Next slide",
-    "loading": "Loading galleries…"
+    "loading": "Loading galleries…",
+    "alts": {
+      "campus-1": "Lecture block illustration",
+      "campus-2": "Anatomy lab illustration",
+      "campus-3": "Skills lab illustration",
+      "hostel-1": "Shared hostel room illustration",
+      "hostel-2": "Hostel study desk with heating illustration",
+      "hostel-3": "Hostel corridor illustration",
+      "mess-1": "Weekly thali illustration",
+      "mess-2": "Mess counter illustration",
+      "mess-3": "Mess dining hall illustration"
+    }
   },
   "compare": {
     "kicker": "Side-by-side comparison",
     "title": "India private vs. Russia government, up close",
-    "intro": "Drag the handle to compare the [ESTIMATED BENCHMARK] against the [SAMPLE DATA] reality on five fronts, row by row.",
+    "intro": "Drag the handle to compare the adjustable India benchmark against the Russia government reality on five fronts, row by row.",
     "dragPill": "Drag slider to compare",
     "indiaTitle": "India private medical college",
-    "indiaTag": "India private [ESTIMATED BENCHMARK]",
+    "indiaTag": "India private (benchmark)",
     "russiaTitle": "Russian government university",
-    "russiaTag": "Russia govt [SAMPLE DATA]",
+    "russiaTag": "Russia government (indicative)",
     "row_budget": "6-Year Total Budget",
     "row_capitation": "Capitation / Donation",
     "row_hostel": "Hostel & Indian Mess",
@@ -225,7 +243,21 @@
     "configuredNote": "Widget ID detected. The embed script itself is intentionally wired in a later update; this panel stays a placeholder until then."
   },
   "footer": {
-    "line": "RxKplorers · Sample data throughout · Verify current cycles before payments"
+    "ctaTitle": "Start your MBBS plan here",
+    "ctaSubline": "One guide, all your answers, one honest number",
+    "ctaButton": "Book a free counseling call",
+    "cardExplore": "Explore",
+    "cardTalk": "Talk & follow",
+    "cardLegal": "Legal",
+    "linkCosts": "Costs",
+    "linkCities": "Cities",
+    "linkGuide": "Parent guide",
+    "linkWhatsApp": "WhatsApp",
+    "linkYouTube": "YouTube",
+    "linkInstagram": "Instagram",
+    "ticker": "Verified weekly · shaped by families · ",
+    "footnotePre": "Verify every university and rule on",
+    "footnotePost": "."
   },
   "contact": {
     "kicker": "Contact & counseling",
@@ -398,5 +430,645 @@
     "openAria": "Open the counselor and WhatsApp dock",
     "closeAria": "Close the dock panel",
     "panelAria": "Counselor panel with WhatsApp handoff"
+  },
+  "s1": {
+    "prefix": "One plan for your ",
+    "suffix": "",
+    "words": {
+      "list": [
+        "budget",
+        "university",
+        "eligibility",
+        "visa",
+        "winter",
+        "future"
+      ]
+    },
+    "intro": "The all-in-one guide to MBBS in Russia. Like a planner who has been there, it keeps your budget, universities, documents and deadlines connected.",
+    "cta": "Calculate 6-year cost",
+    "tour": "Take the 30-second tour",
+    "cornerFees": "FEES",
+    "cornerFlights": "FLIGHTS",
+    "cornerWinter": "WINTER",
+    "cornerDegrees": "DEGREES",
+    "mosaicAria": "Geometric mosaic of the RxKplorers planning tiles",
+    "breatherAria": "RxKplorers mark",
+    "cityDelhi": "New Delhi",
+    "cityMoscow": "Moscow"
+  },
+  "s2": {
+    "eyebrow": "What is RxKplorers",
+    "statement": "RxKplorers helps Indian families plan MBBS in Russia with every number in the open. There is less guesswork and more time to make the right call.",
+    "side": "Every admission follows the same five steps. RxKplorers keeps them moving, so you always know what comes next.",
+    "orbitAria": "Eight planning topics orbiting the RxKplorers mark"
+  },
+  "s3": {
+    "left": "Too many things pulling you away",
+    "right": "from the plan that actually matters",
+    "pills": {
+      "list": [
+        "Is NEET enough?",
+        "₹80L+ capitation, really?",
+        "Which universities are NMC-listed?",
+        "Is the medium really English?",
+        "Hidden agent fees?",
+        "Will winter be survivable?",
+        "Which city is safest?",
+        "What's the real 6-year total?",
+        "Who do I even trust?"
+      ]
+    }
+  },
+  "s4": {
+    "title": "Your medical seat shouldn't cost this much.",
+    "tuition": "Tuition",
+    "tuitionRange": "₹40–60L",
+    "capitation": "Capitation / donation",
+    "capitationRange": "₹20–50L",
+    "hostel": "Hostel & mess",
+    "hostelRange": "₹10–15L",
+    "coaching": "Coaching & counselling",
+    "coachingRange": "₹2–5L",
+    "travel": "Travel & misc",
+    "travelRange": "₹2–4L",
+    "stat": "₹60L – ₹1.1Cr⁺",
+    "overSix": "over six years",
+    "feeHeads": "5+ FEE HEADS",
+    "convLeft": "One government university, one honest number.",
+    "convRight": "Every rupee, in the open.",
+    "rimTuition": "Tuition",
+    "rimCapitation": "Capitation",
+    "rimHostel": "Hostel",
+    "rimMess": "Mess",
+    "russiaName": "Russia, government university",
+    "russiaRange": "₹18L – ₹32L",
+    "russiaNote": "six years, everything on the table",
+    "limeTitle": "Start with real numbers, not agent promises",
+    "limeBody": "Every figure in the calculator is editable and labeled. Change anything, share the exact quote with your family.",
+    "limeCta": "Build my 6-year budget"
+  },
+  "s11": {
+    "lines": {
+      "list": [
+        "Planned.",
+        "In the open.",
+        "Verified by you.",
+        "Free for every family."
+      ]
+    },
+    "aria": "Manifesto"
+  },
+  "anchors": {
+    "costs": "Costs",
+    "compare": "Compare",
+    "cities": "Cities",
+    "eligibility": "Eligibility",
+    "admissions": "Admissions",
+    "note": "Interactive planning tools open here soon."
+  },
+  "s5": {
+    "eyebrow": "The planner toolkit",
+    "title": "Six tools, zero guesswork",
+    "counterAria": "Showing tool {{n}} of 6",
+    "prev": "Previous tool",
+    "next": "Next tool",
+    "indicatorAria": "Go to tool {{n}}",
+    "stackAria": "Planner toolkit slides",
+    "slides": {
+      "list": [
+        {
+          "title": "Know your six-year total",
+          "body": "Enter your PCB score, NEET score and budget once — the calculator builds the whole six-year rupee picture for one government university.",
+          "cta": "Open the calculator"
+        },
+        {
+          "title": "See India vs Russia side by side",
+          "body": "Put the private-India quote and the Russia government number next to each other, then drag the slider until both sides make sense.",
+          "cta": "Open the comparison"
+        },
+        {
+          "title": "Check eligibility in four fields",
+          "body": "Four fields stand between you and a realistic shortlist. Fill them in and see the baseline verdict instantly.",
+          "cta": "Check eligibility"
+        },
+        {
+          "title": "Five cities, in plain sight",
+          "body": "Winter temperatures, flight times, hostels and Indian mess options for all five cities, mapped in the open.",
+          "cta": "See the cities"
+        },
+        {
+          "title": "Catch the traps before they catch you",
+          "body": "Guaranteed-seat promises, bundled receipts, hostel hikes — the audit lists each trap and how to verify your way around it.",
+          "cta": "Run the trap audit"
+        },
+        {
+          "title": "Never lose a document again",
+          "body": "The readiness checklist keeps every document, deadline and apostille on one local list that stays on your device.",
+          "cta": "Open the checklist"
+        }
+      ]
+    },
+    "mock": {
+      "totalLabel": "SIX-YEAR TOTAL",
+      "rubRate": "1 RUB = ₹1.05",
+      "compareA": "India private",
+      "compareB": "Russia government",
+      "eligible": "Eligible baseline",
+      "fields": {
+        "list": [
+          "PCB %",
+          "NEET status",
+          "Passport",
+          "Budget"
+        ]
+      },
+      "fieldValues": {
+        "list": [
+          "88%",
+          "Qualified",
+          "Ready",
+          "₹30L"
+        ]
+      },
+      "corridorFrom": "New Delhi",
+      "temp": "−6°C",
+      "flight": "6.5h",
+      "trap1": "NEET check",
+      "trap2": "Written fee sheet",
+      "docsProgress": "3 of 6 ready",
+      "savedLocally": "Saved on this device"
+    }
+  },
+  "s6": {
+    "eyebrow": "What's included",
+    "title": "Everything you need, at every stage.",
+    "railAria": "Planner stages",
+    "stages": {
+      "list": [
+        {
+          "name": "Eligibility",
+          "tagline": "Qualify on paper first"
+        },
+        {
+          "name": "Selection",
+          "tagline": "Choose with real numbers"
+        },
+        {
+          "name": "Paperwork",
+          "tagline": "Visa, apostille, tests"
+        },
+        {
+          "name": "Arrival",
+          "tagline": "Land warm and ready"
+        }
+      ]
+    },
+    "tiles": {
+      "list": [
+        "NEET & PCB baseline",
+        "NMC-listed shortlists",
+        "Trap & scam audit",
+        "6-year budget sheet",
+        "5 city dossiers",
+        "University comparison",
+        "Invitation letter",
+        "Visa & apostille",
+        "Medical/HIV tests",
+        "Winter clothing kit",
+        "Hostel & Indian mess",
+        "Readiness checklist & PDF guide"
+      ]
+    }
+  },
+  "s7": {
+    "eyebrow": "The roadmap",
+    "title": "No fake promises. Just the actual plan.",
+    "planTag": "PLAN",
+    "statusLive": "Live",
+    "statusNext": "Up next",
+    "cards": {
+      "list": [
+        [
+          "Eligibility checks",
+          "6-year cost calculator",
+          "India-vs-Russia compare"
+        ],
+        [
+          "Five city dossiers",
+          "Scam & trap detector",
+          "Readiness checklist"
+        ],
+        [
+          "Campus, hostel & mess gallery",
+          "Student vlog reels",
+          "Verified reviews"
+        ],
+        [
+          "Counseling calendar",
+          "Document portal sign-in",
+          "Full Hindi review"
+        ]
+      ]
+    }
+  },
+  "s9": {
+    "title": "One decision. Everything laid out.",
+    "monoLabel": "RUSSIA, SIX YEARS",
+    "caption": "Government universities · Indicative range",
+    "includedTitle": "What's included",
+    "items": {
+      "list": [
+        "NMC-aligned government universities only",
+        "Full 6-year English-medium programmes",
+        "University hostel + Indian mess options",
+        "Every number editable and sourced",
+        "Free parent guide PDF"
+      ]
+    },
+    "cta": "Download the 2026 Parent Guide",
+    "subline": "≈ ₹20,685/month living run-rate (indicative estimate)"
+  },
+  "s10": {
+    "eyebrow": "FAQ",
+    "title": "Good questions, straight answers.",
+    "items": {
+      "list": [
+        {
+          "q": "Do I need NEET for Russia?",
+          "a": "Yes. NEET qualification is required for Indian students who want to practise in India after an MBBS abroad. You can apply with your NEET scorecard even at lower percentiles; the eligibility tool shows the baseline honestly."
+        },
+        {
+          "q": "Is it really English medium?",
+          "a": "The universities we list run full six-year English-medium programmes. Russian language classes are added for hospital rounds and daily life — we state that plainly instead of hiding it."
+        },
+        {
+          "q": "What does it really cost?",
+          "a": "Government universities in Russia typically land between ₹18L and ₹32L for all six years, including tuition, hostel and mess. The calculator lets you change every number and see the total for yourself."
+        },
+        {
+          "q": "How cold is winter, really?",
+          "a": "Most of our five cities sit between −6°C and −12°C in January. The city dossiers show real monthly averages, heating setups and what students actually wear."
+        },
+        {
+          "q": "Are these universities NMC-recognised?",
+          "a": "We only list government universities that appear in the NMC list. Always double-check the current listing on nmc.org.in before you pay anything — the readiness checklist walks you through it."
+        },
+        {
+          "q": "Can I practise in India after graduating?",
+          "a": "Yes — after your MBBS you clear the FMGE/NExT examination conducted by the NMC. Our readiness checklist tracks the exact documents and eligibility steps for that path."
+        },
+        {
+          "q": "What documents do I need?",
+          "a": "Passport, NEET scorecard, 10th and 12th marksheets, invitation letter, apostille, visa and medical tests. The readiness checklist keeps all six stages in one place on your device."
+        },
+        {
+          "q": "How does RxKplorers make money?",
+          "a": "Honestly: right now it doesn't. RxKplorers is an independent guide and the planning tools are free — no agent commissions, no capitation cuts, and no university pays for placement here."
+        }
+      ]
+    }
+  },
+  "islands": {
+    "costs": {
+      "eyebrow": "Plan the money",
+      "title": "Your six-year rupee plan, editable end to end",
+      "intro": "Pick a government university, adjust housing, food and travel, and watch every number respond. Nothing here is fixed.",
+      "inputsTitle": "Inputs",
+      "fxChip": "1 RUB = ₹{{rate}}",
+      "fxCached": "cached rate",
+      "estimateReady": "Your estimate is ready",
+      "totalLabel": "Six-year total",
+      "itemTuition": "Tuition",
+      "itemHousing": "Housing",
+      "itemFood": "Food",
+      "itemTravel": "Visa + flights",
+      "chartTitle": "Year by year",
+      "chartNote": "Y1 carries a one-time arrival, documentation and setup cost. Y2–Y6 repeat tuition and living only.",
+      "oneTime": "One-time arrival & setup",
+      "recurring": "Tuition + living",
+      "benchmarkBand": "India private annual benchmark",
+      "benchmarkLow": "Benchmark low (₹/yr)",
+      "benchmarkHigh": "Benchmark high (₹/yr)",
+      "copyLink": "Copy quote link",
+      "copied": "Quote link copied",
+      "copyBlocked": "Copy blocked — select and copy the link below",
+      "waShare": "Share with parents on WhatsApp",
+      "quoteLabel": "Quote link",
+      "footnote": "Indicative estimate for planning. Confirm the final university invoice before any payment.",
+      "pdfHeading": "Personalised fee estimate"
+    },
+    "compare": {
+      "eyebrow": "India vs Russia",
+      "title": "The honest comparison, side by side",
+      "indiaPanel": "India, private college",
+      "russiaPanel": "Russia, government university",
+      "handleAria": "Comparison slider — move left or right with arrow keys",
+      "footnote": "India figures are an adjustable benchmark; verify every Russia figure on the university invoice.",
+      "rows": {
+        "row_budget": {
+          "india": "₹75L – ₹1.2Cr+",
+          "russia": "₹18L – ₹32L"
+        },
+        "row_capitation": {
+          "india": "High / management quota",
+          "russia": "Zero donation, NEET merit"
+        },
+        "row_hostel": {
+          "india": "Extra / variable",
+          "russia": "University hostel + Indian mess"
+        },
+        "row_licensing": {
+          "india": "NEET + state cutoffs",
+          "russia": "NEET + NMC FMGL 2021 compliant"
+        },
+        "row_medium": {
+          "india": "Varies",
+          "russia": "Full 6-year English"
+        }
+      }
+    },
+    "cities": {
+      "eyebrow": "Five cities",
+      "title": "Pick a city, see the whole picture",
+      "intro": "One corridor, five destinations. Flight time, winter, monthly run-rate — all in the open.",
+      "mapAria": "Corridor map: New Delhi to five Russian cities",
+      "pickCity": "Choose a city",
+      "pinLabel": "{{city}} — show city details",
+      "delhiLabel": "New Delhi — departure",
+      "flights": {
+        "moscow": "≈6.5h direct",
+        "kazan": "9–11h · 1 stop",
+        "volgograd": "9–12h · 1 stop",
+        "stp": "8–10h · 1 stop",
+        "yoshkar": "via Kazan/Moscow + train"
+      },
+      "tempTag": "{{temp}} avg winter",
+      "dossierFlight": "Flight from New Delhi",
+      "dossierWinter": "Average winter",
+      "dossierHeating": "Indoor heating holds buildings at 20–24°C all winter",
+      "dossierTuition": "Tuition / year",
+      "dossierHostel": "Hostel / year",
+      "dossierMess": "Indian mess",
+      "liveTemp": "Live temperature",
+      "tempFallback": "winter average",
+      "monthlyTitle": "Monthly run-rate",
+      "monthlyIntro": "A realistic student month, excluding tuition.",
+      "presetHousing": "Housing",
+      "presetMess": "Indian mess",
+      "presetTransit": "Transit",
+      "presetSim": "SIM & data",
+      "presetLaundry": "Laundry",
+      "monthlyTotal": "{{rub}} RUB / month",
+      "monthlyInr": "≈ {{inr}} / month",
+      "yearlyRate": "≈ {{inr}} / year run-rate",
+      "winterTitle": "Winter layering guide",
+      "winterIntro": "What students actually wear at each stop.",
+      "useCityTemp": "Use {{city}} temperature now",
+      "currentStop": "Currently {{temp}}",
+      "layer0": "Base layer + light jacket",
+      "layer5": "Thermal base, fleece, windproof jacket",
+      "layer15": "Thermals + down jacket + insulated boots",
+      "layer25": "Full winter kit: heavy down, double base layers, insulated boots, balaclava",
+      "univCount": "{{count}} listed university here"
+    },
+    "eligibility": {
+      "eyebrow": "Am I eligible?",
+      "title": "The NMC baseline, checked in four fields",
+      "intro": "PCB aggregate, NEET status, passport readiness and budget comfort. Honest verdict, no cheerleading.",
+      "checkTitle": "Eligibility checker",
+      "chipPass": "NMC baseline met",
+      "chipPending": "Baseline pending",
+      "pcbRule": "50% PCB aggregate (40% for reserved categories) + NEET qualification",
+      "verifyLine": "Always verify the current rules on nmc.org.in",
+      "univNote": "Government universities in your budget",
+      "univEmpty": "No listed university fits that budget yet",
+      "confettiMsg": "Baseline met — start the checklist",
+      "trapsTitle": "Six traps, and how to walk around each one",
+      "trapsIntro": "Every claim below shows up in real agent conversations. Open a row, read the check list.",
+      "trapCheckLabel": "What to check",
+      "roadmapTitle": "The five-step path",
+      "stepDocs": "Documents",
+      "readinessTitle": "Readiness checklist",
+      "readinessIntro": "Six documents between you and a complete application. Ticks stay on this device only.",
+      "ringLabel": "{{percent}} percent ready"
+    },
+    "traps": {
+      "list": [
+        {
+          "title": "Guaranteed seat without NEET",
+          "checks": [
+            "No seat anywhere in India or Russia is 'guaranteed' without NEET",
+            "Ask for the admission letter before any payment",
+            "Walk away from 'management quota' shortcuts abroad"
+          ]
+        },
+        {
+          "title": "Fake bilingual or 3+3 medium promises",
+          "checks": [
+            "Ask which years are taught in English, in writing",
+            "Ask for the exact syllabus and exam language",
+            "Confirm the full 6-year English track with the university"
+          ]
+        },
+        {
+          "title": "Fake full-government-scholarship claims",
+          "checks": [
+            "Scholarships are limited, competitive and announced officially",
+            "Ask for the scholarship notification reference",
+            "Never pay an agent a 'scholarship processing fee'"
+          ]
+        },
+        {
+          "title": "Hidden tuition and hostel multipliers",
+          "checks": [
+            "Demand the year-by-year tuition sheet in writing",
+            "Ask what triggers hostel fee revisions",
+            "Compare the written total against this site's calculator"
+          ]
+        },
+        {
+          "title": "Unverified NMC recognition statements",
+          "checks": [
+            "Check the university on nmc.org.in yourself",
+            "Screenshot the listing for your records",
+            "Re-verify before every payment milestone"
+          ]
+        },
+        {
+          "title": "Agent charges bundled into fee receipts",
+          "checks": [
+            "Pay the university directly where possible",
+            "Ask for a fee receipt that itemises every head",
+            "Refuse cash payments with no receipt"
+          ]
+        }
+      ]
+    },
+    "roadmap": {
+      "list": [
+        {
+          "title": "NEET qualification",
+          "docs": [
+            "NEET-UG scorecard",
+            "12th marksheet with PCB"
+          ]
+        },
+        {
+          "title": "University selection",
+          "docs": [
+            "NMC listing check",
+            "Fee sheet in writing",
+            "Budget plan"
+          ]
+        },
+        {
+          "title": "Invitation letter",
+          "docs": [
+            "Admission letter",
+            "Invitation letter"
+          ]
+        },
+        {
+          "title": "Visa & apostille",
+          "docs": [
+            "Apostilled marksheets",
+            "Medical/HIV tests",
+            "Visa application"
+          ]
+        },
+        {
+          "title": "Pre-departure & arrival",
+          "docs": [
+            "Original certificates",
+            "Visa + invitation",
+            "Winter clothing kit"
+          ]
+        }
+      ]
+    },
+    "checklist": {
+      "of": "{{done}} of {{total}} ready ({{percent}}%)",
+      "items": [
+        {
+          "label": "Valid Passport",
+          "guidance": "Validity should cover the full course period; renew early if short."
+        },
+        {
+          "label": "10th/12th Marksheets & PCB %",
+          "guidance": "Originals plus two printed sets. NMC baseline: 50% PCB, 40% reserved."
+        },
+        {
+          "label": "NEET Status",
+          "guidance": "NEET-UG qualification is the NMC baseline for practising in India."
+        },
+        {
+          "label": "MEA apostille prep",
+          "guidance": "State-level attestation first, then the MEA apostille chain. Keep two sets."
+        },
+        {
+          "label": "Medical/HIV test prep",
+          "guidance": "Book the tests named in the visa checklist; carry reports in English."
+        },
+        {
+          "label": "6-Year Budget Plan",
+          "guidance": "Your saved calculator quote is the plan — share it with the family."
+        }
+      ]
+    },
+    "campus": {
+      "eyebrow": "Campus life",
+      "title": "Look around before you decide",
+      "tabGallery": "Campus & hostel gallery",
+      "tabVlogs": "Student vlogs",
+      "galleryCaption": "Illustrative campus previews — real student photos and video replace them as they arrive.",
+      "vlogsCaption": "Reels stay local and validated; nothing autoplays and nothing tracks you.",
+      "galleryTab": "Gallery",
+      "vlogPick": "Choose a reel",
+      "reelPending": "Real student reels land here — locally validated, nothing autoplays."
+    },
+    "admissions": {
+      "eyebrow": "Admissions desk",
+      "title": "Talk to a human, keep every document",
+      "guideTitle": "2026 Parent Guide",
+      "guideBtn": "Download the Parent Guide",
+      "guideDone": "Parent guide downloaded",
+      "guideNote": "Opens as a PDF on your device — no email required.",
+      "formHeading": "Counselling request",
+      "waCard": "Or continue on WhatsApp",
+      "calTitle": "Fixed-slot counselling",
+      "calIntro": "Book a call slot that suits your family.",
+      "calDormant": "Booking link activates when counselling slots open.",
+      "qrTitle": "Scan on parent's phone",
+      "qrIntro": "This QR carries your exact quote — settings included.",
+      "uploadHeading": "Document evaluation",
+      "portalHeading": "Student portal",
+      "portalDormant": "The portal activates when the clerk key is configured. Your checklist below stays on this device.",
+      "waHandoffNote": "Opens WhatsApp with your details pre-filled — nothing is sent until you press send."
+    },
+    "tour": {
+      "next": "Next",
+      "prev": "Back",
+      "done": "Done",
+      "steps": [
+        {
+          "title": "The calculator",
+          "body": "Every rupee of the six-year plan is editable and sourced."
+        },
+        {
+          "title": "The comparison",
+          "body": "Drag the handle — India private vs Russia government, five fronts."
+        },
+        {
+          "title": "The cities",
+          "body": "Five destinations with winters, flights and monthly run-rates."
+        },
+        {
+          "title": "Eligibility & traps",
+          "body": "Check the NMC baseline, then learn the six traps before agents call."
+        }
+      ]
+    }
+  },
+  "palette": {
+    "title": "Search universities and jump to tools",
+    "description": "Fuzzy search over the government university list, the FAQ, the six traps, and quick links to every tool.",
+    "placeholder": "Type a city, university or question — e.g. Yoshkar-Ola",
+    "empty": "No university, guide or tool matches that wording.",
+    "universities": "Universities",
+    "guides": "Guides & traps",
+    "actions": {
+      "nmc": {
+        "label": "NMC eligibility check",
+        "hint": "Section 07"
+      },
+      "budget": {
+        "label": "6-year budget calculator",
+        "hint": "Section 02"
+      },
+      "map": {
+        "label": "Cities, flights and live weather",
+        "hint": "Section 05"
+      },
+      "compare": {
+        "label": "India vs Russia comparison",
+        "hint": "Section 03"
+      },
+      "checklist": {
+        "label": "Parent checklist PDF download",
+        "hint": "assets/docs/checklist-2026.pdf"
+      },
+      "campus": {
+        "label": "Campus gallery and student vlogs",
+        "hint": "Section 09"
+      },
+      "admissions": {
+        "label": "Counselling form and parent guide",
+        "hint": "Section 10"
+      },
+      "safety": {
+        "label": "Scam and trap detector",
+        "hint": "Section 07"
+      }
+    }
   }
 }

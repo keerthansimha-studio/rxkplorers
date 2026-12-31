@@ -19,7 +19,7 @@ export const TabsTrigger = forwardRef(function TabsTrigger({ className, ...props
     <TabsPrimitive.Trigger
       ref={ref}
       className={cn(
-        'min-h-[44px] border-b-2 border-transparent px-4 py-2 font-mono text-sm font-medium text-ink transition-colors hover:text-black data-[state=active]:border-yellow data-[state=active]:bg-cream data-[state=active]:text-black focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-black',
+        'min-h-[44px] border-b-2 border-transparent px-4 py-2 font-mono text-sm font-medium text-ink transition-colors hover:text-black data-[state=active]:border-yellow data-[state=active]:bg-cream data-[state=active]:text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black',
         className
       )}
       {...props}

@@ -1,32 +1,66 @@
+/* Self-hosted fonts (zero external font requests, font-display: swap) */
+@import '@fontsource-variable/schibsted-grotesk';
+@import '@fontsource/caveat/400.css';
+@import '@fontsource/caveat/700.css';
+@import '@fontsource/geist-mono/400.css';
+@import '@fontsource/geist-mono/500.css';
+@import '@fontsource/geist-mono/600.css';
+@import '@fontsource/noto-sans-devanagari/400.css';
+@import '@fontsource/noto-sans-devanagari/500.css';
+@import '@fontsource/noto-sans-devanagari/600.css';
+
 @import "tailwindcss";
+@import './styles/tokens.css';
+@import './styles/patterns.css';
 
 /*
- * RxKplorers "Midnight Aviation & Warm Paper" tokens (U6 makeover, locked).
- * Dark hero canvas transitions into warm daylight paper surfaces. One warm
- * saffron accent (#F59E0B) fills buttons paired only with deep night ink
- * (#0B111E); on light backgrounds accent text uses darkened #B45309 (>= 4.5:1).
- * Semantic teal/crimson appear only in charts, status, and verification.
+ * RxKplorers v3 — Loopsii Design System tokens (Tailwind utility mappings).
+ * Source of truth for the raw values: src/styles/tokens.css.
+ * Legacy component-token aliases map preserved V2 chrome onto the new
+ * palette so unmounted-but-preserved files keep compiling sensibly.
  */
 @theme {
-  --color-white: #FFFFFF;
-  --color-paper: #FAF8F4;
-  --color-cream: #F1EDE4;
-  --color-night: #0B111E;
-  --color-night-2: #131C2E;
-  --color-black: #111827;
-  --color-ink: #4B5563;
-  --color-muted: #6B7280;
-  --color-editorial: #E5E0D5;
-  --color-yellow: #F59E0B;
-  --color-accent-deep: #B45309;
-  --color-teal: #0F766E;
-  --color-crimson: #B91C1C;
-  --color-herotext: #F8FAFC;
-  --color-herotext-2: #CBD5E1;
+  --color-paper: #F4F3EF;
+  --color-paper-alt: #E8E8E3;
+  --color-card: #FFFFFF;
+  --color-ink: #1C1C1A;
+  --color-ink-soft: #6B6B66;
+  --color-ink-faint: #9E9E96;
+  --color-hairline: #DBDAD2;
+  --color-hairline-frame: #D8D8D4;
 
-  --font-display: "Syne", ui-sans-serif, system-ui, sans-serif;
-  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --color-lime: #C4F041;
+  --color-lime-wash: #E2F298;
+  --color-coral: #E8764F;
+  --color-coral-wash: #F6D0C7;
+  --color-sky: #BCE6FA;
+  --color-sky-soft: #D0E5F2;
+  --color-steel: #92BDD3;
+  --color-sage: #A3C2A0;
+  --color-sage-ink: #0F6E57;
+  --color-amber: #E4A657;
+  --color-periwinkle: #A6C3EF;
+  --color-periwinkle-pattern: #9BB8E8;
+  --color-alert: #FF6E6E;
+
+  --font-display: 'Schibsted Grotesk Variable', 'Noto Sans Devanagari', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Schibsted Grotesk Variable', 'Noto Sans Devanagari', ui-sans-serif, system-ui, sans-serif;
+  --font-script: 'Caveat', 'Noto Sans Devanagari', cursive;
+  --font-mono: 'Geist Mono', 'Noto Sans Devanagari', ui-monospace, monospace;
+
+  /* Legacy aliases for preserved (currently unmounted) V2 components */
+  --color-white: #FFFFFF;
+  --color-black: #1C1C1A;
+  --color-cream: #E8E8E3;
+  --color-editorial: #DBDAD2;
+  --color-night: #1C1C1A;
+  --color-night-2: #2A2A26;
+  --color-herotext: #FFFFFF;
+  --color-herotext-2: #D8D8D4;
+  --color-muted: #73736E;
+  --color-yellow: #E8764F;
+  --color-teal: #0F6E57;
+  --color-crimson: #B3261E;
 }
 
 @layer base {
@@ -35,11 +69,18 @@
   }
 
   body {
-    @apply bg-paper text-black font-body font-normal antialiased;
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-stack-body);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
   }
 
   /* Figures, clocks and fees: tabular numerals so number columns align. */
   .font-mono {
+    font-family: var(--font-stack-mono);
     font-variant-numeric: tabular-nums;
   }
 }

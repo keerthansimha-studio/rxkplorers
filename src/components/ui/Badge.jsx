@@ -8,7 +8,7 @@ export const badgeVariants = cva(
     variants: {
       variant: {
         default: 'rounded-lg bg-yellow text-night',
-        ink: 'rounded-lg border border-white/15 bg-white/10 text-herotext-2',
+        ink: 'rounded-lg border border-hairline bg-white text-ink',
         outline: 'rounded-lg border-editorial bg-white text-black',
         muted: 'rounded-lg border-editorial bg-cream text-ink'
       }
