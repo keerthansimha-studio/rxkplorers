@@ -32,7 +32,7 @@ export default function HandoffFab() {
             rel="noopener noreferrer"
             aria-label={t('fab.whatsappAria')}
             data-testid="wa-fab"
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-yellow px-4 font-body text-sm font-medium text-night transition-colors duration-150 hover:bg-[#d97706] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-deep"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-yellow px-4 font-body text-sm font-medium text-night transition-colors duration-150 hover:bg-[#d97706] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1C1C1A]"
           >
             <MessageCircle size={18} strokeWidth={1.5} className="h-4 w-4" aria-hidden="true" />
             {t('fab.whatsapp')}

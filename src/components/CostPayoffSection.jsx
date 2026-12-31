@@ -105,15 +105,15 @@ export default function CostPayoffSection() {
             ))}
           </div>
 
-          <ArrowRight size={22} strokeWidth={1.5} className="hidden shrink-0 text-ink lg:block" aria-hidden="true" />
-          <ArrowDown size={22} strokeWidth={1.5} className="shrink-0 text-ink lg:hidden" aria-hidden="true" />
+          <ArrowRight size={20} strokeWidth={1.5} className="hidden shrink-0 text-ink lg:block" aria-hidden="true" />
+          <ArrowDown size={20} strokeWidth={1.5} className="shrink-0 text-ink lg:hidden" aria-hidden="true" />
 
           <span className="grid h-[120px] w-[120px] shrink-0 place-items-center rounded-[28px] bg-lime shadow-[0_8px_24px_rgba(0,0,0,0.08)]" data-testid="lime-mark">
             <LoopMark className="h-14 w-14" />
           </span>
 
-          <ArrowRight size={22} strokeWidth={1.5} className="hidden shrink-0 text-ink lg:block" aria-hidden="true" />
-          <ArrowDown size={22} strokeWidth={1.5} className="shrink-0 text-ink lg:hidden" aria-hidden="true" />
+          <ArrowRight size={20} strokeWidth={1.5} className="hidden shrink-0 text-ink lg:block" aria-hidden="true" />
+          <ArrowDown size={20} strokeWidth={1.5} className="shrink-0 text-ink lg:hidden" aria-hidden="true" />
 
           <div className="card-paper max-w-xs text-center" data-testid="russia-card">
             <p className="font-display text-[17px] font-medium text-ink">{t('s4.russiaName', '')}</p>

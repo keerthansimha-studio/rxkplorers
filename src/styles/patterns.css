@@ -150,3 +150,38 @@
 .driver-popover.loopsii-tour .driver-popover-arrow {
   display: none !important;
 }
+
+/* ---- Phase 4 tactile press: buttons compress slightly while held. `transform`
+   is independent of Tailwind v4's translate/scale properties, so this composes
+   with utility transforms (map pins, M4 cards) without overriding them.
+   Instant by design; the global reduced-motion switch in tokens.css disables it. ---- */
+@media (prefers-reduced-motion: no-preference) {
+  button:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+}
+
+/* ---- Phase 4: the compare slider renders two focusable handle elements
+   (our slider-role wrapper + the library's internal handle root). Both get
+   the standard ink keyboard ring so either tab stop reads identically. ---- */
+[data-testid="compare-frame"] [tabindex]:focus-visible {
+  outline: 2px solid #1C1C1A;
+  outline-offset: 2px;
+}
+
+/* ---- Phase 4: the Recharts surface is keyboard-reachable (library adds
+   tabindex); give it the standard ink ring instead of the UA default. ---- */
+[data-testid="calc-chart-card"] svg:focus-visible {
+  outline: 2px solid #1C1C1A;
+  outline-offset: 2px;
+}
+
+/* ---- Phase 4: standard ink keyboard ring on every form control. The
+   islands render dozens of bare inputs/selects/textareas; a single
+   unlayered rule keeps them identical (2px solid ink, offset 2px). ---- */
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #1C1C1A;
+  outline-offset: 2px;
+}

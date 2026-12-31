@@ -130,7 +130,7 @@ export default function BentoStagesSection() {
                       className={`flex min-h-[112px] flex-col justify-between gap-4 rounded-[16px] p-4 ${TILE_ACCENTS[index % TILE_ACCENTS.length]}`}
                     >
                       <span className="grid h-10 w-10 place-items-center rounded-[12px] bg-white/55 text-ink">
-                        <Icon size={20} strokeWidth={1.75} aria-hidden="true" />
+                        <Icon size={20} strokeWidth={1.5} aria-hidden="true" />
                       </span>
                       <span className="text-[14px] font-medium leading-snug text-ink">{title}</span>
                     </div>

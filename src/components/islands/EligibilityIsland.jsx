@@ -64,7 +64,7 @@ function TrapRow({ trap, index, open, onToggle, t }) {
             aria-hidden="true"
             className={`grid h-8 w-8 shrink-0 place-items-center rounded-full border border-hairline bg-white transition-transform duration-200 ${open ? 'rotate-180 border-ink' : ''}`}
           >
-            <ChevronDown size={15} strokeWidth={1.5} className="text-ink" />
+            <ChevronDown size={16} strokeWidth={1.5} className="text-ink" />
           </span>
         </button>
       </h4>
@@ -244,7 +244,7 @@ export default function EligibilityIsland() {
                   className="mt-2 inline-flex min-h-[44px] items-center gap-1.5 text-[14px] font-medium text-ink underline decoration-[rgba(28,28,26,0.35)] underline-offset-4 transition-colors duration-150 hover:decoration-[#1C1C1A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1C1C1A]"
                 >
                   {t('islands.eligibility.verifyLine', '')}
-                  <ExternalLink size={15} strokeWidth={1.5} aria-hidden="true" />
+                  <ExternalLink size={16} strokeWidth={1.5} aria-hidden="true" />
                 </a>
                 {result.budgetValue > 0 && (
                   <p className="mt-3 text-[13px] leading-relaxed text-ink" data-testid="eligibility-universities">

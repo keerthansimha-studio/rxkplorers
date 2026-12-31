@@ -52,7 +52,7 @@ export default function PainPillsSection() {
             {pillList.map((pill, i) => (
               <span
                 key={pill}
-                className="pill-pop inline-flex items-center rounded-full bg-white px-[22px] py-3 text-[16px] font-medium leading-tight text-ink"
+                className="pill-pop inline-flex items-center rounded-full bg-white px-6 py-3 text-[16px] font-medium leading-tight text-ink"
                 style={{ '--pill-index': i }}
               >
                 {pill}

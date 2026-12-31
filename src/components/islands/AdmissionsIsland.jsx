@@ -278,7 +278,7 @@ export default function AdmissionsIsland() {
               <p className="mt-2 text-[15px] text-ink-soft">{t('islands.admissions.qrIntro', '')}</p>
               <div className="mt-4 grid place-items-center rounded-[12px] bg-white p-4">
                 {quoteUrl ? (
-                  <Suspense fallback={<div className="h-[168px] w-[168px]" />}>
+                  <Suspense fallback={<div className="h-[168px] w-[168px] rounded-[12px] bg-paper-alt" />}>
                     <QrCodeSvg value={quoteUrl} size={168} level="M" role="img" aria-label={t('islands.admissions.qrTitle', '')} data-testid="quote-qr" />
                   </Suspense>
                 ) : (
@@ -303,7 +303,7 @@ export default function AdmissionsIsland() {
               />
               {t('upload.consent', '')}
             </label>
-            <Suspense fallback={<p className="mt-3 font-mono text-[12px] text-ink-soft">{t('upload.loading', 'Loading…')}</p>}>
+            <Suspense fallback={<div className="mt-3 grid min-h-[140px] w-full place-items-center rounded-[12px] border border-dashed border-hairline bg-paper-alt" data-testid="upload-skeleton" />}>
               <DropzoneBox
                 consent={uploadConsent}
                 uploadState={uploadState}
@@ -328,7 +328,7 @@ export default function AdmissionsIsland() {
           <div className="card-paper rounded-[16px] border border-hairline p-6 sm:p-8" data-testid="portal-card">
             <p className="mono-micro">{t('islands.admissions.portalHeading', '')}</p>
             {ENV.CLERK_PUBLISHABLE_KEY ? (
-              <Suspense fallback={<p className="mt-3 font-mono text-[12px] text-ink-soft">{t('portal.loading', 'Loading…')}</p>}>
+              <Suspense fallback={<div className="mt-3 min-h-[112px] w-full rounded-[12px] bg-paper-alt" data-testid="portal-skeleton" />}>
                 <PortalAuth publishableKey={ENV.CLERK_PUBLISHABLE_KEY} />
               </Suspense>
             ) : (

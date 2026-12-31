@@ -379,7 +379,7 @@ export default function CostCalculatorIsland() {
                   value={quoteUrl}
                   aria-label={t('islands.costs.quoteLabel', '')}
                   data-testid="quote-url"
-                  className="mt-1 w-full rounded-[12px] border border-hairline bg-paper-alt px-3 py-2 font-mono text-[12px] text-ink"
+                  className="mt-1 w-full rounded-[12px] border border-hairline bg-paper-alt px-3 py-2 font-mono text-[12px] text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1C1C1A]"
                 />
               </div>
 

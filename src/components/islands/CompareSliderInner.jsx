@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { ReactCompareSlider, ReactCompareSliderHandle } from 'react-compare-slider';
 import { useTranslation } from 'react-i18next';
 
@@ -34,6 +34,23 @@ function Side({ variant, title, tag, rows }) {
 export default function CompareSliderInner({ rows }) {
   const { t } = useTranslation();
   const [position, setPosition] = useState(50);
+  const rootRef = useRef(null);
+
+  // The library renders its own focusable handle root alongside our
+  // slider-role wrapper. One accessible control is the contract: park the
+  // library's internal root out of the tab order on mount.
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return undefined;
+    const timer = window.setTimeout(() => {
+      for (const el of root.querySelectorAll('[tabindex="0"]')) {
+        if (!el.hasAttribute('data-testid') && !el.closest('[data-testid="compare-handle"]')) {
+          el.setAttribute('tabindex', '-1');
+        }
+      }
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   const onKeyDown = useCallback((event) => {
     if (event.key === 'ArrowLeft') {
@@ -59,7 +76,7 @@ export default function CompareSliderInner({ rows }) {
   }));
 
   return (
-    <div className="relative">
+    <div className="relative" ref={rootRef}>
       <div
         role="slider"
         tabIndex={0}
@@ -69,7 +86,7 @@ export default function CompareSliderInner({ rows }) {
         aria-valuenow={position}
         onKeyDown={onKeyDown}
         data-testid="compare-handle"
-        className="absolute left-1/2 top-1/2 z-20 hidden -translate-x-1/2 -translate-y-1/2 sm:block"
+        className="absolute left-1/2 top-1/2 z-20 hidden -translate-x-1/2 -translate-y-1/2 rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1C1C1A] sm:block"
       >
         <span className="inline-grid h-12 w-14 place-items-center rounded-full bg-ink text-[#F4F3EF] shadow-[0_4px_14px_rgba(28,28,26,0.3)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1C1C1A]">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5" aria-hidden="true">

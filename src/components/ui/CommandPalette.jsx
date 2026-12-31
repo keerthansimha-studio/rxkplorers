@@ -148,7 +148,7 @@ export default function CommandPalette({ open, onOpenChange }) {
                   className={itemClass}
                 >
                   <span className="flex min-w-0 items-center gap-2">
-                    <ShieldAlert size={15} strokeWidth={1.5} aria-hidden="true" className={guide.kind === 'trap' ? 'text-ink' : 'text-ink-soft'} />
+                    <ShieldAlert size={16} strokeWidth={1.5} aria-hidden="true" className={guide.kind === 'trap' ? 'text-ink' : 'text-ink-soft'} />
                     <span className="truncate">{guide.label}</span>
                   </span>
                   <span className="text-xs text-ink-soft">{guide.kind === 'trap' ? t('islands.eligibility.trapsTitle', '') : t('s10.eyebrow', '')}</span>

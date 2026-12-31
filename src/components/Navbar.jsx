@@ -26,7 +26,7 @@ function SearchChip({ onOpen, className = '' }) {
       data-testid="nav-search"
       className={`inline-flex items-center gap-1.5 rounded-full border border-hairline bg-white px-3 py-1.5 font-mono text-[11px] font-medium text-ink-soft transition-colors duration-150 hover:border-[#C9C8C0] hover:text-ink ${FOCUS} ${className}`}
     >
-      <Search size={14} strokeWidth={1.5} aria-hidden="true" />
+      <Search size={16} strokeWidth={1.5} aria-hidden="true" />
       Ctrl K
     </button>
   );
@@ -243,7 +243,19 @@ export default function Navbar() {
       ) : null}
 
       {paletteMounted ? (
-        <Suspense fallback={null}>
+        <Suspense
+          fallback={
+            <div
+              className="fixed left-1/2 top-[12vh] z-[70] w-[min(560px,92vw)] -translate-x-1/2 rounded-[16px] border border-hairline bg-white p-4 shadow-[0_16px_40px_rgba(28,28,26,0.16)]"
+              data-testid="palette-skeleton"
+            >
+              <div className="h-11 w-full rounded-[12px] bg-paper-alt" />
+              <div className="mt-3 h-3 w-2/3 rounded bg-paper-alt" />
+              <div className="mt-2 h-3 w-1/2 rounded bg-paper-alt" />
+              <div className="mt-2 h-3 w-3/5 rounded bg-paper-alt" />
+            </div>
+          }
+        >
           <CommandPalette open={paletteOpen} onOpenChange={setPaletteOpen} />
         </Suspense>
       ) : null}

@@ -37,6 +37,9 @@ initMonitoring();
 const IS_DESKTOP = typeof window !== 'undefined' && window.matchMedia('(min-width: 1024px)').matches;
 
 function IslandFallback({ desktop = 480, mobile = 640 }) {
+  // Calm architectural wireframe on the paper card: no shimmer, no pulse.
+  // The frame reserves the measured island height per breakpoint so the
+  // chunk swap shifts nothing; inner blocks are decorative only.
   return (
     <div
       className="mx-auto max-w-6xl px-5 py-8"
@@ -44,7 +47,26 @@ function IslandFallback({ desktop = 480, mobile = 640 }) {
       aria-hidden="true"
       data-testid="island-fallback"
     >
-      <div className="card-paper h-full min-h-[280px] rounded-[16px] border border-hairline bg-paper-alt/40" />
+      <div className="card-paper rounded-[16px] border border-hairline bg-paper-alt/40 p-6 sm:p-8">
+        <div className="h-3 w-28 rounded bg-paper-alt" />
+        <div className="mt-4 h-7 w-2/3 rounded bg-paper-alt" />
+        <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12">
+          <div className="rounded-[12px] border border-hairline bg-white/60 p-5 lg:col-span-7">
+            <div className="h-3 w-24 rounded bg-paper-alt" />
+            <div className="mt-4 h-11 w-full rounded-[12px] bg-paper-alt" />
+            <div className="mt-3 h-11 w-full rounded-[12px] bg-paper-alt" />
+          </div>
+          <div className="rounded-[12px] border border-hairline bg-white/60 p-5 lg:col-span-5">
+            <div className="h-3 w-20 rounded bg-paper-alt" />
+            <div className="mt-4 space-y-3">
+              <div className="h-4 w-full rounded bg-paper-alt" />
+              <div className="h-4 w-5/6 rounded bg-paper-alt" />
+              <div className="h-4 w-2/3 rounded bg-paper-alt" />
+            </div>
+            <div className="mt-6 h-20 w-full rounded-[12px] bg-paper-alt" />
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
