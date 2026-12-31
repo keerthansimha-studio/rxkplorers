@@ -1,0 +1,38 @@
+/* Swiper palette overrides: Swiper ships with a default blue theme color.
+   Every visual surface it paints is re-locked to the 6-color palette here.
+   Custom >=44px navigation buttons live in the component; only pagination
+   bullets and focus rings come from Swiper itself. */
+
+:root {
+  --swiper-theme-color: #FFD400;
+  --swiper-pagination-color: #FFD400;
+  --swiper-pagination-bullet-inactive-color: #F6F1E7;
+}
+
+.swiper {
+  --swiper-theme-color: #FFD400;
+  --swiper-pagination-color: #FFD400;
+  --swiper-pagination-bullet-inactive-color: #F6F1E7;
+  --swiper-pagination-bullet-inactive-opacity: 0.7;
+  --swiper-pagination-bullet-size: 10px;
+  --swiper-pagination-bullet-horizontal-gap: 5px;
+}
+
+.swiper-pagination-bullet {
+  border: 1px solid #0E0E0E;
+  background-color: #F6F1E7;
+}
+
+.swiper-pagination-bullet-active {
+  background-color: #FFD400;
+  border-color: #0E0E0E;
+}
+
+.swiper-slide:focus-visible {
+  outline: 2px solid #FFD400;
+  outline-offset: -4px;
+}
+
+.swiper-notification {
+  color: #4A473F;
+}

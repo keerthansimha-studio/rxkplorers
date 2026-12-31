@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+/*
+ * RxKplorers V2 design tokens. Exactly six approved hex colors, no others.
+ * Yellow fills always pair with #0E0E0E ink; yellow text never sits on
+ * white or cream surfaces.
+ */
+@theme {
+  --color-white: #FFFFFF;
+  --color-cream: #F6F1E7;
+  --color-black: #0E0E0E;
+  --color-yellow: #FFD400;
+  --color-ink: #4A473F;
+  --color-editorial: #1C1C1C;
+
+  --font-display: "Syne", "Noto Sans Devanagari", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter", "Noto Sans Devanagari", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-white text-black font-body font-light antialiased;
+  }
+}
+
+/* Hindi (Devanagari) rendering safety: taller line-heights and no forced
+   letter-spacing once <html lang="hi"> is active. */
+html[lang="hi"] body {
+  line-height: 1.7;
+}
+html[lang="hi"] .font-display {
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+html[lang="hi"] .font-mono {
+  letter-spacing: 0;
+  line-height: 1.65;
+}

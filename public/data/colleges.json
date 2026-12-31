@@ -1,0 +1,112 @@
+[
+  {
+    "dataLabel": "[SAMPLE DATA]",
+    "id": "sechenov-moscow",
+    "name": "Sechenov University",
+    "city": "Moscow",
+    "destinationId": "moscow",
+    "lat": 55.7558,
+    "lon": 37.6173,
+    "annualTuitionRub": 340000,
+    "hostelRub": 72000,
+    "yearlyFoodInr": 95000,
+    "medium": "English",
+    "nmcStatus": "NMC listed — verify current cycle",
+    "indianMess": "Yes, Indian mess on campus",
+    "avgWinterC": -6,
+    "highlights": [
+      "Teaching hospital attached to the medical faculty",
+      "Large Indian student community in Moscow",
+      "Metro access from the main campus"
+    ],
+    "imagePlaceholder": "[SAMPLE DATA] ./assets/placeholders/sechenov-moscow.jpg"
+  },
+  {
+    "dataLabel": "[SAMPLE DATA]",
+    "id": "kfu-kazan",
+    "name": "Kazan Federal University",
+    "city": "Kazan",
+    "destinationId": "kazan",
+    "lat": 55.7961,
+    "lon": 49.1064,
+    "annualTuitionRub": 265000,
+    "hostelRub": 60000,
+    "yearlyFoodInr": 85000,
+    "medium": "English",
+    "nmcStatus": "NMC listed — verify current cycle",
+    "indianMess": "Yes, Indian mess near student hostel",
+    "avgWinterC": -9,
+    "highlights": [
+      "Older university campus with medical clinics",
+      "Lower annual tuition than Moscow options",
+      "Direct flight connections from Delhi"
+    ],
+    "imagePlaceholder": "[SAMPLE DATA] ./assets/placeholders/kfu-kazan.jpg"
+  },
+  {
+    "dataLabel": "[SAMPLE DATA]",
+    "id": "vsmu-volgograd",
+    "name": "Volgograd State Medical University",
+    "city": "Volgograd",
+    "destinationId": "volgograd",
+    "lat": 48.708,
+    "lon": 44.5133,
+    "annualTuitionRub": 235000,
+    "hostelRub": 54000,
+    "yearlyFoodInr": 80000,
+    "medium": "English",
+    "nmcStatus": "NMC listed — verify current cycle",
+    "indianMess": "Yes, Indian student mess on site",
+    "avgWinterC": -5,
+    "highlights": [
+      "Lowest sample tuition in this shortlist",
+      "Milder average winter than Kazan",
+      "Clinical training at city hospitals"
+    ],
+    "imagePlaceholder": "[SAMPLE DATA] ./assets/placeholders/vsmu-volgograd.jpg"
+  },
+  {
+    "dataLabel": "[SAMPLE DATA]",
+    "id": "spbsmu-st-petersburg",
+    "name": "First Saint Petersburg State Medical University",
+    "city": "Saint Petersburg",
+    "destinationId": "st-petersburg",
+    "lat": 59.9311,
+    "lon": 30.3609,
+    "annualTuitionRub": 320000,
+    "hostelRub": 68000,
+    "yearlyFoodInr": 92000,
+    "medium": "English",
+    "nmcStatus": "NMC listed — verify current cycle",
+    "indianMess": "Yes, Indian mess two streets from hostel",
+    "avgWinterC": -4,
+    "highlights": [
+      "Long-running medical faculty in the city centre",
+      "Indian mess options within walking distance",
+      "Frequent winter daylight variation to plan for"
+    ],
+    "imagePlaceholder": "[SAMPLE DATA] ./assets/placeholders/spbsmu-st-petersburg.jpg"
+  },
+  {
+    "id": "yoshkar-ola-mari",
+    "dataLabel": "[SAMPLE DATA]",
+    "name": "Mari State University",
+    "city": "Yoshkar-Ola",
+    "destinationId": "yoshkar-ola",
+    "lat": 56.6344,
+    "lon": 47.8999,
+    "annualTuitionRub": 250000,
+    "hostelRub": 58000,
+    "yearlyFoodInr": 82000,
+    "avgWinterC": -11,
+    "indianMess": "Student-run kitchen (verify)",
+    "medium": "English",
+    "nmcStatus": "NMC listed — verify current cycle",
+    "highlights": [
+      "Government university founded in 1932",
+      "Lower cost of living than Moscow and St. Petersburg",
+      "Compact city with walkable access to campus"
+    ],
+    "imagePlaceholder": "[SAMPLE DATA] ./assets/placeholders/yoshkar-ola-mari.jpg"
+  }
+]

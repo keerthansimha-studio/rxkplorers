@@ -1,0 +1,61 @@
+/* Parent tour styling: driver.js forces its own popover colors, so every
+   rule here re-locks the palette. No off-palette hex in this file. */
+
+.driver-popover {
+  background-color: #F6F1E7 !important;
+  border: 2px solid #0E0E0E !important;
+  border-radius: 0 !important;
+  color: #0E0E0E !important;
+  font-family: 'Inter', system-ui, sans-serif !important;
+  max-width: 360px;
+}
+
+.driver-popover-title {
+  font-family: 'Syne', sans-serif !important;
+  font-weight: 700 !important;
+  color: #0E0E0E !important;
+}
+
+.driver-popover-description {
+  color: #4A473F !important;
+  font-weight: 300;
+}
+
+.driver-popover-progress-text {
+  color: #4A473F !important;
+  font-family: 'JetBrains Mono', monospace !important;
+}
+
+.driver-popover-close-btn {
+  color: #4A473F !important;
+}
+
+.driver-popover-close-btn:hover {
+  color: #0E0E0E !important;
+}
+
+.driver-popover-arrow-side-top.driver-popover-arrow,
+.driver-popover-arrow-side-bottom.driver-popover-arrow,
+.driver-popover-arrow-side-left.driver-popover-arrow,
+.driver-popover-arrow-side-right.driver-popover-arrow {
+  border-color: #F6F1E7 !important;
+}
+
+.driver-popover-footer button.driver-popover-footer-btn,
+.driver-popover-footer .driver-popover-footer-btn {
+  background-color: #FFD400 !important;
+  border: 1px solid #0E0E0E !important;
+  color: #0E0E0E !important;
+  font-family: 'JetBrains Mono', monospace !important;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.driver-popover-footer button.driver-popover-footer-btn:hover {
+  background-color: #FFFFFF !important;
+}
+
+.driver-popover-footer button.driver-popover-btn-disabled {
+  opacity: 0.5 !important;
+}

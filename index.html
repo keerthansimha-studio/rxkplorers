@@ -1,47 +1,114 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-5KVpfAyBbjyQDaULjZjcvKNTScbbNEd5IihwXiRMWIQ='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://i.ytimg.com; media-src 'self'; connect-src 'self' https://api.open-meteo.com https://open.er-api.com https://script.google.com https://script.googleusercontent.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com; object-src 'none'">
-  <meta name="description" content="Plan MBBS in Russia with clear six-year costs, NMC rules, winter conditions, and city details in one unified guide.">
-  <link rel="icon" type="image/svg+xml" href="./assets/icons/favicon.svg">
-  <meta property="og:title" content="RxKplorers - MBBS Russia. Decided.">
-  <meta property="og:description" content="Plan MBBS in Russia with clear six-year costs, NMC rules, winter conditions, and city details in one unified guide.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://keerthansimha-studio.github.io/rxkplorers/">
-  <meta property="og:image" content="https://keerthansimha-studio.github.io/rxkplorers/assets/og-preview.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="RxKplorers: MBBS Russia. Decided. Live fees, NMC rules, scam checks, campus lifestyle, six-year budget planner.">
-  <meta property="og:site_name" content="RxKplorers">
-  <meta property="og:locale" content="en_IN">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="RxKplorers - MBBS Russia. Decided.">
-  <meta name="twitter:description" content="Plan MBBS in Russia with clear six-year costs, NMC rules, winter conditions, and city details in one unified guide.">
-  <meta name="twitter:image" content="https://keerthansimha-studio.github.io/rxkplorers/assets/og-preview.png">
-  <title>RXKPLORERS — MBBS in Russia, planned in the open</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400&amp;family=JetBrains+Mono:wght@300;500&amp;family=Syne:wght@700;800&amp;display=swap">
-  <link rel="stylesheet" href="./css/tokens.css">
-  <link rel="stylesheet" href="./css/main.css">
-  <link rel="stylesheet" href="./css/animations.css">
-  <script type="application/ld+json">
-{
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://*.tile.openstreetmap.org https://i.ytimg.com https://res.cloudinary.com; connect-src 'self' https://api.open-meteo.com https://open.er-api.com https://api.web3forms.com https://api.cloudinary.com https://script.google.com https://script.googleusercontent.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com https://tally.so https://cal.com; worker-src 'self' blob:; object-src 'none'"
+    />
+    <meta name="description" content="Plan MBBS in Russia with clear six-year costs, NMC rules, winter conditions, and city details in one unified guide." />
+    <meta name="theme-color" content="#0E0E0E" />
+    <title>RxKplorers — MBBS in Russia, planned in the open</title>
+
+    <!-- Canonical + OpenGraph + Twitter Card (Phase U5) -->
+    <link rel="canonical" href="https://keerthansimha-studio.github.io/rxkplorers/" />
+    <meta property="og:title" content="RxKplorers — MBBS in Russia, planned in the open" />
+    <meta property="og:description" content="Six-year cost calculator, NMC eligibility checks, live city weather, and honest sample data for families planning MBBS in Russia." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://keerthansimha-studio.github.io/rxkplorers/" />
+    <meta property="og:image" content="https://keerthansimha-studio.github.io/rxkplorers/assets/og-preview.png" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:locale:alternate" content="hi_IN" />
+    <meta property="og:site_name" content="RxKplorers" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="RxKplorers — MBBS in Russia, planned in the open" />
+    <meta name="twitter:description" content="Six-year cost calculator, NMC eligibility checks, live city weather, and honest sample data for families planning MBBS in Russia." />
+    <meta name="twitter:image" content="https://keerthansimha-studio.github.io/rxkplorers/assets/og-preview.png" />
+    <link rel="icon" type="image/svg+xml" href="./assets/icons/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400&amp;family=JetBrains+Mono:wght@300;500&amp;family=Noto+Sans+Devanagari:wght@300;400;700&amp;family=Syne:wght@700;800&amp;display=swap"
+    />
+
+    <!--
+      ANALYTICS & VERIFICATION PLACEHOLDERS (Phase U5, all commented out).
+      Nothing below executes; uncommenting any block requires applying the
+      matching CSP row documented in SECURITY.md ("Phase 2B activation notes")
+      first, so the site keeps making zero unconfigured network requests.
+
+      1) Google Search Console:
+      <meta name="google-site-verification" content="REPLACE_WITH_GSC_TOKEN" />
+
+      2) Google Analytics 4 (Partytown-ready: add type="text/partytown" to route
+         gtag through the ./~partytown/ web worker):
+      <script async type="text/partytown" src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+      <script type="text/partytown">
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-XXXXXXXXXX');
+      </script>
+
+      3) Microsoft Clarity:
+      <script type="text/partytown">
+        (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","CLARITY_PROJECT_ID");
+      </script>
+
+      4) Meta Pixel:
+      <script type="text/partytown">
+        !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+        n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+        t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];
+        s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+        fbq('init', 'META_PIXEL_ID'); fbq('track', 'PageView');
+      </script>
+
+      5) PostHog:
+      <script type="text/partytown">
+        !function(t,h,e){var a="https://t.posthog.com/js/pstag.js";t.posthog=t.posthog||function(){
+        (t.posthog.q=t.posthog.q||[]).push([h,e])};var g=h.createElement("script");
+        g.src=a;g.async=!0;h.head.appendChild(g)}(window,document);
+        posthog('init', 'PHC_PROJECT_KEY', { api_host: 'https://t.posthog.com' });
+      </script>
+    -->
+
+    <!--
+      JSON-LD structured data (Phase U5). The FAQPage entries mirror
+      public/data/faq.json; keep both in sync when editing FAQ content.
+      This is a data block, not executable script, so CSP script-src 'self'
+      is unaffected.
+    -->
+    <script type="application/ld+json">
+    {
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "EducationalOrganization",
       "name": "RxKplorers",
       "url": "https://keerthansimha-studio.github.io/rxkplorers/",
-      "logo": "https://keerthansimha-studio.github.io/rxkplorers/assets/og-preview.png",
-      "description": "Unified guide for Indian students planning MBBS in Russia: six-year budget planner, NMC eligibility check, scam detector, and admission roadmap.",
-      "areaServed": "IN"
+      "description": "Independent information guide for Indian families planning MBBS studies in Russia: sample costs, NMC baseline checks, city living conditions, and scam awareness.",
+      "areaServed": "IN",
+      "inLanguage": [
+        "en",
+        "hi"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "name": "RxKplorers",
+      "url": "https://keerthansimha-studio.github.io/rxkplorers/",
+      "inLanguage": [
+        "en",
+        "hi"
+      ]
     },
     {
       "@type": "FAQPage",
-      "url": "https://keerthansimha-studio.github.io/rxkplorers/",
       "mainEntity": [
         {
           "@type": "Question",
@@ -58,574 +125,26 @@
             "@type": "Answer",
             "text": "For Indian students planning to practice in India, the baseline is NEET-UG qualification plus 50% aggregate in Physics, Chemistry, and Biology (40% for reserved categories). After graduating abroad, clearing the FMGE or its NExT successor is required for registration with the State Medical Council. Verify the current NMC notice and the university's status on the current list before applying."
           }
-        },
-        {
-          "@type": "Question",
-          "name": "What is student housing like?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Sample universities run shared hostel blocks with common kitchens and laundry rooms, billed per year. First-year quotes can rise later, so request the year-wise hostel tariff for all six years and the rules that govern changes. Private flats near campus are an alternative some senior students choose after the first year."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Is Indian food available on campus?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Most universities with large Indian cohorts run an Indian mess or a canteen counter with vegetarian options, and shared hostel kitchens cover the rest. The explorer lists the mess arrangement noted for each sample university. Confirm the current mess menu and monthly cost directly with the international student office."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What winter clothing should I pack?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Winters in Moscow, Kazan, Volgograd, and St. Petersburg stay below zero for months, so pack thermal base layers, a heavy insulated jacket, waterproof boots, gloves, a cap that covers the ears, and moisturiser for dry indoor heating. Buy bulky items locally after arrival if luggage weight is a problem; budget cities sell adequate gear cheaper than importing it."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How cold does it really get?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "The proof bar on this page shows the live temperature for each city right now. Sample cities commonly see months of sub-zero weather in winter and short warm summers. The explorer lists a winter-average figure per city so you can compare Kazan and St. Petersburg against Moscow and Volgograd before choosing."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How does the student visa process work?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "After the university issues the official invitation letter, you apply for the student visa at the Russian consulate or its visa centre with your passport, invitation, proof of funds, and medical documents. Keep copies of the submitted file and the stamped visa. Check the consulate's current document list because requirements are updated periodically."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What paperwork follows after landing in Russia?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Arrival starts hostel allotment, university enrolment, a medical check, and local migration registration handled with the university's international office. Carry original documents in hand luggage, keep copies of every receipt, and note the registration deadline the office gives you, since overstaying it creates avoidable legal trouble."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What is the admission timeline from application to hostel?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Five steps: application with your passport copy, 12th marksheet, and NEET scorecard; the university invitation letter with the fee sheet; the student visa; departure with originals in hand luggage; then hostel allotment, enrolment, and registration. The roadmap section on this page lists the documents to keep ready at each step."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How do I check whether an agent or offer is genuine?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Verify three things before money moves: the scholarship or admission claim on the university or government domain, receipts issued in the university's name with a named institutional bank beneficiary, and the medium of instruction in writing for every year. The scam detector section on this page lists the common traps and the exact checks to run."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Can I apply while my NEET result is pending?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "You can shortlist universities and gather documents while your NEET result is pending, but the NMC baseline requires NEET qualification for Indian students who plan to return and practice in India, so admission decisions should wait for the result. Run the eligibility checker on this page to see where you stand against the four basics."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Which language are the classes taught in?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "English-medium programmes exist, but some offers mix Russian-language clinical years or describe bilingual tracks. Ask for the medium of instruction in writing for every year, including the language used in hospital wards and exams, because weak Russian in clinical years affects patient interaction and university exams."
-          }
         }
       ]
     }
   ]
 }
-  </script>
-  <script type="importmap">
-{
-  "imports": {
-    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
-    "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.12.5/index.js",
-    "gsap/ScrollTrigger": "https://cdn.jsdelivr.net/npm/gsap@3.12.5/ScrollTrigger.js"
-  }
-}
-</script>
-</head>
-<body id="top">
-  <a class="skip-link" href="#main-content">Skip to main content</a>
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <!--
+      Partytown setup stub (Phase U4+): third-party analytics scripts run inside
+      the web worker copied to ./~partytown/. Enable per script by adding
+      type="text/partytown" alongside the vendor snippet, for example:
 
-  <div id="scene-root" class="scene-root" aria-hidden="true"></div>
+      <script type="text/partytown" src="https://example-analytics.example/lib.js"></script>
 
-  <div class="content-layer">
-    <header class="site-header">
-      <div class="header-inner">
-        <a class="wordmark" href="#top" aria-label="RXKPLORERS home">
-          <span class="wordmark-name">RXKPLORERS</span>
-          <span class="wordmark-sub mono">INDIA → RUSSIA</span>
-        </a>
-        <nav class="site-nav" aria-label="Primary navigation">
-          <a href="#journey">Route</a>
-          <a href="#destinations">Cities</a>
-          <a href="#live-proof">Live clocks</a>
-          <a href="#explore">Colleges</a>
-          <a href="#budget">Budget</a>
-          <a href="#eligibility">Eligibility</a>
-          <a href="#safety">Warnings</a>
-          <a href="#reels">Reels</a>
-          <a href="#readiness">Readiness</a>
-          <a href="#living">Living costs</a>
-          <a href="#lead">Checklist</a>
-        </nav>
-      </div>
-    </header>
-
-    <section id="live-proof" class="live-proof" aria-label="Live Russia proof bar">
-      <div class="live-proof-inner">
-        <div class="proof-cell">
-          <span class="proof-label mono">INDIA / IST</span>
-          <span id="clock-ist" class="proof-value mono" aria-live="off">--:--:--</span>
-        </div>
-        <div class="proof-cell">
-          <span id="proof-city-label" class="proof-label mono">RUSSIA / CITY</span>
-          <span id="clock-city" class="proof-value mono" aria-live="off">--:--:--</span>
-        </div>
-        <div class="proof-cell">
-          <span class="proof-label mono">CURRENT TEMP</span>
-          <span id="proof-temp" class="proof-value mono" aria-live="polite">Select a city</span>
-        </div>
-        <div class="proof-cell proof-cell-note">
-          <span id="proof-source" class="proof-label mono">SOURCE · OPEN-METEO</span>
-          <span id="proof-status" class="proof-status" aria-live="polite">Live clocks running</span>
-        </div>
-      </div>
-    </section>
-
-    <main id="main-content">
-      <section id="hero" class="hero" aria-labelledby="hero-title">
-        <div class="hero-inner">
-          <p class="eyebrow mono">MBBS IN RUSSIA / PLANNING DESK</p>
-          <h1 id="hero-title">See the whole route before you commit.</h1>
-          <p class="hero-lead">Russian medical universities, six-year costs, NMC rules, winter conditions, and campus life in one clear flow.</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#journey">Start with the route</a>
-            <a class="btn btn-outline" href="#city-focus">Jump to city focus</a>
-          </div>
-          <p id="scene-status" class="scene-status mono" role="status" aria-live="polite">Loading 3D route scene…</p>
-          <p class="scroll-cue mono" aria-hidden="true">SCROLL TO MORPH <span class="scroll-cue-line"></span></p>
-        </div>
-      </section>
-
-      <section id="journey" class="stage-section" aria-labelledby="journey-title">
-        <div class="section-grid">
-          <div class="section-intro panel panel-cream">
-            <p class="section-index mono">01 / ROUTE</p>
-            <h2 id="journey-title">A path you can check step by step</h2>
-            <p>Each part of the decision sits in the same flow, so fees, eligibility rules, and daily life can be read together.</p>
-          </div>
-          <div class="step-list">
-            <article class="step-card panel panel-white">
-              <p class="step-number mono">01</p>
-              <h3>Shortlist</h3>
-              <p>Compare universities by annual tuition, hostel charges, food costs, and language of instruction.</p>
-            </article>
-            <article class="step-card panel panel-white">
-              <p class="step-number mono">02</p>
-              <h3>Check the rules</h3>
-              <p>Review NMC requirements against your PCB marks, NEET result, and passport before paying an agent.</p>
-            </article>
-            <article class="step-card panel panel-white">
-              <p class="step-number mono">03</p>
-              <h3>Budget six years</h3>
-              <p>Add tuition, hostel, food, visa, and flights in rupees for the full course, including winter years.</p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section id="destinations" class="stage-section" aria-labelledby="destinations-title">
-        <div class="section-grid">
-          <div class="section-intro panel panel-black">
-            <p class="section-index mono">02 / FLIGHT MAP</p>
-            <h2 id="destinations-title">New Delhi to four Russian cities</h2>
-            <p>The 3D scene draws flight arcs from New Delhi to Moscow, Kazan, Volgograd, and Saint Petersburg. Select a city here or click a marker on the globe.</p>
-            <p class="origin-line mono">ORIGIN · NEW DELHI 28.6100° N, 77.2000° E</p>
-          </div>
-          <div class="city-list" role="group" aria-label="Destination cities">
-            <button type="button" class="city-button panel panel-white" data-city="moscow">
-              <span class="city-button-name">Moscow</span>
-              <span class="city-button-coords mono">55.7558° N, 37.6173° E</span>
-              <span class="city-button-action mono">FOCUS CITY →</span>
-            </button>
-            <button type="button" class="city-button panel panel-white" data-city="kazan">
-              <span class="city-button-name">Kazan</span>
-              <span class="city-button-coords mono">55.7961° N, 49.1064° E</span>
-              <span class="city-button-action mono">FOCUS CITY →</span>
-            </button>
-            <button type="button" class="city-button panel panel-white" data-city="volgograd">
-              <span class="city-button-name">Volgograd</span>
-              <span class="city-button-coords mono">48.7080° N, 44.5133° E</span>
-              <span class="city-button-action mono">FOCUS CITY →</span>
-            </button>
-            <button type="button" class="city-button panel panel-white" data-city="st-petersburg">
-              <span class="city-button-name">Saint Petersburg</span>
-              <span class="city-button-coords mono">59.9311° N, 30.3609° E</span>
-              <span class="city-button-action mono">FOCUS CITY →</span>
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <section id="city-focus" class="stage-section" aria-labelledby="city-focus-heading">
-        <div class="focus-panel panel panel-cream">
-          <p class="section-index mono">03 / CITY FOCUS</p>
-          <h2 id="city-focus-heading">Selected destination</h2>
-          <p id="city-focus-title" class="focus-title">Select a city on the globe or in the list above.</p>
-          <p id="city-focus-coords" class="focus-coords mono">—</p>
-          <p id="city-focus-note" class="focus-note">Select a city to see its live temperature, local time, and matching university sample card.</p>
-          <div id="city-focus-card" class="focus-card" aria-live="polite"></div>
-        </div>
-      </section>
-
-      <section id="explore" class="stage-section" aria-labelledby="explore-title">
-        <div class="explore-inner">
-          <div class="explore-heading panel panel-black">
-            <p class="section-index mono">04 / COLLEGE EXPLORER</p>
-            <h2 id="explore-title">Four universities, side by side</h2>
-            <p>All figures below are <strong>[SAMPLE DATA]</strong> for layout testing. Verify tuition, hostel, and NMC recognition with the university and the current NMC cycle before payment.</p>
-            <p id="explore-rate-note" class="rate-note mono">SIX-YEAR ESTIMATE · CACHED RATE 1 RUB = 1.05 INR · TUITION + HOSTEL + FOOD</p>
-          </div>
-
-          <form id="college-filters" class="filter-bar panel panel-cream" aria-label="Filter universities">
-            <div class="filter-field">
-              <label for="filter-budget" class="filter-label mono">MAX 6-YEAR BUDGET (INR)</label>
-              <select id="filter-budget" name="budget">
-                <option value="0">Any budget</option>
-                <option value="2500000">Up to 25,00,000</option>
-                <option value="2800000">Up to 28,00,000</option>
-                <option value="3000000">Up to 30,00,000</option>
-                <option value="3200000">Up to 32,00,000</option>
-              </select>
-            </div>
-            <div class="filter-field">
-              <label for="filter-city" class="filter-label mono">CITY</label>
-              <select id="filter-city" name="city">
-                <option value="all">All cities</option>
-                <option value="Moscow">Moscow</option>
-                <option value="Kazan">Kazan</option>
-                <option value="Volgograd">Volgograd</option>
-                <option value="Saint Petersburg">Saint Petersburg</option>
-              </select>
-            </div>
-            <div class="filter-field">
-              <label for="filter-winter" class="filter-label mono">AVERAGE WINTER TEMP</label>
-              <select id="filter-winter" name="winter">
-                <option value="all">Any winter</option>
-                <option value="-5">-5°C and warmer</option>
-                <option value="-8">-8°C and warmer</option>
-                <option value="-12">-12°C and warmer</option>
-              </select>
-            </div>
-            <button type="reset" class="btn btn-outline filter-reset">Reset filters</button>
-            <p id="filter-count" class="filter-count mono" role="status" aria-live="polite"></p>
-          </form>
-
-          <div id="college-grid" class="bento-grid" aria-live="polite"></div>
-
-          <section id="compare" class="compare-section" aria-labelledby="compare-title">
-            <div class="compare-header panel panel-cream">
-              <p class="section-index mono">05 / SIDE-BY-SIDE COMPARISON</p>
-              <h2 id="compare-title">Compare 2 or 3 universities</h2>
-              <p id="compare-help" class="compare-help" role="status" aria-live="polite">Use the Compare button on any card. Pick two or three to inspect costs, winter, mess, medium, and NMC status together.</p>
-              <div id="compare-tray" class="compare-tray" aria-label="Selected universities for comparison"></div>
-              <button id="compare-submit" type="button" class="btn btn-primary" disabled>Show comparison table</button>
-            </div>
-            <div id="compare-result" class="compare-result" aria-live="polite"></div>
-          </section>
-        </div>
-      </section>
-
-      <section id="budget" class="stage-section" aria-labelledby="budget-title">
-        <div class="section-block">
-          <div class="section-intro panel panel-black">
-            <p class="section-index mono">06 / SIX-YEAR BUDGET</p>
-            <h2 id="budget-title">Build the six-year rupee total</h2>
-            <p>Choose a university and set your own hostel, food, and annual travel allowance. Tuition and hostel base figures are <strong>[SAMPLE DATA]</strong>; the exchange rate is labelled LIVE or CACHED ESTIMATE.</p>
-            <p id="fx-status" class="rate-note mono" role="status" aria-live="polite">Reading RUB to INR rate…</p>
-          </div>
-          <form id="budget-form" class="budget-form panel panel-cream" aria-label="Six-year budget inputs">
-            <div class="filter-field">
-              <label for="budget-college" class="filter-label mono">UNIVERSITY</label>
-              <select id="budget-college" name="college"></select>
-            </div>
-            <div class="filter-field">
-              <label for="budget-hostel" class="filter-label mono">HOUSING</label>
-              <select id="budget-hostel" name="hostel">
-                <option value="hostel">University hostel ([SAMPLE DATA] rate)</option>
-                <option value="custom">Own annual housing figure (INR)</option>
-              </select>
-            </div>
-            <div class="filter-field">
-              <label for="budget-hostel-custom" class="filter-label mono">ANNUAL HOUSING (INR)</label>
-              <input id="budget-hostel-custom" name="hostelCustom" type="number" min="0" max="2000000" step="1000" value="0" inputmode="numeric" disabled>
-            </div>
-            <div class="filter-field">
-              <label for="budget-food" class="filter-label mono">FOOD PLAN</label>
-              <select id="budget-food" name="food">
-                <option value="sample">Indian mess ([SAMPLE DATA] rate)</option>
-                <option value="custom">Own annual food figure (INR)</option>
-              </select>
-            </div>
-            <div class="filter-field">
-              <label for="budget-food-custom" class="filter-label mono">ANNUAL FOOD (INR)</label>
-              <input id="budget-food-custom" name="foodCustom" type="number" min="0" max="2000000" step="1000" value="0" inputmode="numeric" disabled>
-            </div>
-            <div class="filter-field">
-              <label for="budget-travel" class="filter-label mono">VISA + FLIGHT ALLOWANCE / YEAR (INR)</label>
-              <input id="budget-travel" name="travel" type="number" min="0" max="1000000" step="1000" value="60000" inputmode="numeric">
-            </div>
-          </form>
-          <div class="budget-actions">
-            <button id="print-fee-sheet" class="btn btn-outline" type="button">Print / Save Fee Sheet</button>
-            <button id="copy-quote-link" class="btn btn-outline" type="button">Copy Quote Link</button>
-            <a id="share-quote-link" class="btn btn-outline" href="#budget" aria-disabled="true">Share Quote with Parents on WhatsApp</a>
-          </div>
-          <p id="quote-status" class="rate-note mono" role="status" aria-live="polite"></p>
-          <div class="panel panel-white quote-link-panel">
-            <p class="filter-label mono">SHAREABLE QUOTE URL (APPLIES ?C=, ?H=, ?HC=, ?F=, ?T= ON LOAD)</p>
-            <pre id="quote-link-out" class="quote-url mono" aria-label="Shareable quote URL"></pre>
-          </div>
-          <div id="budget-output" class="budget-output" aria-live="polite"></div>
-          <div id="budget-print-footer" class="print-footer mono">RxKplorers fee sheet [Draft Template] - Verify cycle deadlines before fee payment</div>
-        </div>
-      </section>
-
-      <section id="eligibility" class="stage-section" aria-labelledby="eligibility-title">
-        <div class="section-block">
-          <div class="section-intro panel panel-black">
-            <p class="section-index mono">07 / NMC ELIGIBILITY CHECK</p>
-            <h2 id="eligibility-title">Check the four basics first</h2>
-            <p>NMC rules for Indian students who plan to practice in India are stated in plain terms. No phone number is collected here.</p>
-          </div>
-          <form id="eligibility-form" class="eligibility-form panel panel-cream" aria-label="Four-step eligibility check">
-            <div class="filter-field">
-              <label for="elig-pcb" class="filter-label mono">01 / 12TH PCB PERCENTAGE</label>
-              <input id="elig-pcb" name="pcb" type="number" min="0" max="100" step="0.5" inputmode="decimal" placeholder="e.g. 55">
-            </div>
-            <div class="filter-field">
-              <label for="elig-neet" class="filter-label mono">02 / NEET STATUS</label>
-              <select id="elig-neet" name="neet">
-                <option value="qualified">Qualified</option>
-                <option value="appearing">Appearing</option>
-                <option value="not-appeared">Not Appeared</option>
-              </select>
-            </div>
-            <div class="filter-field">
-              <label for="elig-passport" class="filter-label mono">03 / PASSPORT STATUS</label>
-              <select id="elig-passport" name="passport">
-                <option value="valid">Valid passport</option>
-                <option value="applying">Applying</option>
-                <option value="none">Not yet applied</option>
-              </select>
-            </div>
-            <div class="filter-field">
-              <label for="elig-budget" class="filter-label mono">04 / TARGET 6-YEAR BUDGET (INR)</label>
-              <input id="elig-budget" name="budget" type="number" min="0" max="20000000" step="50000" value="3000000" inputmode="numeric">
-            </div>
-            <div class="form-actions">
-              <button type="submit" class="btn btn-primary">Check eligibility</button>
-              <button type="reset" class="btn btn-outline">Clear</button>
-            </div>
-          </form>
-          <div id="eligibility-output" class="eligibility-output" aria-live="polite"></div>
-        </div>
-      </section>
-
-      <section id="safety" class="stage-section" aria-labelledby="safety-title">
-        <div class="section-block">
-          <div class="section-intro panel panel-black">
-            <p class="section-index mono">08 / SCAM &amp; TRAP DETECTOR</p>
-            <h2 id="safety-title">Check the offer before paying</h2>
-            <p>Common traps in Russian MBBS admissions, followed by the five steps from application to hostel registration.</p>
-          </div>
-          <div id="scam-list" class="scam-list" aria-live="polite"></div>
-          <div class="roadmap-wrap">
-            <h3 class="subheadline">Admission timeline</h3>
-            <ol id="roadmap-list" class="roadmap-list"></ol>
-          </div>
-        </div>
-      </section>
-
-      <section id="reels" class="stage-section" aria-labelledby="reels-title">
-        <div class="section-block">
-          <div class="section-intro panel panel-black">
-            <p class="section-index mono">09 / VERTICAL PREVIEWS</p>
-            <h2 id="reels-title">Campus life in 9:16</h2>
-            <p>Poster slots for dorm tours, winter checks, Indian mess, and classes. All four are <strong>[SAMPLE DATA]</strong> and open an accessible preview panel.</p>
-          </div>
-          <div id="reel-grid" class="reel-grid" aria-live="polite"></div>
-        </div>
-      </section>
-
-      <section id="readiness" class="stage-section" aria-labelledby="readiness-title">
-        <div class="section-block">
-          <div class="section-intro panel panel-black">
-            <p class="section-index mono">10 / INTAKE READINESS</p>
-            <h2 id="readiness-title">Track your document readiness</h2>
-            <p>Six checks cover the standard intake file. Progress saves on this device only. Intake cycles open at fixed points each year; confirm current dates on the university and consulate pages before you act.</p>
-          </div>
-          <div id="readiness-progress" class="readiness-progress" aria-live="polite"></div>
-          <ul id="readiness-list" class="readiness-list"></ul>
-        </div>
-      </section>
-
-      <section id="living" class="stage-section" aria-labelledby="living-title">
-        <div class="section-block">
-          <div class="section-intro panel panel-black">
-            <p class="section-index mono">11 / MONTHLY LIVING &amp; WINTER</p>
-            <h2 id="living-title">Estimate monthly living costs and dress for the cold</h2>
-            <p>Monthly rupee estimates in <strong>[SAMPLE DATA]</strong> presets you can override, converted at the active exchange rate. The layering guide maps real temperatures to exact clothing layers.</p>
-          </div>
-          <form id="living-form" class="living-form panel panel-cream" aria-label="Monthly living cost estimator">
-            <div class="filter-field">
-              <label for="living-housing" class="filter-label mono">HOUSING</label>
-              <select id="living-housing" name="housing">
-                <option value="hostel">University hostel ([SAMPLE DATA] rate)</option>
-                <option value="flat">Shared flat</option>
-              </select>
-            </div>
-            <div class="filter-field">
-              <label for="living-flat" class="filter-label mono">SHARED FLAT (RUB / MONTH)</label>
-              <input id="living-flat" name="flatRub" type="number" min="0" max="100000" step="500" value="22000" inputmode="numeric" disabled>
-            </div>
-            <div class="filter-field">
-              <label for="living-food" class="filter-label mono">FOOD</label>
-              <select id="living-food" name="food">
-                <option value="mess">Indian mess</option>
-                <option value="cook">Self-cook groceries</option>
-              </select>
-            </div>
-            <div class="filter-field">
-              <label for="living-transit" class="filter-label mono">LOCAL METRO / TRANSIT (RUB / MONTH)</label>
-              <input id="living-transit" name="transitRub" type="number" min="0" max="50000" step="100" value="1500" inputmode="numeric">
-            </div>
-            <div class="filter-field">
-              <label for="living-sim" class="filter-label mono">MOBILE SIM / DATA (RUB / MONTH)</label>
-              <input id="living-sim" name="simRub" type="number" min="0" max="50000" step="50" value="700" inputmode="numeric">
-            </div>
-            <div class="filter-field">
-              <label for="living-misc" class="filter-label mono">LAUNDRY / MISC (RUB / MONTH)</label>
-              <input id="living-misc" name="miscRub" type="number" min="0" max="50000" step="100" value="2500" inputmode="numeric">
-            </div>
-          </form>
-          <div id="living-output" class="living-output" aria-live="polite"></div>
-          <div class="winter-wrap">
-            <h3 class="subheadline">Winter layering guide</h3>
-            <div id="winter-chips" class="winter-chips"></div>
-            <p id="winter-live" class="rate-note mono" role="status" aria-live="polite">Select a city above to read its current temperature here.</p>
-            <div id="winter-guide" class="winter-guide"></div>
-          </div>
-        </div>
-      </section>
-
-      <section id="lead" class="stage-section" aria-labelledby="lead-title">
-        <div class="section-block">
-          <div class="section-intro panel panel-black">
-            <p class="section-index mono">12 / LEAD &amp; CHECKLIST</p>
-            <h2 id="lead-title">Get the 2026 checklist and a WhatsApp brief</h2>
-            <p>Submit the form to receive the <strong>2026 Russia MBBS Reality &amp; Document Checklist</strong> download and a pre-filled WhatsApp brief. Numbers are validated as 10-digit Indian mobiles; one submission per 30 seconds.</p>
-          </div>
-          <form id="lead-form" class="lead-form panel panel-cream" aria-label="Lead form for checklist and WhatsApp brief">
-            <div class="filter-field">
-              <label for="lead-name" class="filter-label mono">FULL NAME</label>
-              <input id="lead-name" name="name" type="text" maxlength="80" autocomplete="name">
-            </div>
-            <div class="filter-field">
-              <label for="lead-calling" class="filter-label mono">CALLING NUMBER</label>
-              <input id="lead-calling" name="callingNumber" type="tel" maxlength="16" inputmode="tel" autocomplete="tel-national" placeholder="10 digits, starts 6-9">
-            </div>
-            <div class="filter-field">
-              <label for="lead-whatsapp" class="filter-label mono">WHATSAPP NUMBER</label>
-              <input id="lead-whatsapp" name="whatsappNumber" type="tel" maxlength="16" inputmode="tel" autocomplete="tel-national" placeholder="10 digits, starts 6-9">
-              <label for="lead-same" class="lead-same-label">
-                <input id="lead-same" name="sameAsCalling" type="checkbox"> Same as calling number
-              </label>
-            </div>
-            <div class="filter-field">
-              <label for="lead-state" class="filter-label mono">STATE / CITY</label>
-              <input id="lead-state" name="stateCity" type="text" maxlength="80" autocomplete="address-level2">
-            </div>
-            <div class="filter-field">
-              <label for="lead-neet" class="filter-label mono">NEET STATUS</label>
-              <select id="lead-neet" name="neetStatus">
-                <option value="qualified">Qualified</option>
-                <option value="appearing">Appearing</option>
-                <option value="not-appeared">Not Appeared</option>
-              </select>
-            </div>
-            <div class="filter-field">
-              <label for="lead-college" class="filter-label mono">PREFERRED COLLEGE</label>
-              <select id="lead-college" name="preferredCollege"></select>
-            </div>
-            <div class="visually-hidden" aria-hidden="true">
-              <label for="lead-company">Company</label>
-              <input id="lead-company" name="company_website" type="text" tabindex="-1" autocomplete="off">
-            </div>
-            <div class="form-actions">
-              <button type="submit" class="btn btn-primary">Get checklist + WhatsApp brief</button>
-              <button type="reset" class="btn btn-outline">Clear</button>
-            </div>
-          </form>
-          <div id="pdf-slot" class="pdf-slot panel panel-white">
-            <button type="button" class="btn btn-outline" id="pdf-locked" disabled>Checklist download activates after a valid submission</button>
-          </div>
-          <div id="lead-output" aria-live="polite"></div>
-        </div>
-      </section>
-
-      <section id="ground-rules" class="stage-section" aria-labelledby="ground-rules-title">
-        <div class="section-intro panel panel-black">
-          <p class="section-index mono">13 / GROUND RULES</p>
-          <h2 id="ground-rules-title">One layout, all the details</h2>
-          <p>Cost data, NMC rules, scam warnings, and campus lifestyle stay in one unified flow. There is no separate mode for students and parents.</p>
-          <div class="rule-grid">
-            <div class="rule-item">
-              <h3>Transparent fees</h3>
-              <p>Tuition, hostel, and food figures shown with their currency and year.</p>
-            </div>
-            <div class="rule-item">
-              <h3>NMC rules</h3>
-              <p>Recognition status and eligibility criteria stated plainly.</p>
-            </div>
-            <div class="rule-item">
-              <h3>Scam warnings</h3>
-              <p>Common agent traps and hidden charges listed before payment.</p>
-            </div>
-            <div class="rule-item">
-              <h3>Campus lifestyle</h3>
-              <p>Winter conditions, Indian mess options, and daily student life.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer class="site-footer">
-      <div class="footer-inner">
-        <span class="wordmark-name">RXKPLORERS</span>
-        <p>Static planning guide. No account, no tracking scripts.</p>
-        <a href="#top">Back to top</a>
-      </div>
-    </footer>
-  </div>
-
-  <div id="assistant-root"></div>
-  <div id="float-actions" class="float-actions"></div>
-  <div id="reel-modal-root"></div>
-
-  <script type="module" src="./js/main.js"></script>
-</body>
+      Nothing is active until a service is intentionally wired, so the site makes
+      zero unconfigured network requests today. More details: developer.mozilla.org
+      and the Partytown docs in node_modules/@builder.io/partytown.
+    -->
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
 </html>

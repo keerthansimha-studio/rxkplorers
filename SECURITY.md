@@ -34,3 +34,33 @@ Update `index.html` CSP cleanly as layers are added:
 - `worker-src 'self' blob:`
 - `object-src 'none'`
 - Optional Phase 3 Cloudflare Worker origin, Sentry ingest origin, or Clerk domain must be appended explicitly (no broad wildcards like `*.workers.dev`).
+
+
+## Phase 2B activation notes (V2 U4 dormant embeds)
+
+These integrations ship as dormant, env-gated slots in Phase U4. Each one
+requires the CSP additions below BEFORE its key/ID is ever committed or set
+at build time. Until then they render placeholder panels and load nothing.
+
+| Integration | Env var | Required CSP additions at activation |
+| --- | --- | --- |
+| Clerk student portal | `VITE_CLERK_PUBLISHABLE_KEY` | `script-src https://clerk.accounts.dev https://*.clerk.accounts.dev` (match the instance domain); `frame-src` the same origin; `connect-src` the instance API origin |
+| Tawk.to chat | `VITE_TAWK_PROPERTY_ID` | `script-src https://embed.tawk.to`; `frame-src https://embed.tawk.to`; `connect-src wss://*.tawk.to` |
+| Botpress / Chatbase bot | `VITE_CHATBOT_EMBED_URL` | `script-src` + `frame-src` + `connect-src` limited to the exact configured host (validate it is https and a single known origin) |
+| Tally.so quiz | `VITE_TALLY_FORM_ID` | Already covered: `frame-src https://tally.so` is in the V2 baseline |
+| Cal.com booking | `VITE_CAL_LINK` | Already covered: `frame-src https://cal.com` is in the V2 baseline |
+| Google Search Console | `REPLACE_WITH_GSC_TOKEN` meta | None (meta tag only, no network); add the meta line from the commented block in `index.html` |
+| Google Analytics 4 | `G-XXXXXXXXXX` gtag id | `script-src https://www.googletagmanager.com https://www.google-analytics.com`; `connect-src https://www.google-analytics.com https://*.google-analytics.com`; with Partytown the gtag script runs in the worker, so also serve `./~partytown/` (already copied) |
+| Microsoft Clarity | `CLARITY_PROJECT_ID` | `script-src https://www.clarity.ms`; `connect-src https://*.clarity.ms https://www.clarity.ms` |
+| Meta Pixel | `META_PIXEL_ID` | `script-src https://connect.facebook.net`; `img-src https://www.facebook.com https://connect.facebook.net`; `connect-src https://connect.facebook.net` |
+| PostHog | `PHC_PROJECT_KEY` | `script-src https://t.posthog.com`; `connect-src https://t.posthog.com` |
+| Web3Forms leads | `VITE_WEB3FORMS_KEY` | Already covered: `connect-src https://api.web3forms.com` is in the V2 baseline |
+| Cloudinary uploads | `VITE_CLOUDINARY_CLOUD` + `VITE_CLOUDINARY_PRESET` | Already covered: `connect-src https://api.cloudinary.com` and `img-src https://res.cloudinary.com` are in the V2 baseline |
+
+Rules that stay in force for all of them:
+- Zero unconfigured network requests: an empty env value must never produce a
+  script tag, iframe, or fetch attempt.
+- The Clerk module is dynamically imported only when the key matches
+  `pk_(test|live)_...`; an empty or malformed key keeps the dormant preview.
+- Tawk/Botpress placeholders are comments and env reads only; no loader code
+  ships until their CSP rows above are applied.
