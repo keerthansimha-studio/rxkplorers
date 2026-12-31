@@ -6,6 +6,7 @@ import { useColleges } from '../../hooks/useColleges.js';
 import { useFxRate } from '../../hooks/useFxRate.js';
 import { useTranslation } from 'react-i18next';
 import { formatInr } from '../../lib/collegeMath.js';
+import { setBudgetSummary } from '../../lib/sessionBrief.js';
 import {
   buildQuote,
   buildQuoteBrief,
@@ -135,6 +136,12 @@ export default function CostCalculator() {
       indiaInr: Math.round(benchmarkMidpoint / 6)
     }))
     : []), [calc, benchmarkMidpoint]);
+
+  // Publish the budget summary for the lead tools and WhatsApp prefill.
+  useEffect(() => {
+    if (!calc || !college) return;
+    setBudgetSummary(`${college.name} (${college.city}): ${formatInr(calc.totals.total)} for 6 years`);
+  }, [calc, college]);
 
   const quote = useMemo(() => (college
     ? buildQuote({

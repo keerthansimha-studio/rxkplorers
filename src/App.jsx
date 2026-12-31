@@ -1,7 +1,7 @@
 import { Suspense, lazy, useCallback, useEffect, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
-import { Coffee, GraduationCap, MapPin, Search, ShieldAlert, Wallet } from 'lucide-react';
+import { Bot, Coffee, GraduationCap, MapPin, Search, ShieldAlert, Wallet } from 'lucide-react';
 import LiveRussiaProofBar from './components/sections/LiveRussiaProofBar.jsx';
 import HeroSection from './components/sections/HeroSection.jsx';
 import StatsBand from './components/sections/StatsBand.jsx';
@@ -14,6 +14,12 @@ import MediaSection from './components/sections/MediaSection.jsx';
 import CompareSection from './components/sections/CompareSection.jsx';
 import VideoCorner from './components/sections/VideoCorner.jsx';
 import ReviewsSection from './components/sections/ReviewsSection.jsx';
+import ContactSection from './components/sections/ContactSection.jsx';
+import TallyQuizSlot from './components/sections/TallyQuizSlot.jsx';
+import DocumentUpload from './components/sections/DocumentUpload.jsx';
+import BookingSection from './components/sections/BookingSection.jsx';
+import PortalSection from './components/sections/PortalSection.jsx';
+import HandoffFab from './components/ui/HandoffFab.jsx';
 import ScamDetector from './components/sections/ScamDetector.jsx';
 import AdmissionRoadmap from './components/sections/AdmissionRoadmap.jsx';
 import ReadinessTracker from './components/sections/ReadinessTracker.jsx';
@@ -22,10 +28,16 @@ import { useLenis } from './hooks/useLenis.js';
 import { initMonitoring } from './config/monitoring.js';
 import './i18n/index.js';
 import './styles/hero.css';
+import { captureUtmSource } from './lib/leadPipeline.js';
+import { setUtmSource } from './lib/sessionBrief.js';
+
+// Capture ?src= before any quote URL replaceState can strip the parameter.
+setUtmSource(captureUtmSource());
 
 initMonitoring();
 
 const CommandPalette = lazy(() => import('./components/ui/CommandPalette.jsx'));
+const HybridAssistant = lazy(() => import('./components/assistant/HybridAssistant.jsx'));
 
 function LanguageToggle() {
   const { t, i18n } = useTranslation();
@@ -101,6 +113,8 @@ export default function App() {
   const { t } = useTranslation();
   const [selectedCity, setSelectedCity] = useState(null);
   const [weather, setWeather] = useState(null);
+  const [assistantMounted, setAssistantMounted] = useState(false);
+  const [assistantOpen, setAssistantOpen] = useState(false);
 
   const handleSelectCity = useCallback((city) => {
     // The proof bar needs coordinates plus the sample winter average fallback.
@@ -151,6 +165,7 @@ export default function App() {
           <CostCalculator />
           <FeeEstimatePdf />
           <EligibilityChecker />
+          <TallyQuizSlot />
           <MapSection />
           <MediaSection />
           <CompareSection />
@@ -160,7 +175,30 @@ export default function App() {
           <AdmissionRoadmap />
           <ReadinessTracker />
           <LivingWinterSimulator weather={weather} />
+          <ContactSection />
+          <DocumentUpload />
+          <BookingSection />
+          <PortalSection />
         </main>
+
+        <div className="fixed bottom-4 left-4 z-40">
+          <button
+            type="button"
+            id="assistant-fab"
+            onClick={() => { setAssistantMounted(true); setAssistantOpen(true); }}
+            aria-label={t('assistant.openAria')}
+            className="inline-flex min-h-[44px] items-center gap-2 border-2 border-black bg-white px-4 font-mono text-xs font-medium text-black shadow-[4px_4px_0_#0E0E0E] hover:bg-cream focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
+          >
+            <Bot className="h-4 w-4" aria-hidden="true" />
+            {t('assistant.open')}
+          </button>
+        </div>
+        <HandoffFab />
+        {assistantMounted ? (
+          <Suspense fallback={null}>
+            <HybridAssistant open={assistantOpen} onOpenChange={setAssistantOpen} />
+          </Suspense>
+        ) : null}
 
         <footer className="border-t border-editorial bg-cream">
           <div className="mx-auto max-w-6xl px-5 py-6 font-mono text-xs text-ink">

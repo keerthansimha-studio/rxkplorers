@@ -21,6 +21,14 @@ export const ENV = {
   // Reviews widget (Phase U3 dormant slot, Phase 2B wiring)
   REVIEWS_WIDGET_ID: raw('VITE_REVIEWS_WIDGET_ID'),
 
+  // Lead + booking tools (Phase U4)
+  TALLY_FORM_ID: raw('VITE_TALLY_FORM_ID'),
+
+  // Dormant chat embeds (Phase U4 placeholders, Phase 2B activation;
+  // see SECURITY.md for the CSP origins each one requires)
+  TAWK_PROPERTY_ID: raw('VITE_TAWK_PROPERTY_ID'),
+  CHATBOT_EMBED_URL: raw('VITE_CHATBOT_EMBED_URL'),
+
   // Portal + booking placeholders (Phase U4)
   CLERK_PUBLISHABLE_KEY: raw('VITE_CLERK_PUBLISHABLE_KEY'),
   CAL_LINK: raw('VITE_CAL_LINK')

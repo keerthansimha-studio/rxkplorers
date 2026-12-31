@@ -61,6 +61,11 @@ export default function ReadinessTracker() {
     } catch {
       // Private browsing or quota errors keep in-memory state only.
     }
+    try {
+      window.dispatchEvent(new Event('rx:readiness'));
+    } catch {
+      // Non-DOM contexts skip the portal sync ping.
+    }
   }, [flags]);
 
   const done = flags.filter(Boolean).length;

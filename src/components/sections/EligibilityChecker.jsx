@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Badge } from '../ui/Badge.jsx';
 import { Button } from '../ui/Button.jsx';
@@ -6,6 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '../ui/Card.jsx';
 import { useColleges } from '../../hooks/useColleges.js';
 import { CACHED_RUB_INR_RATE, formatInr, sixYearEstimate } from '../../lib/collegeMath.js';
 import { celebrate } from '../../lib/celebrate.js';
+import { setEligibilitySummary } from '../../lib/sessionBrief.js';
 
 const PDF_PATH = './assets/docs/checklist-2026.pdf';
 
@@ -33,6 +34,13 @@ export default function EligibilityChecker({ onPass }) {
         .filter((item) => item.estimate <= result.budget)
         .sort((a, b) => a.estimate - b.estimate)
     : []), [result, colleges]);
+
+  useEffect(() => {
+    if (!result) return;
+    setEligibilitySummary(result.passed
+      ? `NMC baseline met at PCB ${result.pcbNumber}%, NEET ${result.neetLabel}`
+      : `NMC baseline pending at PCB ${result.pcbNumber}%, NEET ${result.neetLabel}`);
+  }, [result]);
 
   function handleSubmit(event) {
     event.preventDefault();
